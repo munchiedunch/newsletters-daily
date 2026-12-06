@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 SITE = "https://news.trillsquad.xyz"
-FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
+FONT = "Helvetica,Arial,sans-serif"
 
 # Category scheme: (label, accent, tint background, short code)
 CATS = {
