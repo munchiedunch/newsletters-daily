@@ -1,23 +1,85 @@
 {
- "top_line": "Inaugural issue. The clearest signal this week: open-source AI pentest frameworks are now showing up in real intrusions. Microsoft tied an ISP compromise to an attacker-run CyberStrikeAI console that later switched to a modified ARTEX, and separately published ARTEX detections that name a Cambodia-based, financially motivated cluster (Storm-3358) going after financial-sector organizations. Also: a supply-chain compromise of SoftwareOK's Q-Dir and DesktopOK installers that plants two backdoors which survive reinstalling the app.",
+ "top_line": "Full edition of today's issue. The biggest development: Anthropic and OpenAI say their unreleased models surfaced long-standing weaknesses in some widely used internet cryptography, the NSA and UK NCSC call the finding valid but not an immediate threat, and Chrome will stop trusting P-256 CA keys on March 15, 2027. Also: the FBI broadens its warning on autonomous AI attack frameworks, two Chinese-speaking espionage operations are exposed (one ran 80,409 commands through GitHub), actively exploited flaws in Azure API Management, PingIDM, Acronis, Veeam and OpenEMR, and the UK moves to ban ransom payments by its public sector.",
  "notices": [
   {
+   "level": "info",
+   "text": "This is the full edition of today's issue. The 06:20 UTC edition could reach only microsoft.com and cloud.google.com; this run reached many more sources, so S5-S15 and the Markets brief are new. S1-S4 are unchanged from the earlier email."
+  },
+  {
    "level": "warn",
-   "text": "Scope note: this first issue covers 29 Nov \u2013 6 Dec 2026 (no prior issue to anchor a 48h window) and is shorter than usual: this run's network policy only allowed microsoft.com and cloud.google.com, so CISA, CERTs, news outlets, blockchain-analytics firms and market-data sites could not be opened. Google GTIG's newest posts were older than the window. There is no Markets brief today for the same reason, and the Research and Cyber x finance sections are thin."
+   "text": "Could not open directly this run (blocked or not resolvable): CISA, SEC EDGAR, Microsoft Security Blog, Cisco Talos, BleepingComputer, SecurityWeek, arXiv, Reuters, AP, FBI/IC3, NSA, GOV.UK, Intezer, Apiiro. Where an item depends on those, facts come from the secondary report that was opened, and the primary is linked as '(cited)'."
   }
  ],
  "why": {
   "s1": "If you run Q-Dir or DesktopOK (Microsoft observed one infection path via a package-manager update to Q-Dir 12.83.0), note that Microsoft says closing or reinstalling the utility does not remove the RAT. Check for the Run value DeviceSyncUpdate_b2, the scheduled task \\UPnp\\MicrosoftEdge_dcntel and C:\\ProgramData\\Microsoft\\DeviceSync, and verify the outer installer's hash and signature. Microsoft's post includes KQL hunting queries and the full IOC tables.",
   "s2": "Microsoft's timeline (subscriber records queried ~7 minutes in, shells on three peers within 13 minutes) shows the tempo defenders now face. Its hunting ideas transfer well to any Linux fleet: alert on PHP/Java/Node.js processes spawning shells or bursts of distinct commands, application-context reads of key/credential files, and curl uploads to ntfy.sh. <b>Analysis:</b> one of the seven unattributed victims is a telecommunications and payments provider, which is why this story also touches the finance thread.",
   "s3": "Concrete detections that do not depend on ARTEX's noisy user agents: failed sign-ins roughly a second apart across hundreds of users, password spray followed by success, executables written to web roots. The posture list (anonymous upload operations, unauthenticated function apps, public storage) is a good self-audit for any cloud tenant. Note: the Storm-3358 description is the Perception agent's identification as reported in the article, not a separate Microsoft attribution statement.",
-  "s4": "The first vendor controls aimed squarely at local AI agents: Defender can audit/block malicious instructions and risky actions by supported agents, and Entra's MCP firewall (preview) limits which tools agents can reach. Vulnerability shielding (preview) is explicitly 'not a replacement for patching'. Vendor-described capabilities; not independently tested."
+  "s4": "The first vendor controls aimed squarely at local AI agents: Defender can audit/block malicious instructions and risky actions by supported agents, and Entra's MCP firewall (preview) limits which tools agents can reach. Vulnerability shielding (preview) is explicitly 'not a replacement for patching'. Vendor-described capabilities; not independently tested.",
+  "s5": "Concrete hunts for any Windows estate: renamed PuTTY plink binaries opening reverse SSH tunnels, WDigest credential caching being switched on, SAM hive saves and renamed ProcDump. Kaspersky's IOC tables are in the post. <b>Analysis:</b> HelloNet is another case of a security product's own update path being used for delivery, the same pattern as S1.",
+  "s6": "Public code-hosting as command-and-control blends into normal developer traffic. Servers that do not need GitHub or GitLab should not be talking to them. <b>Analysis:</b> egress allow-listing for servers, including homelab ones, would surface this kind of C2. Attribution remains circumstantial (language and working hours), per the sources.",
+  "s7": "A reminder that the riskiest data often sits with small vendors serving public bodies. Treat it as a claim: only the threatening messages and Prodigy's incident notice are confirmed by victims, and Reuters verified part of the data.",
+  "s8": "Attribution here is explicitly preliminary: officials found North Korean-linked tools but say that is not enough to attribute. <b>Analysis:</b> the reported Java-vulnerability entry point makes internet-facing Java middleware worth an inventory check.",
+  "s9": "The FBI's indicator list is practical: reconnaissance bursts, rapid API querying, accounts created within seconds, 'artex' in user agents or account names, evenly spaced sign-in attempts. Intezer's count says the tool is spreading, not fading, so behavioural detections beat IOC lists that go stale quickly.",
+  "s10": "No one has named the affected algorithm, and every official statement says there is no immediate public threat. What you can do now: check whether any certificate chain you serve includes a P-256 CA key before March 15, 2027, and enable hybrid X25519MLKEM768 key agreement where your stack supports it. <b>Analysis:</b> Chrome's P-256 move is the only concrete public signal of which primitive may be in scope; treat that as inference, not confirmation.",
+  "s11": "If you run APIM Classic, Microsoft's fix is not enough: rotate APIM secrets and the Key Vault secrets it references, then review what those credentials could reach. Acronis cPanel/WHM users should apply Acronis's hotfix guidance and check backup plans for unknown pre/post commands.",
+  "s12": "Both are self-hostable products that end up internet-facing. Patch (Veeam SPC 9.3.0.35057, OpenEMR 8.5.0) and, for exposed OpenEMR instances, hunt for web shells and unexpected SSH keys rather than just upgrading.",
+  "s13": "The first national ban of its kind covering hospitals, councils and schools, plus mandatory 72-hour reporting for medium and large firms. <b>Analysis:</b> it changes ransomware economics for UK public bodies and is worth watching for insurance and incident-response practice.",
+  "s14": "Shows how sanctioned Russian crypto rails (Garantex successors, A7) keep finding new on-ramps in third countries. TRM's findings are hedged ('likely') and no regulator action is cited yet.",
+  "s15": "Lookup services turn old breaches into a live product for fraud and intimidation. The money-laundering charges show prosecutors following the revenue, not just the data. Record counts are BrixHub's own claims and unverified."
  },
  "connections": [
   "<b>Sourced:</b> the CyberStrikeAI operator (S2) later moved to a modified ARTEX branded 'Hounded'; S3 is Microsoft's ARTEX defense guide. Microsoft cautions that ARTEX use alone does not link S2 to earlier ARTEX activity, because many unrelated actors use it.",
   "<b>Sourced:</b> Storm-3358 (S3) targets financial-sector organizations mostly in Southeast Asia; S2 lists a telecommunications and payments provider among its likely AI-driven victims. The two are not linked by Microsoft.",
   "<b>Analysis:</b> S1 and S2 share the same recovery lesson: removing the visible artifact (reinstalling the app, deleting one web shell) leaves persistence behind.",
-  "<b>Analysis:</b> S3's 'web server spawning shells' detection matches the PHP-shell behaviour in S2, and S4's vulnerability shielding targets the pre-patch window that fast, AI-assisted intrusions exploit."
+  "<b>Analysis:</b> S3's 'web server spawning shells' detection matches the PHP-shell behaviour in S2, and S4's vulnerability shielding targets the pre-patch window that fast, AI-assisted intrusions exploit.",
+  "<b>Sourced:</b> S9 is a material update to S2/S3: the FBI now names CyberStrikeAI and ARTEX among agentic offensive frameworks used against government and critical infrastructure, and Intezer counts 7,596 new ARTEX consoles.",
+  "<b>Sourced:</b> S5 and S6 are both China-nexus espionage operations documented by Kaspersky against government targets, but no source links the two clusters.",
+  "<b>Analysis:</b> S1, S5 and S6 abuse channels defenders trust: a vendor installer, a security product's update system and GitHub.",
+  "<b>Analysis:</b> S11 repeats the containment lesson: Microsoft says its Azure APIM fix does not invalidate credentials that were already exposed. S3's posture checks for anonymous APIM operations apply to the same service.",
+  "<b>Analysis:</b> S13, S14 and S15 attack cybercrime revenue from three sides: banning payments, exposing cash-out rails and arresting data resellers."
  ],
- "markets": [],
- "markets_unavailable": "No market-data or financial-news source was reachable from this run, and figures are only reported from pages actually opened."
+ "markets": [
+  {
+   "label": "S&P 500",
+   "figure": "7,297.07 (-108.91, -1.47%)",
+   "as_of": "close Fri Dec 4",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  },
+  {
+   "label": "Nasdaq Composite",
+   "figure": "24,186.78 (-586.22, -2.37%)",
+   "as_of": "close Fri Dec 4",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  },
+  {
+   "label": "Dow Jones Industrial Average",
+   "figure": "50,760.79 (-396.08, -0.77%)",
+   "as_of": "close Fri Dec 4",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  },
+  {
+   "label": "Cybersecurity ETF (CIBR)",
+   "figure": "$111.47 (+0.73, +0.66%)",
+   "as_of": "close Dec 4, 4:00 PM ET",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/CIBR/"
+  },
+  {
+   "label": "U.S. nonfarm payrolls (Nov) / unemployment",
+   "figure": "-6 (prior 165) / 4 (prior 4.1), as listed",
+   "as_of": "released Dec 4, 8:30 AM ET",
+   "source_name": "Yahoo Finance economic calendar",
+   "source_url": "https://finance.yahoo.com/markets/"
+  },
+  {
+   "label": "Bitcoin (USD)",
+   "figure": "46,593.35 (+10.41%)",
+   "as_of": "Yahoo page read Dec 6 ~13:20 UTC (no timestamp shown)",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  }
+ ]
 }

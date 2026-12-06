@@ -1,72 +1,1217 @@
 {
-  "date": "2026-12-06",
-  "window_note": "Inaugural catch-up issue covering 2026-11-29 to 2026-12-06 (no previous issue). Source reach this run was limited to microsoft.com and cloud.google.com.",
-  "stories": [
-    {"id": "s1", "title": "SoftwareOK Q-Dir and DesktopOK installers tampered to drop a Python RAT and a native backdoor", "category": "threat-intel",
-     "summary": "Microsoft Threat Intelligence (Dec 2) details a software supply chain compromise of SoftwareOK's Q-Dir and DesktopOK utilities: tampered installers and updaters on the official download/update channel launch the real utility while installing DeviceSync, a Python 3.9-based RAT (self-identifying as VmBaseTool 5.17.6); some devices also received a native backdoor (winhost.exe / backgroundTask.exe) running KKKD.PluginHost plugin workers over named pipes. Persistence is a Run value DeviceSyncUpdate_b2 and a scheduled task \\UPnp\\MicrosoftEdge_dcntel. Microsoft has not attributed the activity to a named actor and says the upstream modification mechanism is unconfirmed. Operators searched victims for AI/ML packages.",
-     "sources": [{"name": "Microsoft Security Blog", "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"}], "update": false},
-    {"id": "s2", "title": "Microsoft: AI-assisted framework (CyberStrikeAI) used against Linux servers at an ISP; seven more likely AI-driven intrusions", "category": "threat-intel",
-     "summary": "Microsoft (Dec 1) links an ISP intrusion's infrastructure to a threat actor-controlled instance of CyberStrikeAI, a self-hosted AI platform built for authorized pentesting; the operator later switched to a modified ARTEX rebranded 'Hounded'. The operation queried subscriber records about seven minutes after its first recovered command and planted PHP shells on three peer servers within 13 minutes. Microsoft describes seven other likely AI-driven intrusions (government, retail, a telecommunications and payments provider, rail, education, hosting) it could not tie to a framework or to each other. Microsoft says the evidence does not establish full autonomy. No named group, no CVEs.",
-     "sources": [{"name": "Microsoft Security Blog", "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"}], "update": false},
-    {"id": "s3", "title": "Defending against ARTEX: detections and cloud posture checks, incl. Storm-3358 targeting finance", "category": "defense",
-     "summary": "Microsoft (Nov 29) describes ARTEX as an open-source autonomous AI pentest project (planner agent plus worker agents running nmap, curl, Impacket) that became an attack tool within weeks. It lists detection priorities (web server spawning shells, executables written to web roots, password spray followed by success, failed sign-ins ~1s apart across hundreds of users) and posture fixes (anonymous APIM upload operations, unauthenticated Web/Function Apps, internet-reachable VMs with exploitable CVEs, public/shared-key storage, over-privileged managed identities). It cites Storm-0940's ARTEX use and the Perception agent's identification of Storm-3358 as 'a financially motivated cluster based in Cambodia' targeting financial-sector organizations, mostly in Southeast Asia.",
-     "sources": [{"name": "Microsoft Security Blog", "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/"}], "update": false},
-    {"id": "s4", "title": "Microsoft December security release: local AI-agent protection, MCP firewall, vulnerability shielding", "category": "defense",
-     "summary": "Microsoft's Dec 3 roundup adds Defender local AI-agent protection on Windows (GA for supported agents; Audit or Block modes against malicious instructions and risky actions), Intune compliance marking for devices running unapproved local agents (preview), an Entra MCP firewall to limit which tools agents can reach (preview), and Defender 'vulnerability shielding' (preview) that applies temporary protections during supported active attacks and 'is not a replacement for patching'. It also adds triage, investigation and detection-authoring agents.",
-     "sources": [{"name": "Microsoft Security Blog", "url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/"}], "update": false}
-  ],
-  "entities": [
-    {"id": "e1", "name": "DeviceSync / VmBaseTool (Python RAT)", "type": "malware"},
-    {"id": "e2", "name": "winhost.exe / backgroundTask.exe native backdoor", "type": "malware"},
-    {"id": "e3", "name": "SoftwareOK (Q-Dir, DesktopOK)", "type": "company"},
-    {"id": "e4", "name": "Supply chain compromise (T1195.002)", "type": "technique"},
-    {"id": "e5", "name": "CyberStrikeAI", "type": "tool"},
-    {"id": "e6", "name": "ARTEX (agentic pentest framework)", "type": "tool"},
-    {"id": "e7", "name": "Web shell (T1505.003)", "type": "technique"},
-    {"id": "e8", "name": "Storm-3358", "type": "actor"},
-    {"id": "e9", "name": "Storm-0940", "type": "actor"},
-    {"id": "e10", "name": "Financial sector", "type": "sector"},
-    {"id": "e11", "name": "Southeast Asia", "type": "region"},
-    {"id": "e12", "name": "Telecom / ISP", "type": "sector"},
-    {"id": "e13", "name": "Local AI agent protection & MCP firewall", "type": "defense"},
-    {"id": "e14", "name": "Vulnerability shielding", "type": "defense"},
-    {"id": "e15", "name": "AI-assisted intrusion", "type": "research-topic"},
-    {"id": "e16", "name": "Linux servers", "type": "sector"},
-    {"id": "e17", "name": "Microsoft Defender", "type": "defense"}
-  ],
-  "edges": [
-    {"source": "s1", "target": "e1", "relation": "delivers", "evidence": "s1: tampered installers install the DeviceSync Python RAT", "kind": "sourced"},
-    {"source": "s1", "target": "e2", "relation": "deploys on some devices", "evidence": "s1: native backdoor deployed on some devices", "kind": "sourced"},
-    {"source": "s1", "target": "e3", "relation": "compromised vendor channel", "evidence": "s1: official SoftwareOK download/update channel served tampered builds", "kind": "sourced"},
-    {"source": "s1", "target": "e4", "relation": "uses", "evidence": "s1: Microsoft lists T1195.002", "kind": "sourced"},
-    {"source": "s1", "target": "e15", "relation": "hunts for AI/ML assets", "evidence": "s1: operators searched victims for AI/ML packages", "kind": "sourced"},
-    {"source": "e1", "target": "e2", "relation": "co-deployed with", "evidence": "s1: both backdoors must be removed before releasing containment", "kind": "sourced"},
-    {"source": "s2", "target": "e5", "relation": "infrastructure linked to", "evidence": "s2: console contact tied to actor-controlled CyberStrikeAI instance", "kind": "sourced"},
-    {"source": "s2", "target": "e6", "relation": "operator switched to modified", "evidence": "s2: console replaced with ARTEX rebranded 'Hounded'", "kind": "sourced"},
-    {"source": "s2", "target": "e7", "relation": "plants", "evidence": "s2: PHP shells on three peer servers; T1505.003 listed", "kind": "sourced"},
-    {"source": "s2", "target": "e12", "relation": "targets", "evidence": "s2: ISP subscriber records queried", "kind": "sourced"},
-    {"source": "s2", "target": "e16", "relation": "targets", "evidence": "s2: Linux servers running custom PHP app", "kind": "sourced"},
-    {"source": "s2", "target": "e10", "relation": "one victim in payments", "evidence": "s2: a telecommunications and payments provider among seven likely AI-driven intrusions", "kind": "sourced"},
-    {"source": "s2", "target": "e15", "relation": "case study of", "evidence": "s2: Microsoft assesses AI-assisted orchestration, not full autonomy", "kind": "sourced"},
-    {"source": "s3", "target": "e6", "relation": "defends against", "evidence": "s3: detections and posture checks for ARTEX", "kind": "sourced"},
-    {"source": "s3", "target": "e8", "relation": "profiles", "evidence": "s3: Perception agent identified Storm-3358 using ARTEX", "kind": "sourced"},
-    {"source": "s3", "target": "e9", "relation": "cites", "evidence": "s3: references Microsoft's October report on Storm-0940's ARTEX use", "kind": "sourced"},
-    {"source": "e8", "target": "e10", "relation": "targets", "evidence": "s3: Storm-3358 targets financial-sector organizations", "kind": "sourced"},
-    {"source": "e8", "target": "e11", "relation": "operates in", "evidence": "s3: based in Cambodia, targets mostly Southeast Asia", "kind": "sourced"},
-    {"source": "s3", "target": "e7", "relation": "detects", "evidence": "s3: detection for web server spawning shells / executables in web roots", "kind": "sourced"},
-    {"source": "s4", "target": "e13", "relation": "ships", "evidence": "s4: local AI agent protection GA; MCP firewall preview", "kind": "sourced"},
-    {"source": "s4", "target": "e14", "relation": "previews", "evidence": "s4: vulnerability shielding, 'not a replacement for patching'", "kind": "sourced"},
-    {"source": "s4", "target": "e17", "relation": "extends", "evidence": "s4: features ship in Defender/Intune/Entra", "kind": "sourced"},
-    {"source": "s1", "target": "e17", "relation": "detected by", "evidence": "s1: Defender detections listed (e.g. Trojan:Python/VmBaseTool.MA!MTB)", "kind": "sourced"},
-    {"source": "s2", "target": "s3", "relation": "same framework family", "evidence": "s2 operator moved to a modified ARTEX; s3 gives ARTEX detections (Microsoft says this alone does not link s2 to prior ARTEX activity)", "kind": "sourced"},
-    {"source": "s3", "target": "s2", "relation": "detections apply to", "evidence": "Analysis: s3's 'web server spawning shells' detection matches s2's PHP-shell behaviour", "kind": "analysis"},
-    {"source": "s2", "target": "s1", "relation": "shared lesson: eradication", "evidence": "Analysis: s1 says reinstalling does not remove the threat; s2 says deleting one shell does not confirm recovery", "kind": "analysis"},
-    {"source": "s4", "target": "s2", "relation": "shielding aimed at pre-patch attacks", "evidence": "Analysis: s4 vulnerability shielding targets exploitation before patching, the window AI-tempo intrusions (s2) exploit", "kind": "analysis"},
-    {"source": "e13", "target": "e15", "relation": "counters agent abuse", "evidence": "Analysis: s4 agent protections address prompt injection against local agents; s1 operators show interest in AI/ML assets", "kind": "analysis"}
-  ],
-  "storylines": [
-    {"id": "t1", "name": "Agentic attack frameworks go operational", "story_ids": ["s2", "s3", "s4"], "summary": "Open-source AI pentest frameworks (CyberStrikeAI, ARTEX) are now showing up in real intrusions, including a financially motivated cluster targeting financial-sector organizations, mostly in Southeast Asia; Microsoft's response is detections, posture checks and agent-control features."},
-    {"id": "t2", "name": "Trusted software, untrusted install", "story_ids": ["s1"], "summary": "A legitimate utility vendor's own update channel delivered a two-stage backdoor; eradication, not reinstall, is the fix."},
-    {"id": "t3", "name": "Containment is not recovery", "story_ids": ["s1", "s2"], "summary": "Both Microsoft reports warn that removing the visible artifact (reinstalling the app, deleting one web shell) leaves persistence behind."}
-  ]
+ "date": "2026-12-06",
+ "window_note": "Full edition. The 06:20 UTC edition covered 2026-11-29 to 2026-12-06 from microsoft.com and cloud.google.com only (S1-S4). This later run reached more sources and adds S5-S15 (items reported 2026-12-04 to 2026-12-06) and a Markets brief.",
+ "stories": [
+  {
+   "id": "s1",
+   "title": "SoftwareOK Q-Dir and DesktopOK installers tampered to drop a Python RAT and a native backdoor",
+   "category": "threat-intel",
+   "summary": "Microsoft Threat Intelligence (Dec 2) details a software supply chain compromise of SoftwareOK's Q-Dir and DesktopOK utilities: tampered installers and updaters on the official download/update channel launch the real utility while installing DeviceSync, a Python 3.9-based RAT (self-identifying as VmBaseTool 5.17.6); some devices also received a native backdoor (winhost.exe / backgroundTask.exe) running KKKD.PluginHost plugin workers over named pipes. Persistence is a Run value DeviceSyncUpdate_b2 and a scheduled task \\UPnp\\MicrosoftEdge_dcntel. Microsoft has not attributed the activity to a named actor and says the upstream modification mechanism is unconfirmed. Operators searched victims for AI/ML packages.",
+   "sources": [
+    {
+     "name": "Microsoft Security Blog",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s2",
+   "title": "Microsoft: AI-assisted framework (CyberStrikeAI) used against Linux servers at an ISP; seven more likely AI-driven intrusions",
+   "category": "threat-intel",
+   "summary": "Microsoft (Dec 1) links an ISP intrusion's infrastructure to a threat actor-controlled instance of CyberStrikeAI, a self-hosted AI platform built for authorized pentesting; the operator later switched to a modified ARTEX rebranded 'Hounded'. The operation queried subscriber records about seven minutes after its first recovered command and planted PHP shells on three peer servers within 13 minutes. Microsoft describes seven other likely AI-driven intrusions (government, retail, a telecommunications and payments provider, rail, education, hosting) it could not tie to a framework or to each other. Microsoft says the evidence does not establish full autonomy. No named group, no CVEs.",
+   "sources": [
+    {
+     "name": "Microsoft Security Blog",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s3",
+   "title": "Defending against ARTEX: detections and cloud posture checks, incl. Storm-3358 targeting finance",
+   "category": "defense",
+   "summary": "Microsoft (Nov 29) describes ARTEX as an open-source autonomous AI pentest project (planner agent plus worker agents running nmap, curl, Impacket) that became an attack tool within weeks. It lists detection priorities (web server spawning shells, executables written to web roots, password spray followed by success, failed sign-ins ~1s apart across hundreds of users) and posture fixes (anonymous APIM upload operations, unauthenticated Web/Function Apps, internet-reachable VMs with exploitable CVEs, public/shared-key storage, over-privileged managed identities). It cites Storm-0940's ARTEX use and the Perception agent's identification of Storm-3358 as 'a financially motivated cluster based in Cambodia' targeting financial-sector organizations, mostly in Southeast Asia.",
+   "sources": [
+    {
+     "name": "Microsoft Security Blog",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s4",
+   "title": "Microsoft December security release: local AI-agent protection, MCP firewall, vulnerability shielding",
+   "category": "defense",
+   "summary": "Microsoft's Dec 3 roundup adds Defender local AI-agent protection on Windows (GA for supported agents; Audit or Block modes against malicious instructions and risky actions), Intune compliance marking for devices running unapproved local agents (preview), an Entra MCP firewall to limit which tools agents can reach (preview), and Defender 'vulnerability shielding' (preview) that applies temporary protections during supported active attacks and 'is not a replacement for patching'. It also adds triage, investigation and detection-authoring agents.",
+   "sources": [
+    {
+     "name": "Microsoft Security Blog",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s5",
+   "title": "Kaspersky: CoughingDown's EAGERBEE, ShadowRelay and updated PhantomNet backdoors used against dozens of Russian and Belarusian organizations",
+   "category": "threat-intel",
+   "summary": "Kaspersky (Securelist, Dec 3; The Record, Dec 4) attributes use of the ShadowRelay, EAGERBEE and PhantomNet toolset to CoughingDown, a Chinese-speaking group it has tracked since 2020. EAGERBEE (now with a HiveMind plugin of more than 50 commands) and ShadowRelay hit 'dozens' of organizations in Russia and Belarus across government, education and science, large enterprises and SMBs, with EAGERBEE seen as early as April 2022. An updated PhantomNet 2026 was found at fewer than ten Russian government or science/education organizations. Some activity connects to HelloNet, a campaign that launched tools through the ViPNet update system; Kaspersky says it is 'still unclear' whether CoughingDown ran HelloNet alone and 'cannot rule out' several Chinese-speaking groups coordinating. The initial access vector is unknown. Reported TTPs include services with masqueraded names, reverse SSH tunnels via renamed PuTTY plink, lateral movement via net use/schtasks/WMI, enabling WDigest credential caching, saving the SAM hive and dumping memory with a renamed ProcDump.",
+   "sources": [
+    {
+     "name": "Kaspersky Securelist",
+     "url": "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/"
+    },
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/china-hackers-russia-belarus"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s6",
+   "title": "Operation ShadowCloud: GitHub commit history exposes 80,409 operator commands from a Chinese-speaking espionage operation",
+   "category": "threat-intel",
+   "summary": "Apiiro's follow-up research (Dec 2, reported by The Hacker News Dec 4) on Operation ShadowCloud, which Kaspersky documented in November, recovered 80,409 commands issued through 104 operator GitHub repositories since November 2024 against victims in 23 countries. Operators requested 2,902 distinct files (government and diplomacy, military, credentials, mailbox data, messaging apps) and uploaded 494 Windows programs, 347 with no VirusTotal record, including a Windows kernel exploit for CVE-2026-42980 (Apiiro cannot confirm it ran successfully) and a Signal desktop database decryptor. Kaspersky 'has not attributed the activity to a specific threat actor'; Apiiro describes 'a Chinese-speaking espionage operation', and 85% of commands fell between 8 a.m. and 7 p.m. Beijing time. Sophos tracks part of the activity as Bronze Sandcastle. Activity continued after disclosure, including a Nov 23 attack on the Philippines' National Nutrition Council.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html"
+    },
+    {
+     "name": "Apiiro (primary, cited)",
+     "url": "https://apiiro.com/blog/gitdoor"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s7",
+   "title": "Handala claims breach of jail technology providers; bomb threats appeared on inmate tablets in Texas, Oklahoma and Iowa",
+   "category": "threat-intel",
+   "summary": "Per a Reuters investigation summarized by Dark Web Informer (Dec 4), the 'Iran-linked hacking group Handala Team' claims to have stolen about 130 GB from three technology providers serving correctional facilities and to have used inmate tablets to display bomb threats. Claimed material includes body-camera footage, inmate text transcripts, call recordings and records tied to 1,644 active arrest warrants with partial Social Security numbers. Confirmed: officials in Texas, Oklahoma and Iowa say threatening messages appeared on inmate devices, and Prodigy Solutions notified jails of a cybersecurity incident on Nov 16; Reuters verified portions of the stolen material. Not confirmed: the supply-chain claim (Prodigy's CEO declined to confirm or deny a breach; Tech Friends denies being directly targeted). U.S. authorities have previously linked Handala to Iran's Ministry of Intelligence and Security; the FBI is reported to be investigating.",
+   "sources": [
+    {
+     "name": "Dark Web Informer",
+     "url": "https://darkwebinformer.com/iran-linked-handala-hackers-breach-u-s-jail-systems/"
+    },
+    {
+     "name": "Reuters (primary, cited)",
+     "url": "https://www.reuters.com/world/us/iran-linked-hackers-steal-us-inmate-data-send-bomb-threats-jails-2026-12-04/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s8",
+   "title": "Greece investigates cyberattack on its digital-governance secretariat; preliminary findings point to possible North Korean involvement",
+   "category": "threat-intel",
+   "summary": "Greece's Ministry of Digital Governance confirmed (Dec 4) a cyberattack on the General Secretariat for Information Systems and Digital Governance. Investigators found traces of software used to copy data, and Kathimerini reports a Java software vulnerability may have been exploited (two possible entry points under review). Officials identified tools previously linked to North Korean hackers, but say the findings are not sufficient to 'conclusively attribute the attack to North Korea'. Whether sensitive data was taken is unknown; investigators are also considering whether stolen data was meant for future financial fraud. Greece's EYP intelligence service and National Cybersecurity Authority are assisting; public digital services reportedly operate normally.",
+   "sources": [
+    {
+     "name": "Dark Web Informer",
+     "url": "https://darkwebinformer.com/north-korean-hackers-suspected-in-greek-government-cyberattack/"
+    },
+    {
+     "name": "Kathimerini (cited)",
+     "url": "https://www.ekathimerini.com/news/1323506/authorities-investigate-possible-data-breach-after-cyberattack-on-govt-systems/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s9",
+   "title": "Update: FBI broadens warning on autonomous AI attack frameworks; Intezer counts 7,596 ARTEX consoles that appeared after the project went closed-source",
+   "category": "threat-intel",
+   "summary": "An FBI public service announcement (reported Dec 5) says attackers have used autonomous AI frameworks against government, law enforcement and critical-infrastructure organizations since at least October; the tools automate steps from reconnaissance to data theft but humans still direct them. Coverage lists ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI among the 'agentic offensive frameworks', and the FBI's mitigations include phishing-resistant MFA, rate-limiting high-impact APIs, alerting on bulk record access and watching for 'artex' in user agents or account names. Separately (Dec 4), Intezer counted 8,427 publicly exposed ARTEX web consoles in Validin crawl data (Jun 1 - Nov 24), 7,596 of which first appeared after the developer pulled the project from GitHub on Oct 8; the count is by IP and includes some researcher/red-team consoles. Material new development on S2/S3.",
+   "sources": [
+    {
+     "name": "The Hacker News (FBI PSA)",
+     "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html"
+    },
+    {
+     "name": "FBI IC3 PSA (cited)",
+     "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+    },
+    {
+     "name": "The Hacker News (ARTEX consoles)",
+     "url": "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html"
+    },
+    {
+     "name": "Intezer (cited)",
+     "url": "https://intezer.com/blog/artex-self-sealing-security"
+    }
+   ],
+   "update": true
+  },
+  {
+   "id": "s10",
+   "title": "AI labs report long-standing weaknesses in widely used cryptography; NSA and NCSC urge post-quantum migration; Chrome to distrust P-256 CA keys",
+   "category": "research",
+   "summary": "In a Dec 5 joint statement, Anthropic and OpenAI say researchers at each company separately found weaknesses 'in some internet cryptography' while testing unreleased models. The weaknesses are 'in the underlying mathematics and have always existed', 'aren't an immediate threat to the public', do not affect NIST's post-quantum standards and are unrelated to Anthropic's recent lattice papers. Both reported to the U.S. government, restricted access to the findings, are not publishing methods, and are moving their own systems to post-quantum cryptography in the first half of 2027. The NSA (Dec 2) told National Security Systems owners to accelerate PQ migration while saying the advances 'do not present an immediate and widespread threat'. UK NCSC CTO Ollie Whitehouse told The Record the discovery is 'new' and 'valid', affects algorithms 'currently in use', poses 'no immediate threat', and leaves NCSC's 2030 timetable unchanged. Google (Dec 4) said Chrome will stop trusting CA keys using ECDSA P-256 from March 15, 2027; no party has officially named the affected algorithm.",
+   "sources": [
+    {
+     "name": "Anthropic & OpenAI joint statement",
+     "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    {
+     "name": "The Record (NCSC)",
+     "url": "https://therecord.media/uk-cryptography-cyber-encryption"
+    },
+    {
+     "name": "The Hacker News (Chrome P-256)",
+     "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html"
+    },
+    {
+     "name": "The Hacker News (labs confirm)",
+     "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s11",
+   "title": "CISA KEV: PingIDM and Azure API Management (Classic) flaws exploited, Azure flaw used against Norwegian energy firms; Acronis cPanel/WHM backup plugin also exploited",
+   "category": "defense",
+   "summary": "CISA added CVE-2026-80325 and CVE-2026-80326 (Ping Identity PingIDM, CVSS 9.3) and CVE-2026-139934 (Azure API Management Classic tier, CVSS 9.8; unauthenticated administrative operations incl. secrets management) to KEV on Dec 4 with a Dec 7 federal deadline. Norway's NSM reported CVE-2026-139934 being used to target energy companies in Norway. Microsoft fixed the platform issue on Nov 19 but warns the fix does not invalidate already-exposed credentials and advises rotating APIM secrets and the Key Vault secrets APIM references. On Dec 3 CISA added CVE-2026-87887 (CVSS 7.5) in the Acronis Backup plugin for cPanel/WHM (before build 1.9.3.1031) and Plesk extension (before 1.8.12.659); Acronis reports exploitation 'in limited, targeted attacks'. No actor attribution for any of the three.",
+   "sources": [
+    {
+     "name": "The Hacker News (PingIDM/APIM)",
+     "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+    },
+    {
+     "name": "The Hacker News (Acronis)",
+     "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html"
+    },
+    {
+     "name": "CISA alert (cited)",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s12",
+   "title": "Veeam Service Provider Console and OpenEMR vulnerabilities exploited in the wild",
+   "category": "defense",
+   "summary": "The Canadian Centre for Cyber Security cited open-source reporting of exploitation of Veeam Service Provider Console flaws CVE-2026-58072 (CVSS 9.0, arbitrary file write leading to RCE) and CVE-2026-58073 (CVSS 9.5, unauthenticated agent impersonation and credential theft), fixed in 9.3.0.35057 (August 2026) and added to the EU KEV catalogue on Nov 23. Separately, VulnCheck's honeypots recorded more than 1,000 OpenEMR-specific attacks from 12 IP addresses since Nov 9, with attackers stealing database credentials, deploying web shells and a multi-architecture implant with an SSH backdoor; one went from credential theft to web shell in under four minutes. OpenEMR 8.5.0 (Oct 26) fixes the eight CVEs listed. Actors are unnamed.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
+    },
+    {
+     "name": "VulnCheck (primary, cited)",
+     "url": "https://www.vulncheck.com/blog/openemr-under-siege"
+    },
+    {
+     "name": "Canadian Centre for Cyber Security (cited)",
+     "url": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s13",
+   "title": "UK to ban ransom payments by public sector and critical infrastructure, with mandatory incident reporting",
+   "category": "cyber-finance",
+   "summary": "The UK government (Dec 3-4) plans to bar public-sector bodies and critical national infrastructure providers, including hospitals, councils and schools, from paying ransomware gangs, as part of a National Cyber Action Plan due later in December. Medium and large private organizations must report attacks within 72 hours of discovery and file a detailed report after 28 days; organizations outside the ban should notify the government within 24 hours of making a payment. The package includes GBP 90 million for SMEs, mainly for NCSC expert services. The government says it has sanctioned 63 Russian-speaking ransomware criminals since 2024 and that cyber attacks cost UK organizations nearly GBP 15 billion a year. Comparitech counted over 1,100 recorded ransomware attacks in November (1,040 in October).",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html"
+    },
+    {
+     "name": "GOV.UK announcement (cited)",
+     "url": "https://www.gov.uk/government/news/government-to-make-uk-hardest-place-in-the-world-to-conduct-ransomware-cyber-attacks-by-introducing-first-of-its-kind-ban"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s14",
+   "title": "TRM Labs: Uzbek exchange Asterium likely part of Russian sanctions-evasion network tied to A7, Grinex and Garantex fronts",
+   "category": "cyber-finance",
+   "summary": "TRM Labs (Dec 4) says Asterium, Uzbekistan's largest crypto exchange (launched April 2025 and 'likely' created by Octobank), has USD 1.4 billion direct and USD 2 billion indirect on-chain exposure to A7, a Russian cross-border payment system TRM says is used for sanctions evasion. It also reports about USD 51 million indirect exposure to Grinex, described as a 'sanctioned Russian entity', and about USD 30 million to TokenSpot, a 'likely Garantex front company'. TRM attributes about USD 25 billion in total volume to Asterium (about USD 12 billion in 2025, roughly 7% of Uzbekistan's GDP). TRM's conclusions are hedged ('likely') and no regulator action against Asterium is cited.",
+   "sources": [
+    {
+     "name": "TRM Labs",
+     "url": "https://www.trmlabs.com/resources/blog/russias-global-sanctions-evasion-expands-into-uzbekistan-via-asterium-exchange"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s15",
+   "title": "France detains four suspects over BrixHub, a lookup site selling access to stolen personal and banking data",
+   "category": "cyber-finance",
+   "summary": "French authorities detained four suspects aged 15 to 21 (Nov 24-25; reported by France Inter Dec 4 and confirmed by the Paris prosecutor's office) in the investigation into BrixHub, an illicit 'lookup' search engine aggregating data from compromised databases, including names, addresses, phone numbers, email addresses, Social Security numbers and banking information. BrixHub claimed more than 16 billion records covering about 10 million people (unverified). Three adults face preliminary charges including organized fraudulent possession and distribution of computer data, criminal conspiracy and aggravated money laundering; one is in pretrial detention. Prosecutors have received reports linking the platform to threats and intimidation against police officers; authorities are seeking to dismantle its infrastructure.",
+   "sources": [
+    {
+     "name": "Dark Web Informer",
+     "url": "https://darkwebinformer.com/france-detains-four-suspects-over-brixhub-stolen-data-site/"
+    },
+    {
+     "name": "France Inter (cited)",
+     "url": "https://www.radiofrance.fr/franceinter/podcasts/l-info-de-france-inter/lookup-brixhub-quatre-personnes-interpellees-dans-l-enquete-sur-ce-site-de-partage-de-donnees-personnelles-volees-3988269"
+    }
+   ],
+   "update": false
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "name": "DeviceSync / VmBaseTool (Python RAT)",
+   "type": "malware"
+  },
+  {
+   "id": "e2",
+   "name": "winhost.exe / backgroundTask.exe native backdoor",
+   "type": "malware"
+  },
+  {
+   "id": "e3",
+   "name": "SoftwareOK (Q-Dir, DesktopOK)",
+   "type": "company"
+  },
+  {
+   "id": "e4",
+   "name": "Supply chain compromise (T1195.002)",
+   "type": "technique"
+  },
+  {
+   "id": "e5",
+   "name": "CyberStrikeAI",
+   "type": "tool"
+  },
+  {
+   "id": "e6",
+   "name": "ARTEX (agentic pentest framework)",
+   "type": "tool"
+  },
+  {
+   "id": "e7",
+   "name": "Web shell (T1505.003)",
+   "type": "technique"
+  },
+  {
+   "id": "e8",
+   "name": "Storm-3358",
+   "type": "actor"
+  },
+  {
+   "id": "e9",
+   "name": "Storm-0940",
+   "type": "actor"
+  },
+  {
+   "id": "e10",
+   "name": "Financial sector",
+   "type": "sector"
+  },
+  {
+   "id": "e11",
+   "name": "Southeast Asia",
+   "type": "region"
+  },
+  {
+   "id": "e12",
+   "name": "Telecom / ISP",
+   "type": "sector"
+  },
+  {
+   "id": "e13",
+   "name": "Local AI agent protection & MCP firewall",
+   "type": "defense"
+  },
+  {
+   "id": "e14",
+   "name": "Vulnerability shielding",
+   "type": "defense"
+  },
+  {
+   "id": "e15",
+   "name": "AI-assisted intrusion",
+   "type": "research-topic"
+  },
+  {
+   "id": "e16",
+   "name": "Linux servers",
+   "type": "sector"
+  },
+  {
+   "id": "e17",
+   "name": "Microsoft Defender",
+   "type": "defense"
+  },
+  {
+   "id": "e18",
+   "name": "CoughingDown",
+   "type": "actor"
+  },
+  {
+   "id": "e19",
+   "name": "EAGERBEE + HiveMind plugin",
+   "type": "malware"
+  },
+  {
+   "id": "e20",
+   "name": "PhantomNet 2026",
+   "type": "malware"
+  },
+  {
+   "id": "e21",
+   "name": "ShadowRelay",
+   "type": "malware"
+  },
+  {
+   "id": "e22",
+   "name": "ViPNet update system (HelloNet)",
+   "type": "tool"
+  },
+  {
+   "id": "e23",
+   "name": "Russia & Belarus",
+   "type": "region"
+  },
+  {
+   "id": "e24",
+   "name": "Government",
+   "type": "sector"
+  },
+  {
+   "id": "e25",
+   "name": "Operation ShadowCloud (Bronze Sandcastle per Sophos)",
+   "type": "actor"
+  },
+  {
+   "id": "e26",
+   "name": "GitHub repos as C2",
+   "type": "technique"
+  },
+  {
+   "id": "e27",
+   "name": "CVE-2026-42980 (Windows kernel)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e28",
+   "name": "Handala",
+   "type": "actor"
+  },
+  {
+   "id": "e29",
+   "name": "Correctional-facility tech providers",
+   "type": "sector"
+  },
+  {
+   "id": "e30",
+   "name": "Suspected North Korean hackers (preliminary)",
+   "type": "actor"
+  },
+  {
+   "id": "e31",
+   "name": "Greece",
+   "type": "region"
+  },
+  {
+   "id": "e32",
+   "name": "FBI",
+   "type": "regulator"
+  },
+  {
+   "id": "e33",
+   "name": "Cairn / PentAGI / HexStrike",
+   "type": "tool"
+  },
+  {
+   "id": "e34",
+   "name": "Post-quantum migration",
+   "type": "defense"
+  },
+  {
+   "id": "e35",
+   "name": "ECDSA P-256 CA keys",
+   "type": "research-topic"
+  },
+  {
+   "id": "e36",
+   "name": "NSA / UK NCSC",
+   "type": "regulator"
+  },
+  {
+   "id": "e37",
+   "name": "Anthropic & OpenAI",
+   "type": "company"
+  },
+  {
+   "id": "e38",
+   "name": "CVE-2026-139934 (Azure APIM Classic)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e39",
+   "name": "CVE-2026-80325 / -80326 (PingIDM)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e40",
+   "name": "CVE-2026-87887 (Acronis cPanel/WHM)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e41",
+   "name": "Energy (Norway)",
+   "type": "sector"
+  },
+  {
+   "id": "e42",
+   "name": "CISA KEV",
+   "type": "regulator"
+  },
+  {
+   "id": "e43",
+   "name": "CVE-2026-58072 / -58073 (Veeam SPC)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e44",
+   "name": "OpenEMR",
+   "type": "company"
+  },
+  {
+   "id": "e45",
+   "name": "Healthcare",
+   "type": "sector"
+  },
+  {
+   "id": "e46",
+   "name": "UK Government",
+   "type": "regulator"
+  },
+  {
+   "id": "e47",
+   "name": "Ransomware payments",
+   "type": "research-topic"
+  },
+  {
+   "id": "e48",
+   "name": "Asterium exchange",
+   "type": "company"
+  },
+  {
+   "id": "e49",
+   "name": "A7 / Grinex / TokenSpot (Garantex front)",
+   "type": "company"
+  },
+  {
+   "id": "e50",
+   "name": "Russian sanctions evasion",
+   "type": "research-topic"
+  },
+  {
+   "id": "e51",
+   "name": "BrixHub lookup service",
+   "type": "tool"
+  },
+  {
+   "id": "e52",
+   "name": "France",
+   "type": "region"
+  },
+  {
+   "id": "e53",
+   "name": "Stolen personal-data reuse",
+   "type": "research-topic"
+  },
+  {
+   "id": "e54",
+   "name": "Credential dumping (WDigest, SAM, ProcDump)",
+   "type": "technique"
+  }
+ ],
+ "edges": [
+  {
+   "source": "s1",
+   "target": "e1",
+   "relation": "delivers",
+   "evidence": "s1: tampered installers install the DeviceSync Python RAT",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e2",
+   "relation": "deploys on some devices",
+   "evidence": "s1: native backdoor deployed on some devices",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e3",
+   "relation": "compromised vendor channel",
+   "evidence": "s1: official SoftwareOK download/update channel served tampered builds",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e4",
+   "relation": "uses",
+   "evidence": "s1: Microsoft lists T1195.002",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e15",
+   "relation": "hunts for AI/ML assets",
+   "evidence": "s1: operators searched victims for AI/ML packages",
+   "kind": "sourced"
+  },
+  {
+   "source": "e1",
+   "target": "e2",
+   "relation": "co-deployed with",
+   "evidence": "s1: both backdoors must be removed before releasing containment",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e5",
+   "relation": "infrastructure linked to",
+   "evidence": "s2: console contact tied to actor-controlled CyberStrikeAI instance",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e6",
+   "relation": "operator switched to modified",
+   "evidence": "s2: console replaced with ARTEX rebranded 'Hounded'",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e7",
+   "relation": "plants",
+   "evidence": "s2: PHP shells on three peer servers; T1505.003 listed",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e12",
+   "relation": "targets",
+   "evidence": "s2: ISP subscriber records queried",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e16",
+   "relation": "targets",
+   "evidence": "s2: Linux servers running custom PHP app",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e10",
+   "relation": "one victim in payments",
+   "evidence": "s2: a telecommunications and payments provider among seven likely AI-driven intrusions",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e15",
+   "relation": "case study of",
+   "evidence": "s2: Microsoft assesses AI-assisted orchestration, not full autonomy",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e6",
+   "relation": "defends against",
+   "evidence": "s3: detections and posture checks for ARTEX",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e8",
+   "relation": "profiles",
+   "evidence": "s3: Perception agent identified Storm-3358 using ARTEX",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e9",
+   "relation": "cites",
+   "evidence": "s3: references Microsoft's October report on Storm-0940's ARTEX use",
+   "kind": "sourced"
+  },
+  {
+   "source": "e8",
+   "target": "e10",
+   "relation": "targets",
+   "evidence": "s3: Storm-3358 targets financial-sector organizations",
+   "kind": "sourced"
+  },
+  {
+   "source": "e8",
+   "target": "e11",
+   "relation": "operates in",
+   "evidence": "s3: based in Cambodia, targets mostly Southeast Asia",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e7",
+   "relation": "detects",
+   "evidence": "s3: detection for web server spawning shells / executables in web roots",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e13",
+   "relation": "ships",
+   "evidence": "s4: local AI agent protection GA; MCP firewall preview",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e14",
+   "relation": "previews",
+   "evidence": "s4: vulnerability shielding, 'not a replacement for patching'",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e17",
+   "relation": "extends",
+   "evidence": "s4: features ship in Defender/Intune/Entra",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e17",
+   "relation": "detected by",
+   "evidence": "s1: Defender detections listed (e.g. Trojan:Python/VmBaseTool.MA!MTB)",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "s3",
+   "relation": "same framework family",
+   "evidence": "s2 operator moved to a modified ARTEX; s3 gives ARTEX detections (Microsoft says this alone does not link s2 to prior ARTEX activity)",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "s2",
+   "relation": "detections apply to",
+   "evidence": "Analysis: s3's 'web server spawning shells' detection matches s2's PHP-shell behaviour",
+   "kind": "analysis"
+  },
+  {
+   "source": "s2",
+   "target": "s1",
+   "relation": "shared lesson: eradication",
+   "evidence": "Analysis: s1 says reinstalling does not remove the threat; s2 says deleting one shell does not confirm recovery",
+   "kind": "analysis"
+  },
+  {
+   "source": "s4",
+   "target": "s2",
+   "relation": "shielding aimed at pre-patch attacks",
+   "evidence": "Analysis: s4 vulnerability shielding targets exploitation before patching, the window AI-tempo intrusions (s2) exploit",
+   "kind": "analysis"
+  },
+  {
+   "source": "e13",
+   "target": "e15",
+   "relation": "counters agent abuse",
+   "evidence": "Analysis: s4 agent protections address prompt injection against local agents; s1 operators show interest in AI/ML assets",
+   "kind": "analysis"
+  },
+  {
+   "source": "s5",
+   "target": "e18",
+   "relation": "attributed to",
+   "evidence": "s5: Kaspersky attributes the ShadowRelay/EAGERBEE/PhantomNet toolset to CoughingDown",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e19",
+   "relation": "deploys",
+   "evidence": "s5: EAGERBEE with new HiveMind plugin (50+ commands)",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e20",
+   "relation": "deploys",
+   "evidence": "s5: updated PhantomNet at <10 Russian orgs",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e21",
+   "relation": "deploys",
+   "evidence": "s5: ShadowRelay reaches machines without direct internet access",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e22",
+   "relation": "linked to campaign abusing",
+   "evidence": "s5: some activity connects to HelloNet, launched via ViPNet update system",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e23",
+   "relation": "targets",
+   "evidence": "s5: dozens of organizations in Russia and Belarus",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e24",
+   "relation": "targets",
+   "evidence": "s5: government agencies among victims",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e54",
+   "relation": "uses",
+   "evidence": "s5: WDigest enabled, SAM hive saved, renamed ProcDump",
+   "kind": "sourced"
+  },
+  {
+   "source": "e18",
+   "target": "e23",
+   "relation": "targets",
+   "evidence": "s5: CoughingDown activity against Russia/Belarus since at least 2022",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e25",
+   "relation": "exposes",
+   "evidence": "s6: Apiiro analysis of ShadowCloud operator repositories",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e26",
+   "relation": "uses",
+   "evidence": "s6: 104 operator GitHub repositories carried 80,409 commands",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e27",
+   "relation": "uploaded exploit for",
+   "evidence": "s6: Windows kernel exploit for CVE-2026-42980 uploaded once (success unconfirmed)",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e24",
+   "relation": "targets",
+   "evidence": "s6: requested files mostly government/diplomacy and military",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e28",
+   "relation": "claimed by",
+   "evidence": "s7: Handala claims ~130 GB theft and inmate-tablet bomb threats (partly verified by Reuters)",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e29",
+   "relation": "targets",
+   "evidence": "s7: three correctional-facility tech providers claimed; Prodigy confirmed an incident",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e24",
+   "relation": "targets",
+   "evidence": "s7: county jails in Texas, Oklahoma, Iowa",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e53",
+   "relation": "leaks",
+   "evidence": "s7: arrest-warrant records with partial SSNs among claimed material",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e30",
+   "relation": "preliminarily linked to",
+   "evidence": "s8: tools previously linked to North Korean hackers; not conclusive",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e31",
+   "relation": "targets",
+   "evidence": "s8: Greek General Secretariat for Information Systems and Digital Governance",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e24",
+   "relation": "targets",
+   "evidence": "s8: government IT systems",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e53",
+   "relation": "possible fraud use",
+   "evidence": "s8: investigators consider whether data was meant for future financial fraud",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e32",
+   "relation": "warning from",
+   "evidence": "s9: FBI PSA on autonomous AI frameworks",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e6",
+   "relation": "counts consoles of",
+   "evidence": "s9: Intezer: 7,596 ARTEX consoles first seen after Oct 8",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e5",
+   "relation": "lists",
+   "evidence": "s9: CyberStrikeAI among frameworks named in coverage",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e33",
+   "relation": "lists",
+   "evidence": "s9: Cairn, PentAGI, HexStrike named as agentic offensive frameworks",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e24",
+   "relation": "targets",
+   "evidence": "s9: government, law enforcement, critical infrastructure",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e15",
+   "relation": "update on",
+   "evidence": "s9: human-directed but largely automated intrusions",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "s2",
+   "relation": "update to",
+   "evidence": "s9: new FBI/Intezer data on the frameworks S2 documented (CyberStrikeAI, ARTEX)",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "s3",
+   "relation": "update to",
+   "evidence": "s9: ARTEX keeps spreading after going closed-source; S3 holds Microsoft's ARTEX detections",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e37",
+   "relation": "disclosed by",
+   "evidence": "s10: joint Anthropic/OpenAI statement",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e36",
+   "relation": "warnings from",
+   "evidence": "s10: NSA advisory; NCSC confirms discovery 'valid'",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e34",
+   "relation": "accelerates",
+   "evidence": "s10: labs move to PQC in H1 2027; NSA urges acceleration",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e35",
+   "relation": "Chrome to distrust",
+   "evidence": "s10: Chrome stops trusting CA keys using ECDSA P-256 from Mar 15, 2027",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e38",
+   "relation": "adds to KEV",
+   "evidence": "s11: Azure APIM Classic flaw, CVSS 9.8",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e39",
+   "relation": "adds to KEV",
+   "evidence": "s11: two PingIDM flaws, CVSS 9.3",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e40",
+   "relation": "adds to KEV",
+   "evidence": "s11: Acronis plugin flaw exploited in limited, targeted attacks",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e42",
+   "relation": "via",
+   "evidence": "s11: CISA KEV additions Dec 3 and Dec 4",
+   "kind": "sourced"
+  },
+  {
+   "source": "e38",
+   "target": "e41",
+   "relation": "used against",
+   "evidence": "s11: NSM reported targeting of energy companies in Norway",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e43",
+   "relation": "exploited",
+   "evidence": "s12: Canadian Cyber Centre cites exploitation of Veeam SPC flaws",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e44",
+   "relation": "exploited",
+   "evidence": "s12: VulnCheck honeypots saw >1,000 OpenEMR attacks",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e45",
+   "relation": "targets",
+   "evidence": "s12: OpenEMR is electronic medical records software",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e7",
+   "relation": "deploys",
+   "evidence": "s12: attackers deployed web shells on OpenEMR",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e46",
+   "relation": "announced by",
+   "evidence": "s13: UK government ransomware package",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e47",
+   "relation": "bans",
+   "evidence": "s13: public sector and CNI barred from paying ransoms",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e24",
+   "relation": "covers",
+   "evidence": "s13: public sector bodies incl. councils and schools",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e45",
+   "relation": "covers",
+   "evidence": "s13: hospitals named among covered bodies",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e48",
+   "relation": "profiles",
+   "evidence": "s14: TRM analysis of Asterium",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e49",
+   "relation": "exposure to",
+   "evidence": "s14: USD 1.4bn direct A7 exposure; Grinex and TokenSpot indirect exposure",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e50",
+   "relation": "likely part of",
+   "evidence": "s14: TRM says Asterium is 'likely' part of the sanctions evasion network",
+   "kind": "sourced"
+  },
+  {
+   "source": "e48",
+   "target": "e49",
+   "relation": "transacts with",
+   "evidence": "s14: confirmed direct transactions with A7-affiliated intermediaries",
+   "kind": "sourced"
+  },
+  {
+   "source": "s15",
+   "target": "e51",
+   "relation": "targets operators of",
+   "evidence": "s15: four suspects detained over BrixHub",
+   "kind": "sourced"
+  },
+  {
+   "source": "s15",
+   "target": "e52",
+   "relation": "investigated in",
+   "evidence": "s15: Paris prosecutor; Gendarmerie cyber unit",
+   "kind": "sourced"
+  },
+  {
+   "source": "s15",
+   "target": "e53",
+   "relation": "sold access to",
+   "evidence": "s15: lookup of stolen names, SSNs, banking information",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "s1",
+   "relation": "both abuse trusted update channels",
+   "evidence": "Analysis: HelloNet (S5) launched tools via ViPNet updates; S1 via a vendor's own installer/updater",
+   "kind": "analysis"
+  },
+  {
+   "source": "s6",
+   "target": "s5",
+   "relation": "parallel China-nexus espionage",
+   "evidence": "Analysis: both are Chinese-speaking espionage operations documented by Kaspersky against government targets; no source links the two clusters",
+   "kind": "analysis"
+  },
+  {
+   "source": "s11",
+   "target": "s3",
+   "relation": "same cloud service at risk",
+   "evidence": "Analysis: S3's posture list flags anonymous APIM operations; S11's exploited flaw is in APIM Classic",
+   "kind": "analysis"
+  },
+  {
+   "source": "s11",
+   "target": "s1",
+   "relation": "patching is not eradication",
+   "evidence": "Analysis: Microsoft says the APIM fix does not invalidate exposed credentials, the same lesson as S1/S2",
+   "kind": "analysis"
+  },
+  {
+   "source": "s12",
+   "target": "s2",
+   "relation": "machine-speed tempo",
+   "evidence": "Analysis: OpenEMR attacker reached a web shell in under four minutes, similar to S2's 13-minute spread",
+   "kind": "analysis"
+  },
+  {
+   "source": "s13",
+   "target": "s14",
+   "relation": "pressure on the money flows",
+   "evidence": "Analysis: payment bans (S13) and exposing cash-out rails (S14) both target cybercrime revenue",
+   "kind": "analysis"
+  },
+  {
+   "source": "s15",
+   "target": "s7",
+   "relation": "stolen data used to intimidate",
+   "evidence": "Analysis: BrixHub data linked to threats against police; Handala's claimed jail data includes warrant records",
+   "kind": "analysis"
+  },
+  {
+   "source": "s8",
+   "target": "s7",
+   "relation": "state-linked hits on public services",
+   "evidence": "Analysis: both involve state-linked suspicions against government systems (Iran-linked claim; preliminary DPRK indicators)",
+   "kind": "analysis"
+  }
+ ],
+ "storylines": [
+  {
+   "id": "t1",
+   "name": "Agentic attack frameworks go operational",
+   "story_ids": [
+    "s2",
+    "s3",
+    "s4",
+    "s9"
+   ],
+   "summary": "Open-source AI pentest frameworks (CyberStrikeAI, ARTEX and peers) are in real intrusions; the FBI has now broadened its warning, ARTEX consoles keep multiplying after the project went closed-source, and vendors are shipping detections and agent controls."
+  },
+  {
+   "id": "t2",
+   "name": "Trusted software, untrusted install",
+   "story_ids": [
+    "s1",
+    "s5",
+    "s6"
+   ],
+   "summary": "Attackers ride channels defenders trust: a utility vendor's own installer (S1), a security product's update system (HelloNet, S5) and public GitHub repositories as command-and-control (S6)."
+  },
+  {
+   "id": "t3",
+   "name": "Containment is not recovery",
+   "story_ids": [
+    "s1",
+    "s2",
+    "s11",
+    "s12"
+   ],
+   "summary": "Reinstalling, deleting one shell or applying a platform fix leaves persistence or stolen credentials behind: rotate secrets and hunt for web shells and SSH keys after patching."
+  },
+  {
+   "id": "t4",
+   "name": "State-linked hits on government networks",
+   "story_ids": [
+    "s5",
+    "s6",
+    "s7",
+    "s8"
+   ],
+   "summary": "China-nexus espionage against Russia/Belarus and 23 countries, an Iran-linked group's claimed jail-tech breach, and a Greek government intrusion with preliminary North Korean indicators."
+  },
+  {
+   "id": "t5",
+   "name": "Following the money",
+   "story_ids": [
+    "s13",
+    "s14",
+    "s15"
+   ],
+   "summary": "Governments and analysts squeeze cybercrime revenue: a UK ransom-payment ban, a sanctions-evasion exchange exposed on-chain, and arrests over a stolen-data lookup service."
+  }
+ ]
 }

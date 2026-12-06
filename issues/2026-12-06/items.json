@@ -1,6 +1,62 @@
 [
- {"title": "SoftwareOK Q-Dir and DesktopOK installers tampered to drop a Python RAT and a native backdoor", "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"},
- {"title": "Microsoft: AI-assisted framework (CyberStrikeAI) used against Linux servers", "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"},
- {"title": "Defending against ARTEX with Microsoft Perception", "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/"},
- {"title": "What's new in Microsoft Security: December 2026", "url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/"}
+ {
+  "title": "SoftwareOK Q-Dir and DesktopOK installers tampered to drop a Python RAT and a native backdoor",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
+ },
+ {
+  "title": "Microsoft: AI-assisted framework (CyberStrikeAI) used against Linux servers",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+ },
+ {
+  "title": "Defending against ARTEX with Microsoft Perception",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/"
+ },
+ {
+  "title": "What's new in Microsoft Security: December 2026",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/"
+ },
+ {
+  "title": "Kaspersky: CoughingDown's EAGERBEE, ShadowRelay and updated PhantomNet backdoors used against dozens of Russian and Belarusian organizations",
+  "url": "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/"
+ },
+ {
+  "title": "Operation ShadowCloud: GitHub commit history exposes 80,409 operator commands from a Chinese-speaking espionage operation",
+  "url": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html"
+ },
+ {
+  "title": "Handala claims breach of jail technology providers; bomb threats appeared on inmate tablets in Texas, Oklahoma and Iowa",
+  "url": "https://darkwebinformer.com/iran-linked-handala-hackers-breach-u-s-jail-systems/"
+ },
+ {
+  "title": "Greece investigates cyberattack on its digital-governance secretariat; preliminary findings point to possible North Korean involvement",
+  "url": "https://darkwebinformer.com/north-korean-hackers-suspected-in-greek-government-cyberattack/"
+ },
+ {
+  "title": "Update: FBI broadens warning on autonomous AI attack frameworks; Intezer counts 7,596 ARTEX consoles that appeared after the project went closed-source",
+  "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html"
+ },
+ {
+  "title": "AI labs report long-standing weaknesses in widely used cryptography; NSA and NCSC urge post-quantum migration; Chrome to distrust P-256 CA keys",
+  "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+ },
+ {
+  "title": "CISA KEV: PingIDM and Azure API Management (Classic) flaws exploited, Azure flaw used against Norwegian energy firms; Acronis cPanel/WHM backup plugin also exploited",
+  "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+ },
+ {
+  "title": "Veeam Service Provider Console and OpenEMR vulnerabilities exploited in the wild",
+  "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
+ },
+ {
+  "title": "UK to ban ransom payments by public sector and critical infrastructure, with mandatory incident reporting",
+  "url": "https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html"
+ },
+ {
+  "title": "TRM Labs: Uzbek exchange Asterium likely part of Russian sanctions-evasion network tied to A7, Grinex and Garantex fronts",
+  "url": "https://www.trmlabs.com/resources/blog/russias-global-sanctions-evasion-expands-into-uzbekistan-via-asterium-exchange"
+ },
+ {
+  "title": "France detains four suspects over BrixHub, a lookup site selling access to stolen personal and banking data",
+  "url": "https://darkwebinformer.com/france-detains-four-suspects-over-brixhub-stolen-data-site/"
+ }
 ]
