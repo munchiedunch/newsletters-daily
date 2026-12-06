@@ -1,0 +1,23 @@
+{
+ "top_line": "Inaugural issue. The clearest signal this week: open-source AI pentest frameworks are now showing up in real intrusions. Microsoft tied an ISP compromise to an attacker-run CyberStrikeAI console that later switched to a modified ARTEX, and separately published ARTEX detections that name a Cambodia-based, financially motivated cluster (Storm-3358) going after financial-sector organizations. Also: a supply-chain compromise of SoftwareOK's Q-Dir and DesktopOK installers that plants two backdoors which survive reinstalling the app.",
+ "notices": [
+  {
+   "level": "warn",
+   "text": "Scope note: this first issue covers 29 Nov \u2013 6 Dec 2026 (no prior issue to anchor a 48h window) and is shorter than usual: this run's network policy only allowed microsoft.com and cloud.google.com, so CISA, CERTs, news outlets, blockchain-analytics firms and market-data sites could not be opened. Google GTIG's newest posts were older than the window. There is no Markets brief today for the same reason, and the Research and Cyber x finance sections are thin."
+  }
+ ],
+ "why": {
+  "s1": "If you run Q-Dir or DesktopOK (Microsoft observed one infection path via a package-manager update to Q-Dir 12.83.0), note that Microsoft says closing or reinstalling the utility does not remove the RAT. Check for the Run value DeviceSyncUpdate_b2, the scheduled task \\UPnp\\MicrosoftEdge_dcntel and C:\\ProgramData\\Microsoft\\DeviceSync, and verify the outer installer's hash and signature. Microsoft's post includes KQL hunting queries and the full IOC tables.",
+  "s2": "Microsoft's timeline (subscriber records queried ~7 minutes in, shells on three peers within 13 minutes) shows the tempo defenders now face. Its hunting ideas transfer well to any Linux fleet: alert on PHP/Java/Node.js processes spawning shells or bursts of distinct commands, application-context reads of key/credential files, and curl uploads to ntfy.sh. <b>Analysis:</b> one of the seven unattributed victims is a telecommunications and payments provider, which is why this story also touches the finance thread.",
+  "s3": "Concrete detections that do not depend on ARTEX's noisy user agents: failed sign-ins roughly a second apart across hundreds of users, password spray followed by success, executables written to web roots. The posture list (anonymous upload operations, unauthenticated function apps, public storage) is a good self-audit for any cloud tenant. Note: the Storm-3358 description is the Perception agent's identification as reported in the article, not a separate Microsoft attribution statement.",
+  "s4": "The first vendor controls aimed squarely at local AI agents: Defender can audit/block malicious instructions and risky actions by supported agents, and Entra's MCP firewall (preview) limits which tools agents can reach. Vulnerability shielding (preview) is explicitly 'not a replacement for patching'. Vendor-described capabilities; not independently tested."
+ },
+ "connections": [
+  "<b>Sourced:</b> the CyberStrikeAI operator (S2) later moved to a modified ARTEX branded 'Hounded'; S3 is Microsoft's ARTEX defense guide. Microsoft cautions that ARTEX use alone does not link S2 to earlier ARTEX activity, because many unrelated actors use it.",
+  "<b>Sourced:</b> Storm-3358 (S3) targets financial-sector organizations mostly in Southeast Asia; S2 lists a telecommunications and payments provider among its likely AI-driven victims. The two are not linked by Microsoft.",
+  "<b>Analysis:</b> S1 and S2 share the same recovery lesson: removing the visible artifact (reinstalling the app, deleting one web shell) leaves persistence behind.",
+  "<b>Analysis:</b> S3's 'web server spawning shells' detection matches the PHP-shell behaviour in S2, and S4's vulnerability shielding targets the pre-patch window that fast, AI-assisted intrusions exploit."
+ ],
+ "markets": [],
+ "markets_unavailable": "No market-data or financial-news source was reachable from this run, and figures are only reported from pages actually opened."
+}
