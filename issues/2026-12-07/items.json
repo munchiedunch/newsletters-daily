@@ -1,0 +1,34 @@
+[
+ {
+  "title": "Unpatched Exchange Server OWA zero-day CVE-2026-145693 exploited; Exchange 2016/2019 will never get a fix",
+  "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
+ },
+ {
+  "title": "Group-IB: Patchwork targeted 123 organizations, mostly Pakistani government bodies, with the BADNEWS backdoor",
+  "url": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html"
+ },
+ {
+  "title": "UltraMob: Italian commercial spyware sat on Apple's App Store for about six months",
+  "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html"
+ },
+ {
+  "title": "Poland's PM says NSO Group had full access to data gathered with Pegasus; nine former officials charged",
+  "url": "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html"
+ },
+ {
+  "title": "LG Energy Solution halts battery production worldwide after cyberattack; 7 of 15 plants restarted, shares fall 2.7%",
+  "url": "https://therecord.media/lg-energy-cyberattack-factories"
+ },
+ {
+  "title": "SoK: security benchmarks for autonomous AI agents find a 'reasoning-to-execution gap' and an 'inverse scaling paradox'",
+  "url": "https://arxiv.org/abs/2612.06948"
+ },
+ {
+  "title": "Interview study: inside the industry move to post-quantum cryptography",
+  "url": "https://arxiv.org/abs/2612.07544"
+ },
+ {
+  "title": "Should an LLM agent override your IDS? In one test, the agent fixed 2 errors and introduced 16",
+  "url": "https://arxiv.org/abs/2612.06885"
+ }
+]
