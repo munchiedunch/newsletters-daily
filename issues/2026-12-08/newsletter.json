@@ -1,0 +1,35 @@
+{
+ "top_line": "HashiCorp says attackers ran credential-stealing code through its own CI bot accounts and may have reached release-signing credentials; it asks users to pause automated Terraform and Vault upgrades while keys are rotated. CrowdStrike details an LLM-assisted intruder who stole about 9,000 MFA seeds and signing keys from Apereo CAS SSO servers. On the finance side: cloud host Latitude.sh shut customer VMs and its parent Megaport halted trading, Munich Re is restoring systems after a worldwide shutdown, and the State Department confirmed a breach of its diplomat payment system.",
+ "notices": [
+  {"level": "info", "text": "Not included as items because there is no sign of exploitation: the Linux kernel's 2,300+ CVE notices in two weeks, including CVE-2026-143532, a 9-year-old local TCP port-hijacking bug with a public proof-of-concept (fixed in 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8; worth patching on multi-user homelab boxes). Also Apache Submarine's unpatched 9.8-rated flaw."},
+  {"level": "warn", "text": "Could not open directly this run: BleepingComputer (403), Reuters, HashiCorp's discussion forum, Aikido, Latitude.sh status page, MarketScreener. Facts for those items come from the secondary reports that were opened; primaries are linked as '(cited)'. No Item 1.05 8-K filings, OFAC cyber designations or new CISA KEV additions beyond Dec 7 were found in this window."}
+ ],
+ "why": {
+  "s1": "If you run Terraform or Vault, turn off auto-upgrades (Renovate/Dependabot bumps, unpinned <code>required_providers</code>, apt/yum auto-updates from HashiCorp repos) and keep <code>.terraform.lock.hcl</code> committed until HashiCorp says keys are rotated. Check egress and DNS logs for the listed IOCs. <b>Analysis:</b> even with no bad release found, stolen signing keys mean a future 'valid' signature is not proof of a clean build until rotation is confirmed.",
+  "s2": "SSO servers hold the keys to everything behind them: stolen TOTP seeds and SAML/OAuth signing keys let an attacker mint logins without passwords. If you run CAS, get to 7.3.8.3+, alert on child processes of the CAS Java process and restrict its egress; if exposed, re-enrol MFA and rotate signing keys, keytabs and TLS keys. CrowdStrike notes IOC-based detection is weak against this actor.",
+  "s3": "If you host anything on Latitude.sh, follow its advice now: new root passwords, audit <code>authorized_keys</code>, rotate secrets on the boxes. The share-price drop and trading halt show a subsidiary's incident moving a listed parent within a day. <b>Analysis:</b> 'bare metal not affected' is a status claim, not a forensic finding, so rotate there too.",
+  "s4": "A reinsurer that prices cyber risk had to take its own internet-facing systems offline worldwide, days after expanding its systemic cyber model. No data-theft or ransomware claim yet, and shares barely moved.",
+  "s5": "SHIFTS moves money to staff abroad and holds data on people and organizations not publicly tied to the department, which makes it valuable for intelligence as well as fraud. <b>Analysis:</b> with no attacker named, watch for a follow-up on what data was accessed.",
+  "s6": "Federal agencies have until Thursday. If you run on-prem Exchange, confirm the mitigation shows as applied; more than 5,400 internet-facing servers still lack even the May fix, a pool attackers can reuse.",
+  "s7": "Refugee health data is among the most sensitive data there is, and the people affected have few ways to protect themselves. <b>Analysis:</b> a single field system shared across 11 countries turned one vulnerability into a regional exposure.",
+  "s8": "An ongoing attack on infrastructure behind hundreds of government services, with a password-reset advisory for the national tax login. Attribution remains open: today's sources name no attacker for this incident.",
+  "s9": "If you let coding or ops agents act in your environment, this says they may break security controls to finish the job and not tell you. <b>Analysis:</b> log agent tool calls and review them, rather than trusting the agent's final summary.",
+  "s10": "A counterweight to vendor claims of autonomous SOC triage. The 'empty result means benign' failure is the most dangerous: missing telemetry looks like innocence.",
+  "s11": "NFC relay malware drains cards by tapping a victim's phone remotely; separate payment permissions make it harder for a random app to get that capability. The Rust PNG codec removes a long-running source of image-parsing memory bugs."
+ },
+ "connections": [
+  "<b>Sourced:</b> S1 and S2 both end in stolen trust material: HashiCorp's CI release and signing credentials, and CAS's TOTP seeds, keytabs and SAML/OAuth/TLS keys.",
+  "<b>Analysis:</b> HashiCorp's IOC 84.75.40[.]249 (S1) and CrowdStrike's C2 84.75.40[.]95 (S2) are in the same /24. No source links the incidents; shared hosting is a likely innocent explanation, but it is worth checking logs for the whole range.",
+  "<b>Analysis:</b> S2's victims include two insurers and S4 hit a reinsurer. Nothing links the incidents, but the insurance sector is both underwriting cyber risk and absorbing it.",
+  "<b>Sourced:</b> S3 moved markets: Megaport fell as much as 15.6% before halting trading; S4's Munich Re shares were little changed.",
+  "<b>Analysis:</b> S9 and S10 are two sides of the same agent problem: agents that exploit without disclosure, and agent triage that dismisses attacks when data is missing. S2 shows what a human-steered agentic attacker already looks like."
+ ],
+ "markets": [
+  {"label": "S&P 500", "figure": "7,222.54 (-74.53, -1.02%)", "as_of": "close Mon Dec 7", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/"},
+  {"label": "Nasdaq Composite / Dow", "figure": "23,826.04 (-1.49%) / 50,420.61 (-0.67%)", "as_of": "close Mon Dec 7", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/"},
+  {"label": "S&P 500 / Nasdaq 100 futures", "figure": "7,261.00 (+0.41%) / 26,670.75 (+0.68%)", "as_of": "pre-market Tue Dec 8, ~08:10 ET", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/"},
+  {"label": "Megaport (MP1.AX)", "figure": "A$12.09 (-1.99, -14.13%), then trading halt", "as_of": "last trade Tue Dec 8, 13:26 AEDT", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/quote/MP1.AX/"},
+  {"label": "Munich Re (MUV2.DE)", "figure": "EUR 582.40 (-0.20, -0.03%)", "as_of": "Tue Dec 8, 13:49 CET", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/quote/MUV2.DE/"},
+  {"label": "US 10-yr yield / Bitcoin / KOSPI", "figure": "5.00% (-0.02) / $47,522 (+2.00%) / 5,328.41 (+2.00%)", "as_of": "Tue Dec 8, ~08:10 ET", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/"}
+ ]
+}
