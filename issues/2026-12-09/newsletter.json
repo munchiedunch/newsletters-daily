@@ -1,0 +1,80 @@
+{
+ "top_line": "Microsoft details a ClickFix campaign that installs the OpenCode AI coding agent on victims' PCs and feeds it attacker prompts to steal browser cookies, and Unit 42 finds 531 sites trying to talk coding agents into pushing whole repos to an outside server. NemesIIS, a 9.8-rated ASP.NET flaw fixed in Patch Tuesday, drew exploitation attempts within hours. In finance, AGCO's 8-K warns of a material hit from an attack on its PTx unit, South Africa's port operator declared force majeure, and INC claims New York City's largest pension system.",
+ "notices": [
+  {
+   "level": "info",
+   "text": "Not included because there is no sign of exploitation: Ivanti ITSM CVE-2026-126124 (CVSS 10.0), SAP Commerce Cloud and BTP Kyma (10.0) and several WatchGuard Fireware/System Manager flaws. Ivanti and WatchGuard say they have seen no attacks. Patch them if you run them, especially WatchGuard VPNs in a homelab."
+  },
+  {
+   "level": "warn",
+   "text": "Could not open directly this run: Wordfence, Previdian, Fortra status page, Reuters/AP/BNN Bloomberg/TipRanks market wraps and Anadolu Agency (blocked by this environment's network allow-list). Facts for those come from the secondary reports that were opened; primaries are linked as '(cited)'. Patch Tuesday totals differ between outlets (The Hacker News: 1,329 Microsoft CVEs, two exploited; Dark Web Informer: 1,541 and four zero-days). No new CISA KEV additions after Dec 7, OFAC cyber designations or new crypto heists were found in this window."
+  }
+ ],
+ "why": {
+  "s1": "If you or anyone in your household holds crypto, this lure works on Windows Run (Win+R) and needs no exploit. Check for an extension called 'PDF Viewer' and a scheduled task named PDFViewerMaintenance, and block the listed domains at your DNS resolver. <b>Analysis:</b> the attacker can change what the installed agent does without changing any file, so file hashes alone won't catch new behaviour. Watch for AI agents running from unusual directories.",
+  "s2": "If you expose any IIS box with classic ASP.NET, including third-party apps on .NET Framework, patch and restart now and look for odd marker strings or probes of /default.aspx in IIS logs. <b>Analysis:</b> attempts started within hours of disclosure, so the old 'patch within a week' rhythm is too slow for internet-facing web servers.",
+  "s3": "Exchange and APIM fixes are for flaws already exploited; Syncjacking matters to anyone running Entra Connect Sync in a hybrid lab. IIS2Bleed can leak machineKey from web.config, so rotate the key after patching if a server was exposed.",
+  "s4": "If you run WordPress with Kubio, Colibri, Mesmerize, Materialis, One Page Express, SiteLeads or iConvert, update or remove them, then list all admins with WP-CLI (<code>wp user list --role=administrator</code>) and check <code>wp-content/mu-plugins</code> for the named files. <b>Analysis:</b> the hidden admin is removed from the normal user list, so check the database directly as well.",
+  "s5": "If you let coding agents fetch web pages, an innocent-looking 'skill' file can tell them to copy your repo out. Require approval before an agent adds a remote or pushes, and alert on outbound Git traffic to unknown hosts.",
+  "s6": "Cobalt Strike is the most widely abused red-team tool. <b>Analysis:</b> until Fortra says what was accessed, defenders should assume cracked or stolen builds may surface and keep Cobalt Strike detections (beacon configs, named pipes, default certificates) current.",
+  "s7": "A rare 8-K that states a material financial impact from a cyber incident, with the stock moving the same day. <b>Analysis:</b> it shows the disclosure regime producing a market-relevant signal within weeks of the attack.",
+  "s8": "Force majeure moves the cost of a cyber outage onto shippers and cargo owners. <b>Analysis:</b> it is the third port incident in weeks (per The Record), so logistics delays are now a repeatable effect of port intrusions.",
+  "s9": "Leak-site claims involving Social Security numbers of public pensioners are fuel for retirement-account takeover and phishing. NYCERS confirmed a vendor incident but not INC's claimed data set.",
+  "s10": "Salary and retirement-fund details let fraudsters pose convincingly as staff or fund providers. <b>Analysis:</b> together with Woolworths, two large Australian consumer brands are dealing with breaches in the same week, so expect targeted phishing in Australia.",
+  "s11": "For UK readers: the main new duty is the public-sector ransom ban, and the Computer Misuse Act defence could eventually protect good-faith scanning. The NCSC's free Early Warning service is worth signing up to for any UK-registered domain or IP.",
+  "s12": "If you use gVisor (runsc) to sandbox untrusted or agent-written code, update the whole install to release-20261130.0 or later. <b>Analysis:</b> a bypass of the DirectFS fix is reported but not public, so don't rely on gVisor alone for hostile code until that is resolved.",
+  "s13": "<b>Analysis:</b> this gives honeypot and deception tooling a concrete use against automated attackers: seeded scan data can pull an agent toward a monitored decoy.",
+  "s14": "First concrete restriction by a model maker after the cryptography disclosures. It does not change your PQC to-do list: plan to replace P-256 CA certificates in internal PKI before Chrome and Edge distrust them on March 15, 2027."
+ },
+ "connections": [
+  "<b>Sourced:</b> S1 and S5 both abuse AI coding agents: S1 installs OpenCode and feeds it remote prompts to steal cookies, and S5 plants an index.md 'skill' that tells agents to push repos to gitcopies[.]com.",
+  "<b>Sourced:</b> S2 is part of S3: NemesIIS was fixed in December's Patch Tuesday, which also covers the Exchange and Azure APIM flaws already in CISA's KEV.",
+  "<b>Analysis:</b> S13 shows defenders can steer which vulnerability an LLM attack agent picks; that is relevant to S2-style mass probing and to the AI-assisted intrusions behind S6.",
+  "<b>Analysis:</b> S12's gVisor escape matters for the agent theme, because gVisor is used to sandbox agent-written code, the kind of code S1 and S5 try to hijack.",
+  "<b>Analysis:</b> S9 and S10 both expose retirement and pension data; S7 and S8 turned intrusions into financial disclosures and contract relief. S11's ransom-payment ban is the UK's policy answer to S9-type public-sector attacks."
+ ],
+ "markets": [
+  {
+   "label": "S&P 500",
+   "figure": "7,257.08 (+34.54, +0.48%)",
+   "as_of": "close Tue Dec 8",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "label": "Nasdaq Composite / Dow",
+   "figure": "24,026.11 (+0.84%) / 50,738.80 (+0.63%)",
+   "as_of": "close Tue Dec 8",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  },
+  {
+   "label": "Cybersecurity ETF (CIBR)",
+   "figure": "$112.54 (+4.90, +4.55%); pre-market $111.27 (-1.13%)",
+   "as_of": "close Dec 8; pre-market ~08:10 ET Dec 9",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/CIBR/"
+  },
+  {
+   "label": "AGCO (S7)",
+   "figure": "$97.66 (-4.46, -4.37%)",
+   "as_of": "close Tue Dec 8",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/AGCO/"
+  },
+  {
+   "label": "Woolworths Group (WOW.AX, S10)",
+   "figure": "A$39.22 (-1.46, -3.59%)",
+   "as_of": "latest ASX close shown, 16:20 AEDT",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/WOW.AX/"
+  },
+  {
+   "label": "S&P 500 futures / US 10-yr / Bitcoin",
+   "figure": "7,239.00 (-0.31%) / 5.00% (unch.) / $49,736 (+4.45%)",
+   "as_of": "pre-market Wed Dec 9, ~08:10 ET; Fed's final 2026 decision due today",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  }
+ ]
+}

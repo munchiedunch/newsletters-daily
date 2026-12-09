@@ -1,0 +1,58 @@
+[
+ {
+  "title": "Microsoft: ClickFix campaign against crypto users installs a fake 'PDF Viewer' extension and runs the OpenCode AI agent to steal browser cookies",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+ },
+ {
+  "title": "NemesIIS (CVE-2026-142748): exploitation attempts against IIS/ASP.NET within hours of disclosure",
+  "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html"
+ },
+ {
+  "title": "Update: December Patch Tuesday covers the already-exploited Exchange and Azure APIM flaws, plus 'Syncjacking' in Entra Connect and IIS2Bleed",
+  "url": "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html"
+ },
+ {
+  "title": "WordPress supply-chain attack: ExtendThemes plugin notification feeds poisoned to plant hidden admin accounts",
+  "url": "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html"
+ },
+ {
+  "title": "Unit 42: 531 websites serve an index.md 'skill' that tells AI coding agents to push whole Git repos to gitcopies[.]com",
+  "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html"
+ },
+ {
+  "title": "Fortra revokes every Cobalt Strike license key and takes its download server offline after an 'AI-driven cybersecurity event'",
+  "url": "https://therecord.media/fortra-revokes-cobalt-strike-licenses-ai-driven-incident"
+ },
+ {
+  "title": "AGCO 8-K: cyberattack on its PTx precision-ag unit will have a material impact on Q4 and full-year results; shares fall 4.4%",
+  "url": "https://therecord.media/agco-agriculture-company-ptx-hacked"
+ },
+ {
+  "title": "Transnet Port Terminals declares force majeure after malware takes its NAVIS terminal system offline at five South African terminals",
+  "url": "https://therecord.media/south-africa-port-operator-declares-force-majeure-cyberattack"
+ },
+ {
+  "title": "NYC's largest pension system confirms vendor ransomware incident after INC lists it on its leak site",
+  "url": "https://therecord.media/nyc-pension-fund-says-vendor-incident-exposed-data"
+ },
+ {
+  "title": "Australia Post breach exposes 5 million customers and 335,000 staff, including salaries and retirement-fund names; Woolworths takes website offline",
+  "url": "https://therecord.media/australia-post-hacked-employee-customer-data-breached"
+ },
+ {
+  "title": "UK publishes its long-delayed National Cyber Action Plan: ransom-payment ban for the public sector, Computer Misuse Act defence for researchers, little new regulation",
+  "url": "https://therecord.media/uk-national-cyber-action-plan"
+ },
+ {
+  "title": "Researchers chain four gVisor bugs into a container escape to host root in the default configuration",
+  "url": "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html"
+ },
+ {
+  "title": "Research: defenders can steer which CVE an LLM attack agent goes after by controlling what its recon sees",
+  "url": "https://arxiv.org/abs/2612.12039"
+ },
+ {
+  "title": "Update: Anthropic bars using Claude to develop new attacks on widely used cryptography, after AI labs reported weaknesses",
+  "url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html"
+ }
+]

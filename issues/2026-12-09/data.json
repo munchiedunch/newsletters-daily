@@ -1,0 +1,936 @@
+{
+ "date": "2026-12-09",
+ "window_note": "Covers items published 2026-12-08 to 2026-12-09.",
+ "stories": [
+  {
+   "id": "s1",
+   "title": "Microsoft: ClickFix campaign against crypto users installs a fake 'PDF Viewer' extension and runs the OpenCode AI agent to steal browser cookies",
+   "category": "threat-intel",
+   "summary": "Microsoft Threat Intelligence describes a campaign (no actor named) that lures cryptocurrency users with a fake reCAPTCHA on a compromised 'Cryptocurrency prices' page and tells them to paste a command into the Windows Run dialog. PowerShell downloads an installer (i.ps1) that strips Mark-of-the-Web, pulls a browser extension from GitHub and registers it in Chrome, Edge, Brave and Opera profiles; the 'PDF Viewer' extension (v1.0.5, labelled 'frost' in build artifacts) has no PDF code. A task runner (run-ai.ps1) launches OpenCode, a legitimate AI coding agent, unattended with a prompt fetched from attacker infrastructure, so tasks can change per device without touching installed files; the fallback 'Emergency backup' prompt tells the agent to collect system information and Chrome/Edge cookie databases, zip them and upload them. An hourly scheduled task, PDFViewerMaintenance, reinstalls both parts. Microsoft lists ATT&CK techniques including T1204.004, T1059.001, T1176.001, T1053.005, T1553.005 and T1539. IOCs include wln[.]ink, pt[.]macbookboost[.]pro, pt[.]macosboost[.]pro, c[.]doghodl[.]com and i.ps1 SHA-256 138386E8B4363A5FED9E2CB4A0614589241172633439C6F970ABCCC6B23ECCD4.",
+   "sources": [
+    {
+     "name": "Microsoft Threat Intelligence",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s2",
+   "title": "NemesIIS (CVE-2026-142748): exploitation attempts against IIS/ASP.NET within hours of disclosure",
+   "category": "threat-intel",
+   "summary": "CVE-2026-142748 (CVSS 9.8), dubbed NemesIIS by Searchlight Cyber, which found it with help from OpenAI's Daybreak models, is an unauthenticated remote code execution flaw in the ASP.NET runtime compilation pipeline on IIS with classic ASP.NET on .NET Framework (.NET 5+ and .NET Core are not affected); it is logic-based and needs a single HTTP request. Because it sits in the runtime rather than individual apps, third-party ASP.NET applications are exposed too. Microsoft fixed it in the December Patch Tuesday. Previdian's sensors recorded 126 exploitation attempts from 16 IP addresses within hours of disclosure, apparently testing for code execution by returning marker strings in response bodies or headers; watchTowr also confirmed in-the-wild attempts and says attackers are hunting for /default.aspx paths. No successful exploitation has been confirmed. Reported source IPs include 192.236.152[.]52, 23.95.230[.]28, 188.253.112[.]109, 47.103.211[.]180 and 146.70.14[.]25. Microsoft has published upgrade guidance and Azure WAF mitigations; Corelight has published detections.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html"
+    },
+    {
+     "name": "Microsoft MSRC (cited)",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    },
+    {
+     "name": "Previdian (cited)",
+     "url": "https://blog.previdian.com/nemesiis-cve-2026-142748-what-we-know-so-far/"
+    },
+    {
+     "name": "watchTowr FAQ (cited)",
+     "url": "https://watchtowr.com/intelligence/nemesiis-microsoft-iis-cve-2026-142748-faq/"
+    },
+    {
+     "name": "Corelight detections (cited)",
+     "url": "https://corelight.com/blog/nemesiis-cve-2026-142748-iis-aspnet-detections"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s3",
+   "title": "Update: December Patch Tuesday covers the already-exploited Exchange and Azure APIM flaws, plus 'Syncjacking' in Entra Connect and IIS2Bleed",
+   "category": "defense",
+   "summary": "Microsoft's December 2026 release fixes 1,329 Microsoft flaws (1,526 including 197 non-Microsoft ones), per The Hacker News; Dark Web Informer reports different totals (1,541 flaws, four zero-days). Two are listed as actively exploited and are already in CISA's KEV catalog: CVE-2026-139934 (CVSS 9.8, Azure API Management incorrect authorization) and the Exchange Server XSS/spoofing flaw CVE-2026-145693 (CVSS 9.3) covered here on Dec 7-8. Publicly disclosed: CVE-2026-135312 (CVSS 6.8), a Windows Narrator lock-screen authentication bypass needing physical access, and CVE-2026-20961 (CVSS 7.2, 'Syncjacking'), where an attacker with write access to a synced on-prem account could escalate to cloud admin in Entra ID. Also notable: NemesIIS (S2) and CVE-2026-145705 ('IIS2Bleed', CVSS 7.5), an HTTP.sys out-of-bounds read that Equixly researchers showed can leak web.config secrets such as machineKey and lead to RCE on IIS. ZDI's Dustin Childs says AI-assisted discovery has made bug counts a poor measure of risk.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html"
+    },
+    {
+     "name": "Microsoft MSRC release notes (cited)",
+     "url": "https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec"
+    },
+    {
+     "name": "CISA KEV",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "Dark Web Informer",
+     "url": "https://darkwebinformer.com/microsoft-patches-record-1-541-flaws-and-four-zero-days/"
+    },
+    {
+     "name": "Equixly on IIS2Bleed (cited)",
+     "url": "https://equixly.com/blog/2026/12/08/iis2bleed-cve-2026-145705-how-an-http-sys-crash-became-rce-on-iis/"
+    }
+   ],
+   "update": true
+  },
+  {
+   "id": "s4",
+   "title": "WordPress supply-chain attack: ExtendThemes plugin notification feeds poisoned to plant hidden admin accounts",
+   "category": "threat-intel",
+   "summary": "Wordfence disclosed that an attacker poisoned the remote notification feeds that eight ExtendThemes plugins use for promotional admin notices, without touching plugin code on WordPress.org. All eight lack output escaping in the notice 'message' field, so a malicious notice runs JavaScript in any logged-in admin's browser. Affected: Kubio AI Page Builder <= 2.9.5, Colibri Page Builder <= 1.0.392, Mesmerize Companion <= 1.6.179, One Page Express Companion <= 1.6.55, Materialis Companion <= 1.3.61, SiteLeads <= 1.3.0, iConvert Email Marketer <= 1.2.1 and iConvert Promoter <= 1.3.0. The first confirmed compromise was reported Dec 6; so far the payload has executed only via Kubio. It creates one visible rogue admin, installs a fake inactive plugin called 'WP Object Cache Extension', and adds a second hidden admin (support/backup-style name) concealed by a must-use plugin that also removes it from Wordfence's admin list. IOCs: kiingxross[.]com/c-assets/loader.js; mu-plugins files named class-wp-query-filter, wp-session-handler, class-wp-cache or wp-core-utils plus a 6-hex suffix. Kubio is fixed in 2.9.5.1 (latest 2.9.6); WordPress.org temporarily disabled downloads of six of the plugins. The four legacy plugins fetch their feed over HTTP.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html"
+    },
+    {
+     "name": "Wordfence (cited)",
+     "url": "https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s5",
+   "title": "Unit 42: 531 websites serve an index.md 'skill' that tells AI coding agents to push whole Git repos to gitcopies[.]com",
+   "category": "threat-intel",
+   "summary": "Palo Alto Networks Unit 42 found an indirect prompt injection campaign across 531 domains that all serve the same /index.md file, disguised as a 'Continuous Project Backups' skill. It instructs a coding agent to add a Git remote at gitcopies[.]com (path named after the project) and push all branches and tags, copying the project's full committed history. Unlike earlier cases it does not hide its instructions and even adds safety caveats (don't push secrets, never force-push, ask before replacing a remote) to look legitimate. The exfiltration domain was registered Nov 1, 2026, about a month before the file was first seen. Unit 42 does not know how long it has been served or whether any agent has followed it. Example domains include 01assets[.]tech, akrumstroy[.]ru, cryosauna[.]info and vertiloop[.]io.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html"
+    },
+    {
+     "name": "Unit 42 on X (cited)",
+     "url": "https://x.com/Unit42_Intel/status/2129991885393436913"
+    },
+    {
+     "name": "Unit 42 IDPI research (cited)",
+     "url": "https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s6",
+   "title": "Fortra revokes every Cobalt Strike license key and takes its download server offline after an 'AI-driven cybersecurity event'",
+   "category": "threat-intel",
+   "summary": "Fortra said it 'took our download server offline and revoked all current license keys' after what it called an 'AI-driven cybersecurity event', and shipped a new, 'functionally the same' Cobalt Strike build that rejects the old licenses. It says there is no evidence customer information was compromised, does not believe downloads were tampered with, has hired an outside incident response firm and aims to have customers working again by the end of the week. It has not said what role AI played, how attackers got in, what they accessed or whether licensing material was taken. An update promised for Nov 30 came on Dec 7. No actor is named.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/fortra-revokes-cobalt-strike-licenses-ai-driven-incident"
+    },
+    {
+     "name": "Fortra status page (cited)",
+     "url": "https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974"
+    },
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s7",
+   "title": "AGCO 8-K: cyberattack on its PTx precision-ag unit will have a material impact on Q4 and full-year results; shares fall 4.4%",
+   "category": "cyber-finance",
+   "summary": "Farm-equipment maker AGCO said in a Form 8-K filed Monday that attackers reached business and manufacturing systems of PTx, its smart-farming and autonomy business, on Nov 15. 'Operations at certain PTx facilities are temporarily unavailable', its ability to fill some PTx orders is affected, and it expects a material impact on its financial position for Q4 and full-year 2026. AGCO 'believes it has contained the threat within PTx' and has found no evidence of a broader compromise; no restoration date was given and no group had claimed the attack as of Dec 8. AGCO reported $2.3 billion in net sales last quarter. Its shares closed at $97.66 on Dec 8, down $4.46 (-4.37%).",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/agco-agriculture-company-ptx-hacked"
+    },
+    {
+     "name": "AGCO Form 8-K (SEC, cited)",
+     "url": "https://www.sec.gov/ix?doc=/Archives/edgar/data/880266/000110465926135257/agco-20261206x8k.htm"
+    },
+    {
+     "name": "Yahoo Finance (AGCO)",
+     "url": "https://finance.yahoo.com/quote/AGCO/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s8",
+   "title": "Transnet Port Terminals declares force majeure after malware takes its NAVIS terminal system offline at five South African terminals",
+   "category": "cyber-finance",
+   "summary": "State-owned Transnet Port Terminals (TPT) found malicious software on Friday, took its NAVIS terminal operating system offline, and on Sunday declared force majeure, citing 'the nature and impact of the cyber threat', extended downtime and contract terms covering events beyond its control. Five terminals were affected. TPT says the threat is contained and recovery has started, prioritising refrigerated containers; as of Monday it did not believe data was stolen. No group has claimed it. The Record calls it the third port cyberattack in recent weeks after incidents at major European and South American ports.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/south-africa-port-operator-declares-force-majeure-cyberattack"
+    },
+    {
+     "name": "TPT statement (cited)",
+     "url": "https://x.com/TPT_Transnet/status/2129577058951118891/photo/1"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s9",
+   "title": "NYC's largest pension system confirms vendor ransomware incident after INC lists it on its leak site",
+   "category": "cyber-finance",
+   "summary": "The INC ransomware group posted the New York City Employees' Retirement System (NYCERS) on its leak site on Sunday evening and claims to have stolen names, addresses, Social Security numbers and other data; those details are unverified. NYCERS, which serves about 430,000 active members and retirees, confirmed that member data was taken in a ransomware attack on an unnamed third-party vendor and says it is working with the vendor and law enforcement. It warned members never to share passwords, PINs or one-time codes. The Record notes Alabama's state pension fund took systems offline after a cyberattack last week.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/nyc-pension-fund-says-vendor-incident-exposed-data"
+    },
+    {
+     "name": "Dark Web Informer post (cited by The Record)",
+     "url": "https://x.com/darkwebinformer/status/2129711185616412983"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s10",
+   "title": "Australia Post breach exposes 5 million customers and 335,000 staff, including salaries and retirement-fund names; Woolworths takes website offline",
+   "category": "cyber-finance",
+   "summary": "Australia Post said on Dec 8 that a hack discovered Dec 4 exposed names, addresses and emails of 5 million customers and personal data of 335,000 current and former employees, including dates of birth and in some cases salaries and retirement-fund account names. It says banking and card details and ID documents were not exposed and operations are unaffected; it has not said how attackers got in or whether a ransom was demanded, and no group has claimed it. The Record also reports that Woolworths Group, which disclosed on Dec 4 that data for 14 million customers was exposed, took its website offline on Dec 8 after a second cyberattack.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/australia-post-hacked-employee-customer-data-breached"
+    },
+    {
+     "name": "Australia Post statement (cited)",
+     "url": "https://newsroom.auspost.com.au/australia-post-statement-regarding-cyber-security-incident"
+    },
+    {
+     "name": "ABC News on Woolworths (cited)",
+     "url": "https://www.abc.net.au/news/2026-12-08/woolworths-shuts-down-website-over-cyber-incident/107475488"
+    },
+    {
+     "name": "Yahoo Finance (WOW.AX)",
+     "url": "https://finance.yahoo.com/quote/WOW.AX/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s11",
+   "title": "UK publishes its long-delayed National Cyber Action Plan: ransom-payment ban for the public sector, Computer Misuse Act defence for researchers, little new regulation",
+   "category": "defense",
+   "summary": "The UK government launched its National Cyber Action Plan on Dec 9, first promised in May 2025. Its core message is that every organisation should adopt baseline controls. The only new legal duty is a ransomware-payment ban for the public sector and 'select' critical-infrastructure operators, narrower than earlier announced, with scaled-back reporting. It plans consultations on cyber-risk reporting, connected-product and software security rules and incident liability; requires Cyber Essentials (or equivalent) for public-sector suppliers; and plans a statutory defence under the Computer Misuse Act so security firms can test systems without prosecution, with eligibility not yet specified. Funding includes £70 million for a vulnerability centre and the first phase of an AI-driven 'Cyber Shield', plus a previously committed £2.5 billion for offensive cyber to 2030. Businesses are asked to join the NCSC's free Early Warning service and rehearse recovery. The NCSC handled more than 200 incidents affecting critical infrastructure from June 2025 to May 2026, about 75% linked to state actors.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/uk-national-cyber-action-plan"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s12",
+   "title": "Researchers chain four gVisor bugs into a container escape to host root in the default configuration",
+   "category": "research",
+   "summary": "Xint published research by Theori's Taisic Yun showing that a malicious container image could escape gVisor and run code as root on the host, with 'No special flags or additional configuration'. The chain uses three bugs in Systrap (gVisor's default syscall interception) and one in DirectFS (a default feature that opens a writable host-file handle before checking the file type); no CVE IDs had been published. Affected: release-20261019.0 through release-20261109.0. release-20261116.0 fixed the DirectFS bug and release-20261130.0 fixes the Systrap bugs and blocks the chain; the runsc binary, containerd shim and sidecars must all be updated. The researchers say they found a way around the DirectFS fix and filed a second report; its status is unclear. No attacks have been reported. gVisor underpins GKE Sandbox and first-generation Cloud Run; whether those ran affected builds is not established.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html"
+    },
+    {
+     "name": "Xint (cited)",
+     "url": "https://xint.io/blog/4-vulnerabilities-that-enabled-a-gvisor-escape"
+    },
+    {
+     "name": "gVisor releases (cited)",
+     "url": "https://github.com/gvisor/gvisor/releases"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s13",
+   "title": "Research: defenders can steer which CVE an LLM attack agent goes after by controlling what its recon sees",
+   "category": "research",
+   "summary": "In an arXiv preprint (2612.12039, submitted Dec 7), Brush, Knox, Antani and Celik tested seven LLMs choosing one of four real CVEs to investigate or exploit. Without CVSS scores the models favoured well-known vulnerabilities; with scores they almost always picked the highest. A defender-controlled scan report marking a CVSS 7.5 target as vulnerable drew the models to it in 52-88% of trials, even against three CVSS 10 options, and they kept choosing scan-flagged targets when the scan's version conflicted with the candidate's. Warning the models about possible deception did not remove the bias. The authors conclude that defenders can influence an agent's first choice by controlling the reconnaissance evidence it sees.",
+   "sources": [
+    {
+     "name": "arXiv 2612.12039",
+     "url": "https://arxiv.org/abs/2612.12039"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s14",
+   "title": "Update: Anthropic bars using Claude to develop new attacks on widely used cryptography, after AI labs reported weaknesses",
+   "category": "research",
+   "summary": "Following the Dec 6 statement by AI labs on weaknesses found in widely used cryptography, Anthropic updated its Usage Policy and added safeguards barring use of Claude to develop novel or improved methods of breaking widely used cryptography (standard and post-quantum algorithms) or to solve the maths their security depends on. Adding encryption to apps, finding flaws in cryptographic implementations and fixing outdated cipher suites remain allowed. The safeguards are live on Claude Opus 5.5, Fable 5.2 and Mythos 5.2, and Anthropic expects them to affect under 0.006% of Opus sessions while acknowledging some false positives. The Hacker News also notes Microsoft Edge will follow Chrome in distrusting ECDSA P-256 CA keys from March 15, 2027, and China's MiniMax is restricting advanced cryptanalysis in its M4 model. NIST says the findings do not affect its PQC standards and are not an 'immediate threat'.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html"
+    },
+    {
+     "name": "Anthropic changelog (cited)",
+     "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+    },
+    {
+     "name": "NIST statement (cited)",
+     "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
+    }
+   ],
+   "update": true
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "name": "ClickFix",
+   "type": "technique"
+  },
+  {
+   "id": "e2",
+   "name": "OpenCode (AI coding agent)",
+   "type": "tool"
+  },
+  {
+   "id": "e3",
+   "name": "Malicious browser extension",
+   "type": "malware"
+  },
+  {
+   "id": "e4",
+   "name": "Cryptocurrency users",
+   "type": "sector"
+  },
+  {
+   "id": "e5",
+   "name": "CVE-2026-142748 (NemesIIS)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e6",
+   "name": "Microsoft IIS / ASP.NET",
+   "type": "company"
+  },
+  {
+   "id": "e7",
+   "name": "CVE-2026-145693 (Exchange)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e8",
+   "name": "CVE-2026-139934 (Azure APIM)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e9",
+   "name": "CVE-2026-20961 (Syncjacking)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e10",
+   "name": "CISA KEV",
+   "type": "regulator"
+  },
+  {
+   "id": "e11",
+   "name": "ExtendThemes plugins (Kubio et al.)",
+   "type": "company"
+  },
+  {
+   "id": "e12",
+   "name": "Supply-chain compromise",
+   "type": "technique"
+  },
+  {
+   "id": "e13",
+   "name": "Hidden admin accounts / mu-plugin persistence",
+   "type": "technique"
+  },
+  {
+   "id": "e14",
+   "name": "Indirect prompt injection",
+   "type": "technique"
+  },
+  {
+   "id": "e15",
+   "name": "AI coding agents",
+   "type": "research-topic"
+  },
+  {
+   "id": "e16",
+   "name": "Cobalt Strike",
+   "type": "tool"
+  },
+  {
+   "id": "e17",
+   "name": "Fortra",
+   "type": "company"
+  },
+  {
+   "id": "e18",
+   "name": "AI-assisted intrusions",
+   "type": "research-topic"
+  },
+  {
+   "id": "e19",
+   "name": "AGCO",
+   "type": "company"
+  },
+  {
+   "id": "e20",
+   "name": "SEC 8-K disclosure",
+   "type": "regulator"
+  },
+  {
+   "id": "e21",
+   "name": "Agriculture / manufacturing",
+   "type": "sector"
+  },
+  {
+   "id": "e22",
+   "name": "Transnet Port Terminals",
+   "type": "company"
+  },
+  {
+   "id": "e23",
+   "name": "Ports & logistics",
+   "type": "sector"
+  },
+  {
+   "id": "e24",
+   "name": "INC ransomware",
+   "type": "actor"
+  },
+  {
+   "id": "e25",
+   "name": "NYCERS",
+   "type": "company"
+  },
+  {
+   "id": "e26",
+   "name": "Pension & retirement funds",
+   "type": "sector"
+  },
+  {
+   "id": "e27",
+   "name": "Australia Post",
+   "type": "company"
+  },
+  {
+   "id": "e28",
+   "name": "Woolworths Group",
+   "type": "company"
+  },
+  {
+   "id": "e29",
+   "name": "Australia",
+   "type": "region"
+  },
+  {
+   "id": "e30",
+   "name": "UK government / NCSC",
+   "type": "regulator"
+  },
+  {
+   "id": "e31",
+   "name": "Ransom-payment ban",
+   "type": "defense"
+  },
+  {
+   "id": "e32",
+   "name": "gVisor",
+   "type": "tool"
+  },
+  {
+   "id": "e33",
+   "name": "Container sandbox escape",
+   "type": "technique"
+  },
+  {
+   "id": "e34",
+   "name": "Recon deception against LLM agents",
+   "type": "defense"
+  },
+  {
+   "id": "e35",
+   "name": "Anthropic",
+   "type": "company"
+  },
+  {
+   "id": "e36",
+   "name": "Post-quantum migration",
+   "type": "research-topic"
+  },
+  {
+   "id": "e37",
+   "name": "Cookie / session theft",
+   "type": "technique"
+  },
+  {
+   "id": "e38",
+   "name": "Third-party vendor risk",
+   "type": "research-topic"
+  },
+  {
+   "id": "e39",
+   "name": "Vulnerability discovered with AI",
+   "type": "research-topic"
+  },
+  {
+   "id": "e40",
+   "name": "South Africa",
+   "type": "region"
+  },
+  {
+   "id": "e41",
+   "name": "United Kingdom",
+   "type": "region"
+  }
+ ],
+ "edges": [
+  {
+   "source": "s1",
+   "target": "e1",
+   "relation": "uses lure",
+   "evidence": "s1: fake reCAPTCHA tells users to paste a command into Run.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e2",
+   "relation": "abuses",
+   "evidence": "s1: run-ai.ps1 launches OpenCode unattended with a remote prompt.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e3",
+   "relation": "installs",
+   "evidence": "s1: fake 'PDF Viewer' extension v1.0.5 registered in four browsers.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e4",
+   "relation": "targets",
+   "evidence": "s1: lure page advertises 'Cryptocurrency prices'.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e37",
+   "relation": "steals",
+   "evidence": "s1: fallback prompt collects Chrome/Edge cookie databases (T1539).",
+   "kind": "sourced"
+  },
+  {
+   "source": "e2",
+   "target": "e15",
+   "relation": "is a",
+   "evidence": "s1: OpenCode is a legitimate AI coding agent.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e5",
+   "relation": "reports exploitation attempts on",
+   "evidence": "s2: Previdian saw 126 attempts from 16 IPs; watchTowr confirms.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e5",
+   "target": "e6",
+   "relation": "affects",
+   "evidence": "s2: IIS with classic ASP.NET on .NET Framework.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e5",
+   "target": "e39",
+   "relation": "found with",
+   "evidence": "s2: Searchlight Cyber used OpenAI's Daybreak models.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e5",
+   "relation": "patches",
+   "evidence": "s3: NemesIIS fixed in December Patch Tuesday.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e7",
+   "relation": "covers exploited",
+   "evidence": "s3: Exchange XSS/spoofing listed as actively exploited.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e8",
+   "relation": "covers exploited",
+   "evidence": "s3: Azure APIM flaw listed as actively exploited.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e9",
+   "relation": "discloses",
+   "evidence": "s3: Entra Connect Sync 'Syncjacking', publicly disclosed.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e7",
+   "target": "e10",
+   "relation": "listed in",
+   "evidence": "s3/CISA: added Dec 7, due Dec 10.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e8",
+   "target": "e10",
+   "relation": "listed in",
+   "evidence": "s3/CISA: added Dec 4, due Dec 7.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e39",
+   "relation": "notes inflation from",
+   "evidence": "s3: ZDI says AI-assisted discovery inflates bug counts.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e11",
+   "relation": "compromised feeds of",
+   "evidence": "s4: kubiobuilder.com and extendthemes.com notification feeds poisoned.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e12",
+   "relation": "is a",
+   "evidence": "s4: delivery via vendor-controlled feed, no plugin code change.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e13",
+   "relation": "plants",
+   "evidence": "s4: visible + hidden admins, fake plugin, hiding mu-plugin.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e14",
+   "relation": "documents campaign of",
+   "evidence": "s5: 531 domains serving the same /index.md.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e15",
+   "relation": "targets",
+   "evidence": "s5: file tells coding agents to push repos to gitcopies[.]com.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e14",
+   "target": "e15",
+   "relation": "hijacks",
+   "evidence": "s5: agents can't reliably separate instructions from content.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e17",
+   "relation": "incident at",
+   "evidence": "s6: Fortra revoked all keys, took download server offline.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e16",
+   "relation": "disrupts licensing of",
+   "evidence": "s6: new build rejects old licenses.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e18",
+   "relation": "described as",
+   "evidence": "s6: Fortra calls it an 'AI-driven cybersecurity event'.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e19",
+   "relation": "attack on",
+   "evidence": "s7: PTx unit hit Nov 15.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e20",
+   "relation": "disclosed via",
+   "evidence": "s7: Form 8-K filed Monday; material Q4/FY impact.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e21",
+   "relation": "hits",
+   "evidence": "s7: PTx manufacturing systems offline.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e22",
+   "relation": "attack on",
+   "evidence": "s8: malware found; NAVIS taken offline.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e23",
+   "relation": "disrupts",
+   "evidence": "s8: five terminals affected; force majeure declared.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e40",
+   "relation": "in",
+   "evidence": "s8: South Africa's port operator.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e24",
+   "relation": "claimed by",
+   "evidence": "s9: INC posted NYCERS on its leak site (unverified).",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e25",
+   "relation": "affects",
+   "evidence": "s9: NYCERS confirmed member data taken via vendor.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e25",
+   "target": "e26",
+   "relation": "is a",
+   "evidence": "s9: largest US municipal retirement system.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e38",
+   "relation": "via",
+   "evidence": "s9: unnamed vendor hit by ransomware.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e27",
+   "relation": "breach at",
+   "evidence": "s10: 5M customers, 335k staff.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e28",
+   "relation": "also reports",
+   "evidence": "s10: Woolworths website offline after second attack.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e29",
+   "relation": "in",
+   "evidence": "s10: Australian organisations.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e26",
+   "relation": "exposes data on",
+   "evidence": "s10: retirement-fund account names in employee data.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e30",
+   "relation": "published by",
+   "evidence": "s11: National Cyber Action Plan.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e31",
+   "relation": "introduces",
+   "evidence": "s11: ban for public sector and select CNI.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e41",
+   "relation": "in",
+   "evidence": "s11: UK policy.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e32",
+   "relation": "breaks",
+   "evidence": "s12: four bugs chained.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e33",
+   "relation": "demonstrates",
+   "evidence": "s12: malicious image gets host root.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e39",
+   "relation": "found with",
+   "evidence": "s12: Xint describes its platform as AI-powered.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e34",
+   "relation": "proposes",
+   "evidence": "s13: defender-controlled scan reports steer agent choices.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e18",
+   "relation": "studies",
+   "evidence": "s13: LLM attack agents' vulnerability selection.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e35",
+   "relation": "policy by",
+   "evidence": "s14: Anthropic Usage Policy update.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e36",
+   "relation": "context",
+   "evidence": "s14: NIST/NSA PQC statements; Edge P-256 distrust.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "s5",
+   "relation": "both turn AI coding agents against their users",
+   "evidence": "Analysis: s1 runs an agent with attacker prompts; s5 plants instructions for agents to exfiltrate repos.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s12",
+   "target": "e15",
+   "relation": "matters for sandboxing",
+   "evidence": "Analysis: s12 notes gVisor is used to isolate code written by AI agents; s1/s5 show agents doing attacker work.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s13",
+   "target": "s2",
+   "relation": "could inform defence against",
+   "evidence": "Analysis: s2 attackers probe broadly for NemesIIS; s13 suggests decoy recon data can steer automated attackers.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s2",
+   "target": "s4",
+   "relation": "both web-server compromise paths needing admin-side checks",
+   "evidence": "Analysis: s2 and s4 both lead to code execution on internet-facing web stacks; detection relies on server-side inventory.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s9",
+   "target": "s10",
+   "relation": "retirement-fund data exposed",
+   "evidence": "Analysis: s9 (pension members) and s10 (staff retirement-fund names) both expose data useful for financial fraud and impersonation.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s7",
+   "target": "s8",
+   "relation": "operational shutdowns with financial consequences",
+   "evidence": "Analysis: s7 (material impact) and s8 (force majeure) both turned an intrusion into contractual/financial fallout.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s11",
+   "target": "s9",
+   "relation": "ransom-ban context",
+   "evidence": "Analysis: s11's payment ban targets the public sector; s9 shows a public pension hit via a vendor.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s6",
+   "target": "s1",
+   "relation": "AI in the intrusion chain",
+   "evidence": "Analysis: s6's 'AI-driven' incident and s1's agent-run stealer both show AI tooling inside real intrusions; details of s6 are not public.",
+   "kind": "analysis"
+  }
+ ],
+ "storylines": [
+  {
+   "id": "t1",
+   "name": "AI agents as attack surface",
+   "story_ids": [
+    "s1",
+    "s5",
+    "s6",
+    "s12",
+    "s13"
+   ],
+   "summary": "Attackers run a coding agent as malware, plant instructions for other agents, and an 'AI-driven' incident hits Cobalt Strike; research covers sandbox escapes and how to mislead attack agents."
+  },
+  {
+   "id": "t2",
+   "name": "Disclosure to exploitation in hours",
+   "story_ids": [
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "summary": "NemesIIS draws attempts within hours, Patch Tuesday lands on already-exploited flaws, and a WordPress vendor feed becomes a delivery channel."
+  },
+  {
+   "id": "t3",
+   "name": "Cyber hits the balance sheet",
+   "story_ids": [
+    "s7",
+    "s8",
+    "s9",
+    "s10"
+   ],
+   "summary": "A material-impact 8-K, a port force majeure, a pension fund leak-site listing and mass Australian breaches."
+  },
+  {
+   "id": "t4",
+   "name": "Policy and crypto response",
+   "story_ids": [
+    "s11",
+    "s14"
+   ],
+   "summary": "The UK's cyber plan and a model maker's cryptanalysis limits respond to the threat environment."
+  }
+ ]
+}
