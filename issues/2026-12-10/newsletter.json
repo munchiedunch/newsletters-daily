@@ -1,0 +1,40 @@
+{
+ "top_line": "NemesIIS is now a mass-exploitation event: Huntress counts 2,261 hit hosts, and attackers are stealing ASP.NET machineKeys that can let them back in after patching. Patch and rotate keys. CISA added six exploited flaws to KEV, including F5 BIG-IP APM and Cisco Secure Email Gateway. Check Point details 'Caspian Raven' stealing energy-sector email across Central Asia, and Dragos names TURNTAG, malware that rewrote safety values on ~300 PLCs. In finance, the parent of International Bank of Commerce disclosed customer-data theft and extortion in an 8-K.",
+ "notices": [
+  {"level": "warn", "text": "Could not open directly this run (blocked by this environment's network allow-list or 403): CISA's KEV web page (the KEV JSON feed was used), Dragos, Previdian, SlowMist, Cisco and F5 advisories, Microsoft Security blog, Talos, BleepingComputer, SecurityWeek, SEC EDGAR and AP/Reuters market wraps. Facts for those come from the secondary reports linked with each item."},
+  {"level": "info", "text": "Leak-site check: Dark Web Informer lists a Dec 9 sale claim by 'CaptainZap' for data of Mais Ágil, a Brazilian HR/ERP product (20,358 logins claimed). Unverified, with no vendor statement, so it is not a story. Source: https://darkwebinformer.com/mais-agil-breach-claim-20-358-logins-allegedly-exposed/"}
+ ],
+ "why": {
+  "s1": "Any internet-facing IIS server running classic ASP.NET, including RD Web Access, Exchange and SharePoint front ends, is a target. <b>Analysis:</b> because machineKey theft survives patching, a server that was exposed before Dec 8 should be treated as possibly compromised. Rotate its keys and look for web shells, not just apply the update.",
+  "s2": "Gives defenders request-layer detections for two IIS bugs whose exploitation may leave no process trail. The Range-header logging change is worth making even after patching.",
+  "s3": "<b>Analysis:</b> the tradecraft (password spraying, VPN logins, cloudflared tunnels, EWS mailbox export) uses legitimate tools that ordinary security products often miss. MFA on VPN and OWA plus alerts on new cloudflared or Plink binaries are the practical counters.",
+  "s4": "It is a rare documented case of malware tampering with physical process values at scale, without any exploit. Dragos says CIP Security stopped it. <b>Analysis:</b> internet-exposed PLCs on cellular routers remain the soft spot.",
+  "s5": "F5 BIG-IP APM is a remote-access gateway and the RCE needs no authentication, with a Dec 12 federal deadline. The WhatsApp and Linux kernel KEV entries are worth checking on personal devices and homelab hosts too.",
+  "s6": "A crafted email alone gives root on the mail gateway. Auto-updating customers are already fixed, but anyone who disabled Anti-Spam engine auto-updates should run Cisco's log check and update.",
+  "s7": "This moves Ivanti ITSM from 'patch soon' to 'being probed'. <b>Analysis:</b> it fits this week's pattern of attacks starting within a day of a fix.",
+  "s8": "No exploit was needed: one valid admin credential plus a normal module install turned a trusted site into a phishing host. Huntress's logs show the scanning that came first.",
+  "s9": "A bank has filed an SEC disclosure for theft of SSNs and account data obtained by impersonating staff. It is one of several 8-K cyber disclosures this week.",
+  "s10": "The lure abuses a real Dropbox service, and the payload also targets developer and cloud credentials, not just wallets. Any seed phrase entered into the fake apps should be treated as burned.",
+  "s11": "Shows public-private disruption of the scam-compound economy: communications links were cut and wallet balances referred for freezing.",
+  "s12": "<b>Analysis:</b> as fixes for exploited flaws now land and get weaponised within hours (S1, S7), spotting silent security fixes early matters. This benchmark shows today's agents are not yet reliable at it.",
+  "s13": "It puts a number on a hidden tax on Solana traders and points to validator ordering privileges as a lever. That is relevant to anyone trading on Solana DEXs.",
+  "s14": "Gives a baseline for how much actionable PLC detail models already hold. <b>Analysis:</b> this matters on both sides, given Dragos's low-confidence suspicion that an LLM helped choose TURNTAG's values."
+ },
+ "connections": [
+  "<b>Sourced:</b> S2's Elastic rules detect attempts on NemesIIS, the flaw S1 shows being mass-exploited, and on iis2bleed, which can also leak the machineKey that S1's attackers steal.",
+  "<b>Sourced:</b> CISA's Dec 9 KEV batch ties S1 (NemesIIS), S5 (two F5 flaws) and S6 (Cisco SEG) together under Dec 12 and Dec 23 deadlines.",
+  "<b>Sourced:</b> Check Point links S3's Caspian Raven to TAG-110 Word-template techniques only. TAG-110 overlaps UAC-0063, which CERT-UA links to APT28 with medium confidence. No direct APT28 attribution is made.",
+  "<b>Analysis:</b> S3 (FortiGate VPNs), S5 (BIG-IP APM), S6 (email gateway) and S7 (Ivanti ITSM) all hit internet-facing appliances or management servers, the theme of storyline 'Gateways and the patch race'.",
+  "<b>Analysis:</b> S12's 'patchless window' research describes the race S1 and S7 show in practice, with attacks starting within hours to a day of a fix.",
+  "<b>Analysis:</b> S14's finding that models recall 85% of PLC facts is context for Dragos's low-confidence suspicion that an LLM helped generate TURNTAG's target values (S4).",
+  "<b>Analysis:</b> S9, S10 and S11 are all fraud and theft that start with trusted-looking communication: staff impersonation at a bank, a real DocSend page, and scam-compound romance lures."
+ ],
+ "markets": [
+  {"label": "S&P 500", "figure": "7,258.07 (+0.99, +0.01%)", "as_of": "close Wed Dec 9", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/quote/%5EGSPC/"},
+  {"label": "Nasdaq Composite / Dow", "figure": "24,063.38 (+0.16%) / 50,735.17 (-0.01%)", "as_of": "close Wed Dec 9", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/quote/%5EIXIC/"},
+  {"label": "Fed funds target range", "figure": "Raised 1/4 pt to 4-4 1/4%; statement says 'Inflation remains elevated'", "as_of": "FOMC statement, Dec 9, 2:00 pm ET", "source_name": "Federal Reserve", "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"},
+  {"label": "Cybersecurity ETF (CIBR)", "figure": "$109.59 (-2.95, -2.62%)", "as_of": "close Wed Dec 9", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/quote/CIBR/"},
+  {"label": "International Bancshares (IBOC, S9)", "figure": "$60.57 (-0.90, -1.46%)", "as_of": "close Wed Dec 9", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/quote/IBOC/"},
+  {"label": "US 10-yr yield / S&P futures / Bitcoin", "figure": "4.937% (-0.067) / 7,221.25 (-0.59%) / $48,391 (-2.42%)", "as_of": "yield close Dec 9; futures ~08:02 ET and BTC 13:12 UTC Dec 10", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/"}
+ ]
+}

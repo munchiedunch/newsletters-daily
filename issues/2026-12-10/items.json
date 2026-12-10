@@ -1,0 +1,58 @@
+[
+ {
+  "title": "Update: NemesIIS goes mass-exploited — Huntress counts 2,261 hit hosts, attackers steal ASP.NET machineKeys from RD Web Access servers; CISA sets a Dec 12 deadline",
+  "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+ },
+ {
+  "title": "Elastic ships two ES|QL rules for NemesIIS and iis2bleed exploit attempts in IIS logs — and shows how to log the Range header IIS normally drops",
+  "url": "https://www.elastic.co/security-labs/threat-command/nemesiis-iis2bleed-detection"
+ },
+ {
+  "title": "Check Point: 'Caspian Raven' spies on energy, defense and government targets across Central Asia and the Caucasus via password spraying, FortiGate VPNs and Exchange mailbox theft",
+  "url": "https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/"
+ },
+ {
+  "title": "Dragos: TURNTAG, the tenth known ICS malware, rewrote alarm, limit and shutdown values on ~300 internet-exposed Rockwell CompactLogix PLCs",
+  "url": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html"
+ },
+ {
+  "title": "CISA adds six exploited flaws to KEV, including F5 BIG-IP APM RCE (CVE-2026-145717) and an F5 AI Guardrails SSRF, both confirmed exploited by F5",
+  "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html"
+ },
+ {
+  "title": "Cisco Secure Email Gateway: crafted email headers give root via the Anti-Spam engine (CVE-2026-131530), exploited in the wild; Cisco publishes a log check",
+  "url": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html"
+ },
+ {
+  "title": "Update: Previdian honeypots catch a .NET deserialization RCE attempt against Ivanti ITSM a day after the CVSS 10.0 fix",
+  "url": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html"
+ },
+ {
+  "title": "Huntress: attacker with a valid Drupal admin login installs a fake 'edge_metrics' module as a web shell and hosts a Microsoft 365 phishing proxy on the victim's own site",
+  "url": "https://www.huntress.com/blog/drupal-webshell-attack"
+ },
+ {
+  "title": "International Bank of Commerce parent files 8-K: impersonation of staff led to theft of customer SSNs and account data from an offsite cloud account, followed by extortion",
+  "url": "https://therecord.media/texas-bank-cyberattack-ransomware"
+ },
+ {
+  "title": "SlowMist: Dropbox DocSend links push a ClickOnce installer that swaps Ledger and Trezor apps for seed-stealing fakes and harvests cloud and developer credentials",
+  "url": "https://darkwebinformer.com/hackers-abuse-docsend-to-steal-crypto-wallet-credentials/"
+ },
+ {
+  "title": "Thai police 'Operation Disruption Week' against Myanmar scam compounds: 50 arrests, links cut to 40 compounds, $4.5M referred for freezing",
+  "url": "https://www.chainalysis.com/blog/operation-disruption-week-myanmar-scam-centers/"
+ },
+ {
+  "title": "PatchlessBench: the best coding agent misses 59% of high-severity open-source fixes hidden in public commits before advisories appear",
+  "url": "https://arxiv.org/abs/2612.13924"
+ },
+ {
+  "title": "Research: first systematic study of sandwich attacks on Solana finds $2.8M profit in three months and validator-privilege tricks behind a large share",
+  "url": "https://arxiv.org/abs/2612.13805"
+ },
+ {
+  "title": "OTKnow benchmark: LLMs recall 85% of PLC facts from training data alone, 44-57% for relays, nuclear I&C and drones",
+  "url": "https://arxiv.org/abs/2612.15217"
+ }
+]

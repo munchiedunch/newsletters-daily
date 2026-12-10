@@ -1,0 +1,958 @@
+{
+ "date": "2026-12-10",
+ "window_note": "Covers items published 2026-12-09 to 2026-12-10.",
+ "stories": [
+  {
+   "id": "s1",
+   "title": "Update: NemesIIS goes mass-exploited — Huntress counts 2,261 hit hosts, attackers steal ASP.NET machineKeys from RD Web Access servers; CISA sets a Dec 12 deadline",
+   "category": "threat-intel",
+   "summary": "A day after exploitation attempts began, NemesIIS (CVE-2026-142748, CVSS 9.8), the unauthenticated code-injection flaw in classic ASP.NET on .NET Framework fixed on Dec 8, is being exploited at scale. Huntress said that as of Dec 10 02:30 UTC it had seen 2,261 hosts impacted. Payloads it observed include a Rust-based dropper pulled from a Cloudflare R2 URL that installs an XMRig miner, and a separate wave against Remote Desktop gateways and servers running the IIS-based RD Web Access (29 hosts, 17:16-19:15 UTC) that delivered a small in-memory .NET DLL (m15.dll) which steals the ASP.NET machineKey. Huntress warns that with the machineKey attackers can forge ViewState and potentially get back in after patching, so it recommends regenerating machineKeys even on patched servers. Commands it studied hunted for machine keys, connection strings, Windows credentials, API secrets and cloud metadata credentials, added a Defender exclusion for C:\\ProgramData\\netsvc and dropped .ASPX web shells. Unit 42 says it saw in-the-wild exploitation within hours of disclosure, that PoCs are public, and that Cortex Xpanse counted more than 1.2 million internet-exposed ASP.NET instances on about 869,000 IPs running an affected .NET Framework line in the week before the patch. The Record reports Shadowserver, GreyNoise, Defused and watchTowr also saw widespread exploitation, and that Searchlight Cyber and OpenAI, who reported the bug on Dec 2, published the full write-up because of it. CISA added CVE-2026-142748 to KEV on Dec 9 with a Dec 12 due date; the UK NCSC issued an active-exploitation alert.",
+   "sources": [
+    {
+     "name": "Huntress",
+     "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+    },
+    {
+     "name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+    },
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/microsoft-nemesiis-bug-another-patch-tuesday-record"
+    },
+    {
+     "name": "NCSC UK",
+     "url": "https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet"
+    },
+    {
+     "name": "CISA KEV",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   ],
+   "update": true
+  },
+  {
+   "id": "s2",
+   "title": "Elastic ships two ES|QL rules for NemesIIS and iis2bleed exploit attempts in IIS logs — and shows how to log the Range header IIS normally drops",
+   "category": "defense",
+   "summary": "Elastic Security Labs notes that neither NemesIIS (CVE-2026-142748) nor iis2bleed (CVE-2026-145705, an HTTP.sys out-of-bounds read over HTTP/2 and HTTP/3 multi-range requests that can leak web.config and its machineKey) needs to spawn a child process, so endpoint rules may never fire. Its NemesIIS rule searches IIS access and error logs for a VB.NET compiler-directive breakout sequence plus legacy multi-dot path traversal, after normalising URL encoding and Unicode variants; it does not require HTTP 200, because code can run before a 404 or 500 (a match means attempted injection, not confirmed execution). The iis2bleed rule correlates a short-name GET returning 404 (Win32 status 0) with an HTTP 206 carrying Win32 status 998 (ERROR_NOACCESS) within 30 seconds from the same source. Standard IIS logging does not record the Range header, so Elastic explains enabling IIS Enhanced Logging to hunt the malformed multi-range pattern. Existing post-exploitation rules (suspicious IIS worker descendants/child processes, web shell file creation, shellcode injection via web shell) still apply. Elastic notes ASP.NET Core is not affected by NemesIIS; disabling HTTP/2 and HTTP/3 is a temporary iis2bleed mitigation.",
+   "sources": [
+    {
+     "name": "Elastic Security Labs",
+     "url": "https://www.elastic.co/security-labs/threat-command/nemesiis-iis2bleed-detection"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s3",
+   "title": "Check Point: 'Caspian Raven' spies on energy, defense and government targets across Central Asia and the Caucasus via password spraying, FortiGate VPNs and Exchange mailbox theft",
+   "category": "threat-intel",
+   "summary": "Check Point Research describes Caspian Raven, an espionage actor it has tracked since April 2026 (first identified in October while tracking Plink SSH tunnelling) targeting government, energy, defense and aviation organisations in Armenia, Kazakhstan, Uzbekistan, Türkiye, Georgia and Azerbaijan. CPR assesses its main goal is collecting Microsoft Exchange email, noting such correspondence 'could give the actor early insight into contract negotiations, pricing, and planned changes to supply volumes or export routes'. Initial access is via password spraying of FortiGate SSL VPNs and OWA (using the open-source Omnispray tool) and spear-phishing Word documents whose VBA macro copies itself into Word's startup folder as a template and polls 96 hostnames for VBA code following a '@--@' marker; an EWS Mailbox Downloader then bulk-exports mailboxes. Persistence uses reverse SSH tunnels and Cloudflare Tunnel (cloudflared). Attribution: CPR says the phishing document shares persistence and response-checking techniques with TAG-110 Word templates, and that TAG-110 overlaps with UAC-0063, which CERT-UA links to APT28 with medium confidence; CPR assesses the operator is Russian-speaking, likely in UTC+3, and likely state-aligned, but The Record notes it did not attribute the campaign to a specific government. Connections were routed through up to three VPS hops, some from Starlink IPs geolocated to Bulgaria. Confirmed exfiltration was seen in two Kazakh cases; The Record adds probing in Pakistan, Bangladesh and Bhutan and of a Hikvision camera in Kyiv.",
+   "sources": [
+    {
+     "name": "Check Point Research",
+     "url": "https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/"
+    },
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/cyber-espionage-targets-defense-and-energy-kazakhstan-uzbekistan"
+    },
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s4",
+   "title": "Dragos: TURNTAG, the tenth known ICS malware, rewrote alarm, limit and shutdown values on ~300 internet-exposed Rockwell CompactLogix PLCs",
+   "category": "threat-intel",
+   "summary": "Dragos named TURNTAG, a small Python tool it attributes to a group it calls Struvite, active against internet-exposed OT since March 2026; per The Hacker News, Struvite shares overlaps with the pro-Iranian persona Cyber Aveng3rs (aka Bauxite). TURNTAG uses native industrial protocol functions to read and overwrite PLC tag values without exploiting a vulnerability or needing credentials. In a first wave on July 26-27, an automated tool hit about 1,800 MicroLogix controllers (stop, erase memory, set new password, change IP); in a second wave on July 28-31, TURNTAG ran against about 300 CompactLogix controllers, extending alarm and fault timers, forcing bypass and shutdown-status bits, moving limits out of range and disabling alarm notifications, while controllers kept running and appeared normal. About 97% of targeted controllers showed at least one modifying write. Dragos notes TURNTAG failed where CIP Security was enabled, and suspects with low confidence that an LLM helped generate target values and scripts. Forescout counted 4,407 devices exposing port 44818 on Aug 3, 65% in the U.S.",
+   "sources": [
+    {
+     "name": "The Hacker News (Dragos report)",
+     "url": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s5",
+   "title": "CISA adds six exploited flaws to KEV, including F5 BIG-IP APM RCE (CVE-2026-145717) and an F5 AI Guardrails SSRF, both confirmed exploited by F5",
+   "category": "threat-intel",
+   "summary": "F5 said 'we have learned that this vulnerability has been exploited' for two flaws, without detail on actors or scale: CVE-2026-145717 (CVSS v3 9.8), unauthenticated code execution in the BIG-IP APM Traffic Management Microkernel when a VDI profile is configured (hotfixes for 21.1.0, 17.5.x and 17.1.x), and CVE-2026-144435 (CVSS v3 6.5), an SSRF in the F5 AI Guardrails and AI Red Team web interface reachable by a high-privilege admin when the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting is True (fixed in 10.160.5.1). CISA's Dec 9 KEV additions also include NemesIIS (CVE-2026-142748), Cisco Secure Email Gateway CVE-2026-131530, a Meta WhatsApp improper input validation flaw (CVE-2026-23871, due Dec 23) and a Linux kernel BPF reuseport race condition (CVE-2026-52910, due Dec 12). Federal deadlines: Dec 12 for the BIG-IP flaw, Dec 23 for the AI Guardrails flaw.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html"
+    },
+    {
+     "name": "CISA KEV (JSON feed)",
+     "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s6",
+   "title": "Cisco Secure Email Gateway: crafted email headers give root via the Anti-Spam engine (CVE-2026-131530), exploited in the wild; Cisco publishes a log check",
+   "category": "threat-intel",
+   "summary": "Cisco fixed an actively exploited code-injection flaw in the Anti-Spam engine of AsyncOS for Secure Email Gateway (physical and virtual, any configuration): an unauthenticated attacker can send an email with code hidden in certain SMTP headers and run commands as root. It is scored CVSS 6.5 but Cisco rated it Critical because it chains individually Medium weaknesses. Fixed in Anti-Spam engine 3.13.3-118 and later; the engine update needs no restart and arrives automatically unless auto-updates are disabled. Cloud Gateway customers need do nothing. Cisco says it learned of active exploitation in December 2026 and found the issue during internal scanning. To check for attempts, Cisco tells customers to grep system_logs for 'System Security' messages (e.g. 'Suspected compromise indicator was found') and to review network and firewall logs outside the appliance for unexpected uploads to external IPs, since root access lets attackers hide evidence. CISA KEV deadline: Dec 12.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s7",
+   "title": "Update: Previdian honeypots catch a .NET deserialization RCE attempt against Ivanti ITSM a day after the CVSS 10.0 fix",
+   "category": "threat-intel",
+   "summary": "Yesterday's issue left Ivanti ITSM CVE-2026-126124 (CVSS 10.0) out for lack of exploitation. Previdian now reports an exploitation attempt against an Ivanti ITSM decoy: a crafted HTTP POST with a JSON-based .NET deserialization payload that runs PowerShell and makes an outbound HTTP request to check whether code execution works. Previdian says it cannot yet tell whether the attempt targets CVE-2026-126124 or the older CVE-2026-12744 / CVE-2026-12745 (CVSS 9.8, patched September 2026), all unauthenticated deserialization bugs. Ivanti's fix also covers three SQL injection flaws (CVE-2026-126125/126126/126127, CVSS 8.8). Previdian advises patching, reviewing ITSM servers for unusual outbound connections and watching for unexpected processes spawned by the ITSM application.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html"
+    }
+   ],
+   "update": true
+  },
+  {
+   "id": "s8",
+   "title": "Huntress: attacker with a valid Drupal admin login installs a fake 'edge_metrics' module as a web shell and hosts a Microsoft 365 phishing proxy on the victim's own site",
+   "category": "defense",
+   "summary": "Huntress responded to a Nov 16 intrusion on a Linux Drupal server. After scanning from three IPs (one sent 14,197 requests across more than 5,000 paths with 911 user agents; others fingerprinted core and module .info.yml files), the attacker logged in as an administrator after three failures — Huntress could not determine how the credential was obtained — tried the Devel module's PHP pages (404), then used Drupal's own module installer to add 'edge_metrics', which registers /edge-metrics/run with only the 'access content' permission, turning URL parameters into shell commands without login. Within about eight and a half minutes of the first command, an adversary-in-the-middle Microsoft 365 phishing kit was live on the victim's legitimate domain. Detection cue from the case: web server worker processes launching shell, curl and python3. Analysis: on any CMS, module/plugin installs by admins deserve the same alerting as code deployments.",
+   "sources": [
+    {
+     "name": "Huntress",
+     "url": "https://www.huntress.com/blog/drupal-webshell-attack"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s9",
+   "title": "International Bank of Commerce parent files 8-K: impersonation of staff led to theft of customer SSNs and account data from an offsite cloud account, followed by extortion",
+   "category": "cyber-finance",
+   "summary": "International Bancshares Corporation (IBC), the Texas-based parent of International Bank of Commerce, told the SEC on Tuesday that it learned of a breach on Nov 26 after the threat actor contacted it claiming to hold customer data and demanding money not to publish it. IBC says the actor used 'sophisticated social engineering tactics involving the impersonation of Company personnel' with an employee, reached an offsite cloud account holding bank records and exfiltrated names, account numbers, addresses, Social Security numbers and government IDs on Nov 25-26; customer funds were not accessed. No group has claimed it, and IBC did not say how many customers are affected. It decided to notify the SEC after determining the incident would have 'legal, financial, and reputational' impacts. IBC operates 165 facilities and 245 ATMs in Texas and Oklahoma. IBOC shares closed at $60.57 (-1.46%) on Dec 9 (Yahoo Finance); no source ties that move to the filing.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/texas-bank-cyberattack-ransomware"
+    },
+    {
+     "name": "Yahoo Finance (IBOC)",
+     "url": "https://finance.yahoo.com/quote/IBOC/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s10",
+   "title": "SlowMist: Dropbox DocSend links push a ClickOnce installer that swaps Ledger and Trezor apps for seed-stealing fakes and harvests cloud and developer credentials",
+   "category": "cyber-finance",
+   "summary": "Blockchain security firm SlowMist traced a phishing campaign that abuses legitimate DocSend documents showing a fake access-restriction notice, which sends victims to docsend[.]biz to run a Windows ClickOnce installer. The malware kills legitimate Ledger and Trezor apps and replaces them with counterfeits that collect recovery phrases (the fake Ledger also captures passwords) and send them to a Telegram endpoint. Three further components disguised as PNG files add remote desktop, keylogging, clipboard monitoring, browser session and credential theft, and 38 rules for collecting developer configs including AWS, Azure, Google Cloud, Kubernetes, Docker and GitHub credentials. SlowMist published 31 IOCs (domains include docsend[.]biz, jpolskn[.]top, njfrnjnruf[.]top; IPs 193[.]202[.]84[.]2 and 95[.]214[.]181[.]16). It advises investigating unexpected ClickOnce installs, revoking sessions and rotating credentials from a clean device, and treating any seed phrase typed into a fake wallet app as compromised. Reported via Dark Web Informer.",
+   "sources": [
+    {
+     "name": "Dark Web Informer (SlowMist research)",
+     "url": "https://darkwebinformer.com/hackers-abuse-docsend-to-steal-crypto-wallet-credentials/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s11",
+   "title": "Thai police 'Operation Disruption Week' against Myanmar scam compounds: 50 arrests, links cut to 40 compounds, $4.5M referred for freezing",
+   "category": "cyber-finance",
+   "summary": "Chainalysis says it joined the FBI, the Royal Thai Police Anti-Cyber Scam Center, Meta, SpaceX, Thai telecoms and 30 law enforcement agencies from 12 countries for a three-day operation in Bangkok targeting scam centres operating through Myanmar, including those relaying Thai internet and phone signals across the border. The operation led to 50 arrests across 36 online fraud cases, and Thai police cut internet and telephone links to 40 scam compounds in Myanmar. Chainalysis says it referred $4.5 million in wallet balances to law enforcement for potential freezing and investigated hundreds of scam domains, using leads from Meta and other partners.",
+   "sources": [
+    {
+     "name": "Chainalysis",
+     "url": "https://www.chainalysis.com/blog/operation-disruption-week-myanmar-scam-centers/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s12",
+   "title": "PatchlessBench: the best coding agent misses 59% of high-severity open-source fixes hidden in public commits before advisories appear",
+   "category": "research",
+   "summary": "A new arXiv preprint (2612.13924; Eitan, Berger, Saban, Hajaj) defines the 'patchless window': a security fix is committed publicly before any advisory, so attackers can read it while advisory-driven scanners stay silent, and most commit titles give no hint the change is a security fix. PatchlessBench gives an agent five repositories and 200 recent commits and asks it to flag the high-severity fixes (89 in total). Across eight agent configurations and three attempts each, the best agent still missed 59%, and 31 of the 89 fixes were raised by no agent in any attempt — even though 22 of those 31 had at least 90% of their changed code shown to an agent at least once. Why it matters: it measures how well defenders could use agents to close the window between a public fix and an advisory.",
+   "sources": [
+    {
+     "name": "arXiv 2612.13924",
+     "url": "https://arxiv.org/abs/2612.13924"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s13",
+   "title": "Research: first systematic study of sandwich attacks on Solana finds $2.8M profit in three months and validator-privilege tricks behind a large share",
+   "category": "research",
+   "summary": "In arXiv preprint 2612.13805, Liu, Chen, Wan, Peng and co-authors study sandwich attacks on Solana, which has no public mempool, gives validators full control of transaction ordering and uses a deterministic leader schedule. They build a method that separates intentional sandwich attackers from high-frequency and coincidental traders, apply it to 23.6 billion transactions from a three-month snapshot, and find an active, evolving ecosystem that made USD 2.8M in profits in the window. They also describe two mechanisms by which attackers use validator privileges to gain an edge, which account for a substantial share of profits. Why it matters: it quantifies a direct, measurable cost to Solana traders from transaction-ordering abuse.",
+   "sources": [
+    {
+     "name": "arXiv 2612.13805",
+     "url": "https://arxiv.org/abs/2612.13805"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s14",
+   "title": "OTKnow benchmark: LLMs recall 85% of PLC facts from training data alone, 44-57% for relays, nuclear I&C and drones",
+   "category": "research",
+   "summary": "arXiv preprint 2612.15217 (Hahn, Hildebrand, Yockey, Holland et al.) presents OTKnow, 486 questions drawn from vendor and regulatory documentation on protective relays/meters, PLCs, nuclear safety instrumentation and control, and drones, run against eleven models closed-book and with the correct passage supplied (oracle-RAG). The best models reach 44-57% closed-book in every domain except PLCs, at 85%; with oracle context all models reach 86-97%, and small open-weight models become competitive with frontier ones. The authors argue this supports locally run small models for air-gapped OT agent deployments, while noting oracle-RAG does not measure any particular retrieval system.",
+   "sources": [
+    {
+     "name": "arXiv 2612.15217",
+     "url": "https://arxiv.org/abs/2612.15217"
+    }
+   ],
+   "update": false
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "name": "NemesIIS (CVE-2026-142748)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e2",
+   "name": "iis2bleed (CVE-2026-145705)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e3",
+   "name": "Microsoft IIS / ASP.NET",
+   "type": "company"
+  },
+  {
+   "id": "e4",
+   "name": "ASP.NET machineKey / ViewState forgery",
+   "type": "technique"
+  },
+  {
+   "id": "e5",
+   "name": "XMRig cryptominer",
+   "type": "malware"
+  },
+  {
+   "id": "e6",
+   "name": "Web shells",
+   "type": "malware"
+  },
+  {
+   "id": "e7",
+   "name": "CISA KEV",
+   "type": "regulator"
+  },
+  {
+   "id": "e8",
+   "name": "Elastic ES|QL detection rules",
+   "type": "defense"
+  },
+  {
+   "id": "e9",
+   "name": "IIS Enhanced Logging",
+   "type": "defense"
+  },
+  {
+   "id": "e10",
+   "name": "Caspian Raven",
+   "type": "actor"
+  },
+  {
+   "id": "e11",
+   "name": "TAG-110 / UAC-0063",
+   "type": "actor"
+  },
+  {
+   "id": "e12",
+   "name": "Password spraying",
+   "type": "technique"
+  },
+  {
+   "id": "e13",
+   "name": "Fortinet FortiGate SSL VPN",
+   "type": "company"
+  },
+  {
+   "id": "e14",
+   "name": "Exchange / OWA mailbox theft",
+   "type": "technique"
+  },
+  {
+   "id": "e15",
+   "name": "Cloudflare Tunnel & Plink",
+   "type": "tool"
+  },
+  {
+   "id": "e16",
+   "name": "Energy sector",
+   "type": "sector"
+  },
+  {
+   "id": "e17",
+   "name": "Central Asia & Caucasus",
+   "type": "region"
+  },
+  {
+   "id": "e18",
+   "name": "TURNTAG",
+   "type": "malware"
+  },
+  {
+   "id": "e19",
+   "name": "Struvite",
+   "type": "actor"
+  },
+  {
+   "id": "e20",
+   "name": "Cyber Aveng3rs / Bauxite",
+   "type": "actor"
+  },
+  {
+   "id": "e21",
+   "name": "Rockwell CompactLogix / MicroLogix PLCs",
+   "type": "company"
+  },
+  {
+   "id": "e22",
+   "name": "Water & oil and gas OT",
+   "type": "sector"
+  },
+  {
+   "id": "e23",
+   "name": "CIP Security",
+   "type": "defense"
+  },
+  {
+   "id": "e24",
+   "name": "F5 BIG-IP APM (CVE-2026-145717)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e25",
+   "name": "F5 AI Guardrails (CVE-2026-144435)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e26",
+   "name": "Cisco Secure Email Gateway (CVE-2026-131530)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e27",
+   "name": "Ivanti ITSM (CVE-2026-126124)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e28",
+   "name": ".NET deserialization",
+   "type": "technique"
+  },
+  {
+   "id": "e29",
+   "name": "Drupal",
+   "type": "company"
+  },
+  {
+   "id": "e30",
+   "name": "AitM Microsoft 365 phishing",
+   "type": "technique"
+  },
+  {
+   "id": "e31",
+   "name": "International Bancshares (IBC)",
+   "type": "company"
+  },
+  {
+   "id": "e32",
+   "name": "SEC 8-K disclosure",
+   "type": "regulator"
+  },
+  {
+   "id": "e33",
+   "name": "Social engineering / staff impersonation",
+   "type": "technique"
+  },
+  {
+   "id": "e34",
+   "name": "Data-theft extortion",
+   "type": "technique"
+  },
+  {
+   "id": "e35",
+   "name": "DocSend abuse / ClickOnce",
+   "type": "technique"
+  },
+  {
+   "id": "e36",
+   "name": "Ledger & Trezor seed phrases",
+   "type": "crypto-asset"
+  },
+  {
+   "id": "e37",
+   "name": "Myanmar scam compounds",
+   "type": "actor"
+  },
+  {
+   "id": "e38",
+   "name": "Chainalysis",
+   "type": "company"
+  },
+  {
+   "id": "e39",
+   "name": "Royal Thai Police / FBI",
+   "type": "regulator"
+  },
+  {
+   "id": "e40",
+   "name": "Patchless window",
+   "type": "research-topic"
+  },
+  {
+   "id": "e41",
+   "name": "LLM coding agents",
+   "type": "research-topic"
+  },
+  {
+   "id": "e42",
+   "name": "Solana MEV / sandwich attacks",
+   "type": "crypto-asset"
+  },
+  {
+   "id": "e43",
+   "name": "LLMs and OT knowledge",
+   "type": "research-topic"
+  },
+  {
+   "id": "e44",
+   "name": "Banking sector",
+   "type": "sector"
+  },
+  {
+   "id": "e45",
+   "name": "Edge & gateway appliances",
+   "type": "sector"
+  },
+  {
+   "id": "e46",
+   "name": "Rotate machineKey",
+   "type": "defense"
+  },
+  {
+   "id": "e47",
+   "name": "Developer & cloud credential theft",
+   "type": "technique"
+  }
+ ],
+ "edges": [
+  {
+   "source": "s1",
+   "target": "e1",
+   "relation": "mass exploitation of",
+   "evidence": "s1: Huntress counts 2,261 impacted hosts as of Dec 10 02:30 UTC.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e1",
+   "target": "e3",
+   "relation": "affects",
+   "evidence": "s1: classic ASP.NET on .NET Framework, typically on IIS (Unit 42).",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e4",
+   "relation": "attackers steal machineKey for",
+   "evidence": "s1: m15.dll steals the ASP.NET machineKey on RD Web Access servers; enables ViewState forgery.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e5",
+   "relation": "drops",
+   "evidence": "s1: Rust dropper from Cloudflare R2 installs XMRig.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e6",
+   "relation": "drops",
+   "evidence": "s1: commands place malicious .ASPX web shells under web roots.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e46",
+   "relation": "recommends",
+   "evidence": "s1: Huntress advises regenerating machineKey even after patching.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e7",
+   "relation": "added Dec 9, due Dec 12",
+   "evidence": "s1/s5: CISA KEV JSON lists CVE-2026-142748 added 2026-12-09.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e47",
+   "relation": "hunts for",
+   "evidence": "s1: commands searched for connection strings, API secrets, cloud metadata credentials.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e1",
+   "relation": "detects attempts on",
+   "evidence": "s2: ES|QL rule for compiler-directive breakout + multi-dot traversal.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e2",
+   "relation": "detects attempts on",
+   "evidence": "s2: 404/206 Win32 998 correlation rule.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e8",
+   "relation": "publishes",
+   "evidence": "s2: two new request-layer rules.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e9",
+   "relation": "requires for Range header",
+   "evidence": "s2: IIS doesn't log Range by default.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e2",
+   "target": "e4",
+   "relation": "can leak",
+   "evidence": "s2: iis2bleed can expose web.config with its machineKey.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "s1",
+   "relation": "detection for the exploitation in",
+   "evidence": "s2 covers NemesIIS, the flaw being mass-exploited in s1.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e10",
+   "relation": "describes",
+   "evidence": "s3: Check Point Research report.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e10",
+   "target": "e11",
+   "relation": "shares techniques with",
+   "evidence": "s3: CPR says phishing doc shares persistence/response checks with TAG-110 templates (no attribution merge).",
+   "kind": "sourced"
+  },
+  {
+   "source": "e10",
+   "target": "e12",
+   "relation": "uses",
+   "evidence": "s3: password spraying of VPNs and OWA via Omnispray.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e10",
+   "target": "e13",
+   "relation": "targets",
+   "evidence": "s3: internet-facing FortiGate firewalls and SSL VPNs.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e10",
+   "target": "e14",
+   "relation": "goal",
+   "evidence": "s3: CPR assesses primary objective is Exchange mailbox collection.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e10",
+   "target": "e15",
+   "relation": "persists via",
+   "evidence": "s3: reverse SSH tunnels and cloudflared.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e16",
+   "relation": "targets",
+   "evidence": "s3: energy, defense, aviation and government.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e17",
+   "relation": "targets",
+   "evidence": "s3: Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, Türkiye.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e18",
+   "relation": "describes",
+   "evidence": "s4: Dragos names TURNTAG.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e18",
+   "target": "e19",
+   "relation": "attributed to",
+   "evidence": "s4: Dragos attributes TURNTAG to Struvite.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e19",
+   "target": "e20",
+   "relation": "overlaps with",
+   "evidence": "s4: per THN, Struvite shares overlaps with Cyber Aveng3rs (Bauxite).",
+   "kind": "sourced"
+  },
+  {
+   "source": "e18",
+   "target": "e21",
+   "relation": "writes tags on",
+   "evidence": "s4: ~300 CompactLogix; ~1,800 MicroLogix hit in first wave.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e22",
+   "relation": "targets",
+   "evidence": "s4: water, wastewater, oil and gas, manufacturing sites.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e23",
+   "target": "e18",
+   "relation": "blocked",
+   "evidence": "s4: TURNTAG failed where CIP Security was enabled.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "s3",
+   "relation": "both hit energy-sector targets",
+   "evidence": "s3 and s4 both target energy; different actors, no link claimed.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s5",
+   "target": "e24",
+   "relation": "reports exploitation of",
+   "evidence": "s5: F5 confirms exploitation.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e25",
+   "relation": "reports exploitation of",
+   "evidence": "s5: F5 confirms exploitation.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e7",
+   "relation": "Dec 9 additions",
+   "evidence": "s5: six KEV additions on Dec 9.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e26",
+   "relation": "patches exploited",
+   "evidence": "s6: Cisco advisory.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e7",
+   "relation": "added Dec 9, due Dec 12",
+   "evidence": "s6: CISA KEV.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e24",
+   "target": "e45",
+   "relation": "is a",
+   "evidence": "s5: BIG-IP APM is a remote-access gateway.",
+   "kind": "analysis"
+  },
+  {
+   "source": "e26",
+   "target": "e45",
+   "relation": "is a",
+   "evidence": "s6: email gateway appliance.",
+   "kind": "analysis"
+  },
+  {
+   "source": "e13",
+   "target": "e45",
+   "relation": "is a",
+   "evidence": "s3: FortiGate SSL VPN is an edge appliance.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s7",
+   "target": "e27",
+   "relation": "exploitation attempt on",
+   "evidence": "s7: Previdian honeypot; exact CVE not yet determined.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e27",
+   "target": "e28",
+   "relation": "is a",
+   "evidence": "s7: unauthenticated deserialization.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e29",
+   "relation": "abuses module installer of",
+   "evidence": "s8: fake edge_metrics module.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e6",
+   "relation": "installs",
+   "evidence": "s8: module turns URL parameters into shell commands.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e30",
+   "relation": "hosts",
+   "evidence": "s8: M365 AitM kit on victim's own domain.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "s1",
+   "relation": "both plant web shells on public web servers",
+   "evidence": "s1 and s8 end in web shells on internet-facing web apps; different vectors.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s9",
+   "target": "e31",
+   "relation": "victim",
+   "evidence": "s9: IBC 8-K.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e32",
+   "relation": "disclosed in",
+   "evidence": "s9: SEC filing on Tuesday.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e33",
+   "relation": "initial access via",
+   "evidence": "s9: impersonation of company personnel.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e34",
+   "relation": "followed by",
+   "evidence": "s9: actor demanded money not to publish.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e44",
+   "relation": "sector",
+   "evidence": "s9: multi-bank holding company.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e35",
+   "relation": "uses",
+   "evidence": "s10: DocSend lure to ClickOnce installer.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e36",
+   "relation": "steals",
+   "evidence": "s10: fake Ledger/Trezor apps collect recovery phrases.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e47",
+   "relation": "also harvests",
+   "evidence": "s10: AWS, Azure, GCP, Kubernetes, Docker, GitHub credentials.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e37",
+   "relation": "disrupts",
+   "evidence": "s11: links cut to 40 compounds.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e38",
+   "relation": "supported by",
+   "evidence": "s11: Chainalysis referred $4.5M.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e39",
+   "relation": "led by",
+   "evidence": "s11: Royal Thai Police ACSC with FBI.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e40",
+   "relation": "defines",
+   "evidence": "s12: PatchlessBench.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e41",
+   "relation": "evaluates",
+   "evidence": "s12: eight agent configurations.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "s7",
+   "relation": "measures the gap seen in",
+   "evidence": "s7 shows attacks within a day of a fix; s12 measures agents spotting fixes before advisories.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s12",
+   "target": "s1",
+   "relation": "same race as",
+   "evidence": "s1's exploitation within hours of a fix is the speed s12's patchless-window defenders face.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s13",
+   "target": "e42",
+   "relation": "quantifies",
+   "evidence": "s13: $2.8M sandwich profits in three months.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e43",
+   "relation": "benchmarks",
+   "evidence": "s14: 486 OT questions, eleven models.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e21",
+   "relation": "covers PLC knowledge",
+   "evidence": "s14: PLC domain reaches 85% closed-book.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "s4",
+   "relation": "context for LLM-assisted OT attacks",
+   "evidence": "Dragos suspects (low confidence) an LLM generated TURNTAG target values; s14 measures how much PLC detail models already know.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s10",
+   "target": "s13",
+   "relation": "both drain crypto users",
+   "evidence": "s10 steals seed phrases; s13 measures sandwich extraction; different mechanisms.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s9",
+   "target": "s10",
+   "relation": "social engineering to steal financial data",
+   "evidence": "s9 impersonation and s10 lure both rely on trusted-looking communications.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s6",
+   "target": "s3",
+   "relation": "email-layer intrusions",
+   "evidence": "s6 compromises mail gateways; s3 steals Exchange mailboxes — no link between them claimed.",
+   "kind": "analysis"
+  }
+ ],
+ "storylines": [
+  {
+   "id": "t1",
+   "name": "NemesIIS at scale",
+   "story_ids": [
+    "s1",
+    "s2",
+    "s8"
+   ],
+   "summary": "Mass exploitation of IIS/ASP.NET with machineKey theft, new log-based detections, and another web-shell-to-phishing intrusion."
+  },
+  {
+   "id": "t2",
+   "name": "Gateways and the patch race",
+   "story_ids": [
+    "s5",
+    "s6",
+    "s7",
+    "s12"
+   ],
+   "summary": "F5, Cisco and Ivanti flaws exploited or probed right after fixes; research shows agents still miss most silent fixes."
+  },
+  {
+   "id": "t3",
+   "name": "Espionage and OT tampering",
+   "story_ids": [
+    "s3",
+    "s4",
+    "s14"
+   ],
+   "summary": "Caspian Raven steals energy-sector email; TURNTAG rewrites PLC safety values; a benchmark gauges LLM knowledge of OT."
+  },
+  {
+   "id": "t4",
+   "name": "Money trails",
+   "story_ids": [
+    "s9",
+    "s10",
+    "s11",
+    "s13"
+   ],
+   "summary": "A bank's extortion 8-K, seed-phrase theft via DocSend, a scam-compound crackdown and Solana sandwich economics."
+  }
+ ]
+}
