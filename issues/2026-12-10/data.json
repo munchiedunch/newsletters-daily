@@ -181,7 +181,7 @@
    "id": "s12",
    "title": "PatchlessBench: the best coding agent misses 59% of high-severity open-source fixes hidden in public commits before advisories appear",
    "category": "research",
-   "summary": "A new arXiv preprint (2612.13924; Eitan, Berger, Saban, Hajaj) defines the 'patchless window': a security fix is committed publicly before any advisory, so attackers can read it while advisory-driven scanners stay silent, and most commit titles give no hint the change is a security fix. PatchlessBench gives an agent five repositories and 200 recent commits and asks it to flag the high-severity fixes (89 in total). Across eight agent configurations and three attempts each, the best agent still missed 59%, and 31 of the 89 fixes were raised by no agent in any attempt — even though 22 of those 31 had at least 90% of their changed code shown to an agent at least once. Why it matters: it measures how well defenders could use agents to close the window between a public fix and an advisory.",
+   "summary": "A new arXiv preprint (2612.13924; Eitan, Berger, Saban, Hajaj) defines the 'patchless window': a security fix is committed publicly before any advisory, so attackers can read it while advisory-driven scanners stay silent, and most commit titles give no hint the change is a security fix. PatchlessBench gives an agent five repositories and 200 recent commits and asks it to flag the high-severity fixes (89 in total). Across eight agent configurations and three attempts each, the best agent still missed 59%, and 31 of the 89 fixes were raised by no agent in any attempt — even though 22 of those 31 had at least 90% of their changed code shown to an agent at least once.",
    "sources": [
     {
      "name": "arXiv 2612.13924",
@@ -194,7 +194,7 @@
    "id": "s13",
    "title": "Research: first systematic study of sandwich attacks on Solana finds $2.8M profit in three months and validator-privilege tricks behind a large share",
    "category": "research",
-   "summary": "In arXiv preprint 2612.13805, Liu, Chen, Wan, Peng and co-authors study sandwich attacks on Solana, which has no public mempool, gives validators full control of transaction ordering and uses a deterministic leader schedule. They build a method that separates intentional sandwich attackers from high-frequency and coincidental traders, apply it to 23.6 billion transactions from a three-month snapshot, and find an active, evolving ecosystem that made USD 2.8M in profits in the window. They also describe two mechanisms by which attackers use validator privileges to gain an edge, which account for a substantial share of profits. Why it matters: it quantifies a direct, measurable cost to Solana traders from transaction-ordering abuse.",
+   "summary": "In arXiv preprint 2612.13805, Liu, Chen, Wan, Peng and co-authors study sandwich attacks on Solana, which has no public mempool, gives validators full control of transaction ordering and uses a deterministic leader schedule. They build a method that separates intentional sandwich attackers from high-frequency and coincidental traders, apply it to 23.6 billion transactions from a three-month snapshot, and find an active, evolving ecosystem that made USD 2.8M in profits in the window. They also describe two mechanisms by which attackers use validator privileges to gain an edge, which account for a substantial share of profits.",
    "sources": [
     {
      "name": "arXiv 2612.13805",
