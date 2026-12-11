@@ -1,0 +1,42 @@
+{
+ "top_line": "Google says a suspected China-nexus group, Plume Castle, used a SharePoint zero-day and a NetScaler bootkit that survives firmware upgrades to spy on telecom and aerospace firms. Affected appliances must be rebuilt, not just patched. CISA added four exploited flaws to KEV, including FortiManager (with Fortinet IoCs), PAN-OS SAML and an out-of-band IIS fix. Citizen Lab found Paragon spyware built to survive iOS updates on a Thai opposition leader's iPhone. In finance, Nestlé confirmed a data breach as Emperador claims an $80M ransom demand, and US stocks fell about 3% on inflation worries.",
+ "notices": [
+  {"level": "warn", "text": "Could not open directly this run (blocked by this environment's network allow-list or 403): Citizen Lab, Cleafy, the GitHub blog, Fortinet PSIRT, Palo Alto advisories, Symantec, CyberScoop, BleepingComputer, Talos, the Microsoft Security blog, BLS (CPI release), the Federal Register and Yahoo's quote API. Facts for those come from the secondary reports linked with each item. Primary links are included for manual checking."},
+  {"level": "info", "text": "Leak-site check: Dark Web Informer had no new ransomware or data-sale claims since yesterday's issue beyond items already covered. The Nestlé claims by Emperador and The Cabal (S14) are unverified; Nestlé has confirmed a breach but has not attributed it."}
+ ],
+ "why": {
+  "s1": "This is a rare detailed look at a top-tier espionage toolkit for edge appliances and IIS, with YARA rules and a long hunting checklist. <b>Analysis:</b> anyone running NetScaler or on-prem SharePoint should run Citrix's updated IoC scanner and the GTIG hunts. A firmware upgrade is not proof of a clean appliance.",
+  "s2": "It shows commercial spyware designed to persist through the usual 'update and reboot' advice, used against an opposition politician around elections. <b>Analysis:</b> high-risk users should treat Apple threat notifications as a reason for expert forensics, and consider Lockdown Mode.",
+  "s3": "A national ministry pulled its entire network offline, stopping passport and ID issuance. The cause and actor are still unknown, so this is one to watch for attribution.",
+  "s4": "Two of the four flaws hit firewall and firewall-management gear with unauthenticated access, and federal deadlines are as short as Dec 13. Fortinet's file check (/tmp/a_auth_keys.bak) is a quick way to look for compromise. Homelabbers running TeamCity or PAN-OS SAML should patch now.",
+  "s5": "Gives concrete hunts for what NemesIIS attackers did after getting in, including cloud-token theft and miners. <b>Analysis:</b> this confirms yesterday's advice: rotate machineKeys and hunt for web shells, don't just patch.",
+  "s6": "Blockchain-based C2 lookup is hard to take down. Elastic's update means older hunting rules based on the fixed prefix will now miss it.",
+  "s7": "Big game launches reliably bring malware. These chains abuse signed binaries (gVim, Node.js) and GitHub hosting to look legitimate. The warning signs are easy to share with family and friends who game.",
+  "s8": "A frank look at what works and what doesn't in lateral-movement detection at scale. The 0.9% true-positive rate for IP-based anomalies is a useful warning for anyone building similar rules. The SID-keyed, per-account baseline approach can be reproduced with home SIEM tools.",
+  "s9": "<b>Analysis:</b> as organizations chain AI agents together, per-agent permissions are not enough. This gives security teams a vocabulary for testing group behaviour.",
+  "s10": "A mainstream DevOps product is shipping hidden instructions to AI agents, pointing at content the vendor controls. <b>Analysis:</b> anyone letting coding agents read self-hosted GitLab issues should review what those agents are allowed to fetch and execute.",
+  "s11": "Offers a practical, measurable defense for browser agents that keeps most of their usefulness. <b>Analysis:</b> it addresses the same class of problem as S10's hidden page content.",
+  "s12": "orjson is widely used in Python applications, and there is no fix. The JWT confusion needs no broken crypto. <b>Analysis:</b> check your dependency trees and consider switching libraries, as the researchers advise.",
+  "s13": "It closes out one of the year's biggest supply-chain incidents and confirms that a GHES update-signing key was exposed. Self-hosted GitHub Enterprise Server admins who skipped May's key rotation should do it now.",
+  "s14": "A global consumer company confirms customer and employee data theft, with an $80M ransom claim attached. Nestlé says operations are unaffected. Claims of 987,000 Entra ID records, if true, would put employees at risk of targeted phishing.",
+  "s15": "This fraud defeats MFA and strong customer authentication by acting inside the real banking session the victim started. Checking payee details through a second channel is the main defense for both customers and banks."
+ },
+ "connections": [
+  "<b>Sourced:</b> S1 and S5 both involve ASP.NET machineKey theft on IIS: Plume Castle's PEATWIRE and FLOATWIRE steal keys to forge VIEWSTATE, and Elastic saw NemesIIS attackers searching config files and memory for keys.",
+  "<b>Sourced:</b> CISA's Dec 10 KEV batch (S4) adds an IIS flaw (CVE-2026-105519) a day after it added NemesIIS (S5) on Dec 9.",
+  "<b>Sourced:</b> S7's REVSTEALER was previously documented by Elastic Security Labs, which also published S5 and S6 today.",
+  "<b>Analysis:</b> S1 (FLASHHILL survives firmware upgrades) and S2 (Paragon designed to survive iOS updates) both show attackers investing in persistence that outlives patching. That is the theme of storyline 'Persistence that survives the patch'.",
+  "<b>Analysis:</b> S8's per-account new-host baselining is the kind of detection that could catch S1's service-account WinRM/SMB hopping between jump hosts, SCCM, Exchange and domain controllers.",
+  "<b>Analysis:</b> S4 (TeamCity build-agent hijacking) and S13 (a poisoned VS Code extension leading to GitHub's internal repos) both turn build and developer infrastructure into a route to secrets.",
+  "<b>Analysis:</b> S10's hidden GitLab instructions are a real-world case of the page-content manipulation that S11's ProvDOM is designed to filter, and S9 shows how such inputs can spread between cooperating agents.",
+  "<b>Analysis:</b> S7 and S15 both start with a user running a disguised file on Windows (a fake game installer, a script posing as a PDF invoice) and end with stolen credentials or redirected bank transfers."
+ ],
+ "markets": [
+  {"label": "S&P 500", "figure": "7,046.57 (-211.50, -2.9%)", "as_of": "close Thu Dec 10", "source_name": "AP via Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214633896.html"},
+  {"label": "Dow / Nasdaq Composite / Russell 2000", "figure": "49,148.59 (-1,586.58, -3.1%) / 23,334.34 (-729.04, -3%) / 2,653.03 (-81.83, -3%)", "as_of": "close Thu Dec 10", "source_name": "AP via Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214633896.html"},
+  {"label": "Why stocks fell", "figure": "AP: fresh evidence inflation is still elevated raised worries about further Fed rate hikes; nearly 95% of S&P 500 stocks fell, Broadcom rose after earnings", "as_of": "AP, Dec 10, 3:46 pm CT", "source_name": "AP via Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214633896.html"},
+  {"label": "Cybersecurity ETF (CIBR) / Fortinet (FTNT, S4)", "figure": "$106.21 (-3.38, -3.08%) / $171.39 (-4.42, -2.51%)", "as_of": "close Thu Dec 10", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/quote/CIBR/"},
+  {"label": "Nestlé (NESN.SW, S14)", "figure": "CHF 87.06 (+0.69, +0.80%)", "as_of": "intraday Dec 11, 13:50 CET (delayed)", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/quote/NESN.SW/"},
+  {"label": "S&P futures / US 10-yr yield / Bitcoin", "figure": "7,047.75 (-0.07%) / 4.929% (-0.008) / $46,681 (-2.99%)", "as_of": "~08:10 ET Fri Dec 11", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/"}
+ ]
+}

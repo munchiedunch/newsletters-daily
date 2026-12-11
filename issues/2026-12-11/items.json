@@ -1,0 +1,62 @@
+[
+ {
+  "title": "GTIG/Mandiant: suspected China-nexus 'Plume Castle' used a SharePoint zero-day and a NetScaler bootkit that survives firmware upgrades to spy on telecom and aerospace firms",
+  "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+ },
+ {
+  "title": "Citizen Lab: Thai opposition leader's iPhone hacked at least five times with Paragon spyware built to survive restarts and iOS updates",
+  "url": "https://therecord.media/researchers-find-novel-paragon-spyware-persistent-snooping-thailand"
+ },
+ {
+  "title": "'Aggressive' cyberattack forces Czech Interior Ministry offline; passports, ID cards and driver's licences suspended nationwide",
+  "url": "https://therecord.media/cyberattack-hits-czech-interior-ministry"
+ },
+ {
+  "title": "CISA adds four exploited flaws to KEV: FortiManager/FortiAnalyzer auth bypass (with Fortinet IoCs), PAN-OS SAML signature flaw, an out-of-band IIS fix and TeamCity agent hijacking",
+  "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+ },
+ {
+  "title": "Update: Elastic maps NemesIIS post-exploitation on ~280 IIS servers (machineKey theft, cloud-token grabs, web shells, miners) and publishes hunts",
+  "url": "https://www.elastic.co/security-labs/threat-command/nemesiis-post-exploitation-hunting-iis"
+ },
+ {
+  "title": "Elastic: PHANTOMPULSE RAT gets a new blockchain C2 resolver that defeats earlier hunts, and runs PowerShell without powershell.exe",
+  "url": "https://www.elastic.co/security-labs/threat-command/phantompulse-blockchain-c2-powershell"
+ },
+ {
+  "title": "Huntress: fake GTA VI PC builds on GitHub, YouTube and piracy sites deliver infostealers, a Rust backdoor and REVSTEALER",
+  "url": "https://www.huntress.com/blog/gta-vi-malware"
+ },
+ {
+  "title": "Kaspersky: how its SOC detects lateral movement with per-account baselines of new-host logons, and why IP-based signals failed (0.9% true positives)",
+  "url": "https://securelist.com/ml-algorithm-for-detecting-lateral-movement/122219/"
+ },
+ {
+  "title": "Check Point Research: multi-agent AI systems can fail together even when every agent passes Zero Trust checks",
+  "url": "https://research.checkpoint.com/2026/zero-trust-is-not-enough-for-ai-security-how-agents-fail-together/"
+ },
+ {
+  "title": "GitLab has shipped hidden instructions for AI coding agents in issue pages since 19.2, including a link to a gitlab.com file the company controls",
+  "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html"
+ },
+ {
+  "title": "ProvDOM: tracking which script wrote each page element cuts 'In-Page State Forgery' attacks on browser agents from up to 96% success to at most 10.5%",
+  "url": "https://arxiv.org/abs/2612.15715"
+ },
+ {
+  "title": "Trail of Bits and OpenAI: unpatched orjson flaws let attacker-influenced JSON flip a valid JWT to 'admin' and overflow the heap; no fixed release",
+  "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html"
+ },
+ {
+  "title": "GitHub finishes its review of the May breach: about 4,300 internal repos copied, some held enterprise-customer data, and one held the GHES update-signing key",
+  "url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html"
+ },
+ {
+  "title": "Nestlé confirms theft of employee, consumer and partner data; Emperador claims 51 GB and an $80M ransom demand, The Cabal claims 987,000 Entra ID records",
+  "url": "https://therecord.media/nestle-data-breach-two-groups-claim-hack"
+ },
+ {
+  "title": "Cleafy: 'WalletLink' Chrome extension hijacks online-banking transfers at 14 Italian and German banks and hides the evidence",
+  "url": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html"
+ }
+]
