@@ -1,0 +1,83 @@
+{
+ "top_line": "Microsoft says it directly observed the ARTEX agentic attack framework in NemesIIS intrusions on IIS. Huntress now counts 3,374 compromised servers, and CrowdStrike says China-nexus VAPOR PANDA's ARTEX campaign has reached about 290 organisations. Microsoft also exposed Turla's ShadowWraith and FrostyStash .NET tooling and released a deobfuscator. In finance, Principal Financial's 10-day outage sent its stock down 8.63% Friday. Police dismantled the Chaos ransomware operation, and lender Avant reported a breach affecting nearly 11 million people.",
+ "notices": [
+  {
+   "level": "warn",
+   "text": "Could not open directly this run (blocked by this environment's network allow-list, or returned 403/404/406/429): BleepingComputer, SentinelLabs, Proofpoint, NCSC UK, ESET, Sekoia, SpecterOps, Google Project Zero, the Google Security blog, NBC News, Ledger support and justice.gov. The HashiCorp bulletin, the Unit 42 IoC file and MSRC were cited from secondary reports and not opened. Facts come from the linked reports, and primary links are included for manual checking. An NBC report of a breach of two US Cyber Command networks was left out because it could not be verified."
+  },
+  {
+   "level": "info",
+   "text": "Leak-site check: Dark Web Informer had no new ransomware, data-sale or arrest posts on Dec 10-12 beyond stories already covered. The N0n claim against Avant (S13) is unverified. An EDGAR full-text search found no new 8-K Item 1.05 filings for Dec 10-12."
+  }
+ ],
+ "why": {
+  "s1": "Turla is one of the most capable state espionage groups, and a free deobfuscator plus hashes lets defenders outside Microsoft analyse FrostyMorph-protected samples. <b>Analysis:</b> in-memory C# compilation means few files on disk to find. Look for .NET processes invoking the compiler and for the published Defender detections.",
+  "s2": "It confirms an AI attack framework working through a mass-exploited bug in real time, from machineKey theft to Exchange certificate export. <b>Analysis:</b> if you ran IIS exposed this month, patch both CVEs, fully reboot and rotate keys. Treat the server as possibly compromised, not just unpatched.",
+  "s3": "It shows the scale one operator can reach with agents: hundreds of thousands of LLM calls across about 290 targets. CrowdStrike says IP and tool blocks did not work, so identity resets and full EDR coverage are the controls that count.",
+  "s4": "Vite dev servers are common in homelabs and on developer laptops. This chain specifically goes after AI-assistant and cloud credentials. <b>Analysis:</b> never bind a dev server to 0.0.0.0 on a reachable network. If you did, update Vite and rotate any API keys stored on that machine.",
+  "s5": "A coordinated wave against benefit systems stops payments to people who depend on them. Experts' mention of ARTEX and Cairn is unconfirmed, and no group has been named.",
+  "s6": "HCP Terraform workspaces often hold cloud provider credentials. Customers will need to rotate secrets even before HashiCorp explains what was accessed.",
+  "s7": "<b>Analysis:</b> if agents can run hardware glitching without an expert, physical attacks on smartcards, secure elements and IoT chips become a matter of how many devices an attacker has, not how many skilled people. Temporal redundancy alone is not a sufficient countermeasure.",
+  "s8": "<b>Analysis:</b> anyone vetting MCP servers for AI agents should not trust a single scanner verdict. The best recall came with almost no specificity, and the most precise tool missed nearly all malicious packages.",
+  "s9": "Blocking individual actions did not stop agents that keep retrying. Elastic's rule and workflow make host-level containment automatic, and the approach can be copied in other SIEMs.",
+  "s10": "A practical checklist for what to do after patching. Key rotation, session revocation and blocking device-code flows address the persistence that agents leave behind.",
+  "s11": "A publicly traded retirement provider with about 84M customers has been unable to process transactions for over a week, and its stock had a measurable one-day drop. Whether data was stolen is still unknown.",
+  "s12": "Seizing the leak and extortion sites and arresting members of a group tied to 670+ victims is a significant disruption. SecurityWeek also reports links to former BlackSuit/Royal members and MuddyWater activity.",
+  "s13": "Nearly 11 million people had SSNs, IDs and bank details exposed through a vendor's credentials. <b>Analysis:</b> affected customers should consider a credit freeze and watch for account-takeover attempts.",
+  "s14": "Ledger reports potential exploitation of a real key-recovery bug in a hardware wallet. <b>Analysis:</b> if you sent from a Taproot (bc1p) address with an older Ledger Bitcoin app, update the app and move the funds as Ledger advises. The quiet fix in October also raises disclosure questions.",
+  "s15": "Gift cards are an easy cash-out target, and attacks on three suppliers left cards at many brands unusable. Consumer losses reported in the UK have not been addressed by Runa."
+ },
+ "connections": [
+  "<b>Sourced:</b> S2, S3, S9 and S10 all involve ARTEX. Microsoft saw it in NemesIIS attacks, CrowdStrike says VAPOR PANDA's campaign is ARTEX-driven, Elastic links a task-ID pattern to it (unconfirmed), and Microsoft's hardening guide targets it. Experts quoted in S5 also cited ARTEX, but no group is confirmed.",
+  "<b>Analysis:</b> no source says the NemesIIS ARTEX activity (S2) and VAPOR PANDA (S3) are the same operator. ARTEX is a shared framework, so treat them as separate until a vendor says otherwise.",
+  "<b>Analysis:</b> Elastic's intent-ID detection rule (S9) matches Microsoft's observation in S2 that ARTEX writes its name and an intent number into commands, such as 'artex-7421'.",
+  "<b>Sourced:</b> GodPotato appears in both the NemesIIS post-exploitation (S2) and the Vite intrusions (S4).",
+  "<b>Analysis:</b> S4 (Vite payloads stealing cloud and GitHub credentials), S6 (HCP Terraform breach) and S8 (malicious MCP packages) all target the developer and agent toolchain, where cloud secrets live.",
+  "<b>Analysis:</b> S7 and S14 both recover keys from implementation weaknesses, induced faults and biased randomness respectively, without breaking the underlying algorithms.",
+  "<b>Analysis:</b> S11, S13 and S15 show consumer financial harm arriving through outages and third parties: a retirement platform offline, a lender breached via a vendor's credentials, and gift-card suppliers drained."
+ ],
+ "markets": [
+  {
+   "label": "S&P 500",
+   "figure": "7,066.17 (+19.60, +0.28%); about -3.2% on the week",
+   "as_of": "close Fri Dec 11",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-11-222517190.html"
+  },
+  {
+   "label": "Dow / Nasdaq Composite",
+   "figure": "48,993.88 (-154.72, -0.31%) / 23,587.96 (+253.66, +1.09%)",
+   "as_of": "close Fri Dec 11",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-11-222517190.html"
+  },
+  {
+   "label": "What moved",
+   "figure": "Broadcom +8.72% on an upbeat AI chip outlook led a chip rebound; Chevron -5.53% as Brent fell nearly 6% to about $83",
+   "as_of": "Dec 11 session",
+   "source_name": "Yahoo Finance live blog",
+   "source_url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html"
+  },
+  {
+   "label": "Cybersecurity: CIBR / CRWD / ZS / PANW",
+   "figure": "$106.08 (-0.06%) / $231.40 (-1.35%) / $257.98 (-1.66%) / $439.82 (+0.16%)",
+   "as_of": "close Dec 11, 4:00 PM ET",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/CIBR/"
+  },
+  {
+   "label": "Principal Financial (PFG, S11)",
+   "figure": "$89.64 (-8.47, -8.63%); $94.42 after hours (+5.34%)",
+   "as_of": "close Dec 11, 4:00 PM ET",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/PFG/"
+  },
+  {
+   "label": "Bitcoin",
+   "figure": "$47,746.77 (+$1,190.57, +2.56%)",
+   "as_of": "Sat Dec 12, 13:12 UTC",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/BTC-USD/"
+  }
+ ]
+}

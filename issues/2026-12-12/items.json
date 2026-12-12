@@ -1,0 +1,62 @@
+[
+ {
+  "title": "Microsoft dissects Secret Blizzard (Turla) .NET tools: ShadowWraith backdoor, FrostyStash framework and FrostyMorph obfuscator, and releases a deobfuscator",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/"
+ },
+ {
+  "title": "Update: Microsoft directly observes the ARTEX agentic attack framework in NemesIIS (CVE-2026-142748) intrusions; Huntress count rises to 3,374 servers",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+ },
+ {
+  "title": "CrowdStrike: China-nexus VAPOR PANDA's ARTEX-driven espionage campaign has reached about 290 organisations in nearly 60 countries",
+  "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
+ },
+ {
+  "title": "Exposed Vite dev servers exploited via CVE-2026-140097 to deploy a Havoc Demon hidden in fake battery-chemistry data and steal AI, cloud and GitHub credentials; CISA adds it to KEV",
+  "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+ },
+ {
+  "title": "AI-backed attacks hit 17 US state unemployment systems in a week, at least seven shut down; Illinois takes its payroll and vendor-payment system offline after CGI reports suspicious activity",
+  "url": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident"
+ },
+ {
+  "title": "Update: HashiCorp confirms unauthorized access in HCP Terraform affected a 'small subset' of customers; service still offline",
+  "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html"
+ },
+ {
+  "title": "Research: an LLM agent runs hardware fault-injection attacks end to end and recovers keys for eight ciphers for a few dollars each",
+  "url": "https://arxiv.org/abs/2612.16737"
+ },
+ {
+  "title": "Research: 264 malicious and benign MCP server packages show security scanners either flag everything or miss most attacks",
+  "url": "https://arxiv.org/abs/2612.16868"
+ },
+ {
+  "title": "Elastic: four suspected agentic attack sessions ran for nearly 37 hours of alerts without host isolation; it ships an ES|QL rule and an auto-isolation workflow",
+  "url": "https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection"
+ },
+ {
+  "title": "Microsoft: hardening for AI-enabled attacks like ARTEX — attackers reached privileged cloud access in under three hours, so patching alone is not enough",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
+ },
+ {
+  "title": "Principal Financial: retirement-account transactions still blocked 10 days after a cyberattack; shares fell 8.63% Friday",
+  "url": "https://therecord.media/principal-investments-cyberattack-disruption-for-customers"
+ },
+ {
+  "title": "German and Ukrainian police dismantle Chaos ransomware: nine domains and four servers seized, four arrests; 670+ victims and $500M+ in ransom demands",
+  "url": "https://www.securityweek.com/authorities-dismantle-chaos-ransomware-infrastructure/"
+ },
+ {
+  "title": "Online lender Avant reports a breach affecting 10,986,148 people via a vendor's credentials; extortion group N0n claims it leaked the data (unverified)",
+  "url": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/"
+ },
+ {
+  "title": "Ledger: biased random-number handling in its SDK can expose private keys for Bitcoin Taproot and seven other apps; users told to update and move funds",
+  "url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html"
+ },
+ {
+  "title": "Gift-card platforms under attack: UK Runa customers report drained balances, Dutch Intersolve offline since Dec 2, Sweden's Retain24 suspends sales",
+  "url": "https://therecord.media/runa-britain-gift-card-cyberattacks"
+ }
+]
