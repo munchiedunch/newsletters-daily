@@ -1,0 +1,54 @@
+[
+ {
+  "title": "Volexity: China-nexus StormBamboo used Nepal flood lures, some sent from a hijacked provincial-government mailbox, to drop HEADACHE and Sliver on 200+ targets",
+  "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html"
+ },
+ {
+  "title": "Update: Unit 42 sees NemesIIS (CVE-2026-142748) used to deploy Sorry ransomware on an Exchange server, running in memory as SYSTEM from exploit to encryption in seconds",
+  "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+ },
+ {
+  "title": "FBIJobs.gov breach claimed by ShinyHunters affected at least 100,000 people, including clearance files for White House staff and federal judges, Raskin says",
+  "url": "https://www.securityweek.com/hack-of-fbi-jobs-portal-compromised-personal-information-on-at-least-100000-people-lawmaker-says/"
+ },
+ {
+  "title": "UK Labour Party takes campaigning and membership tools offline after a cyber incident; NCSC supporting, ICO notified",
+  "url": "https://therecord.media/uk-labour-party-cyberattack"
+ },
+ {
+  "title": "Black Hat Europe: researcher shows immigration back-office systems in six countries exposed millions of passport and visa records, some with approve/deny powers",
+  "url": "https://therecord.media/passport-systems-breached-hacked-researcher-eaton-zveare"
+ },
+ {
+  "title": "Intel's 'Etherscape': a malicious cloud tenant escapes its VM through SR-IOV network-card drivers to run code in the host kernel",
+  "url": "https://www.securityweek.com/intels-etherscape-attack-turns-network-cards-into-a-vm-escape-route/"
+ },
+ {
+  "title": "Research: why no major OS turns on CET shadow stacks by default, what they really cost (1-2% Intel, 4-6% AMD), and the first browser to pass its tests with them on",
+  "url": "https://arxiv.org/abs/2612.15916"
+ },
+ {
+  "title": "FerroLens: flawed 'SAFETY' comments in Rust-for-Linux unsafe code — 391 found, leading to 26 soundness bugs in the kernel",
+  "url": "https://arxiv.org/abs/2612.15912"
+ },
+ {
+  "title": "'AIpocalypse Now?': an economic model finds AI-sped vulnerability discovery is survivable for software in use if fixes keep pace, but harsh on new components",
+  "url": "https://arxiv.org/abs/2612.16331"
+ },
+ {
+  "title": "Elastic Defend adds behaviour-based ransomware blocking on Linux and custom YARA rules for scanning process memory",
+  "url": "https://www.elastic.co/security-labs/blog/linux-ransomware-protection-yara-memory-scanning"
+ },
+ {
+  "title": "DHS inspector general: CISA deployed Continuous Diagnostics and Mitigation tools to 96 agencies without the independent testing DHS policy requires",
+  "url": "https://therecord.media/cisa-failed-to-test-cyber-tools-deployed-to-100-federal-agencies"
+ },
+ {
+  "title": "GitHub's bug bounty: AI-assisted hunting doubles submissions to 4,100 and pushes 2026 payouts to $967,280; working proofs of concept now required",
+  "url": "https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/"
+ },
+ {
+  "title": "Chainalysis: more than $30 billion in bitcoin moved out of quantum-vulnerable addresses in about a week after the NSA's Dec 2 warning",
+  "url": "https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/"
+ }
+]

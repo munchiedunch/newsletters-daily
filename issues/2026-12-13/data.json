@@ -1,0 +1,789 @@
+{
+ "date": "2026-12-13",
+ "stories": [
+  {
+   "id": "s1",
+   "title": "Volexity: China-nexus StormBamboo used Nepal flood lures, some sent from a hijacked provincial-government mailbox, to drop HEADACHE and Sliver on 200+ targets",
+   "short": "StormBamboo flood-lure phishing",
+   "category": "threat-intel",
+   "summary": "Volexity (blog dated Dec 10, reported by The Hacker News on Dec 13) describes spear-phishing by StormBamboo (formerly StormCloud), a China-nexus espionage actor that Volexity says overlaps with Bronze Highland, Daggerfly and Evasive Panda. A week after the Aug 26, 2026 floods in Nepal, emails asked recipients to help verify casualties and missing persons. Some came from a compromised Bagmati Provincial Government (Nepal) email account. The campaign had more than 200 targets, mainly Tibetan and Nepalese organisations but also international entities. The link led to a TAR.GZ archive on a compromised Indian domain. Inside was a ZIP, and extracting it launched HEADACHE (aka Roxwrapper), a DLL-based dropper that downloads and runs the Sliver implant. Nesting the ZIP inside a TAR.GZ is believed to strip Mark of the Web, so SmartScreen does not warn. Other 2026 lures: a Word CV impersonating a Taipei City Hospital employee, a fake Lantern VPN site in June, and a July watering-hole compromise of a Tibetan news site delivering VShell and NIMPLANT. Volexity assesses with medium confidence that StormBamboo is part of a larger organisation with multiple working groups. The Hacker News notes HEADACHE/Roxwrapper was previously tied to Earth Longzhi, which suggests the dropper may be shared among Chinese operators. Volexity's IoCs are on its GitHub.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html"
+    },
+    {
+     "name": "Volexity (primary, not opened)",
+     "url": "https://www.volexity.com/blog/2026/12/10/stormbamboo-exploits-a-disaster-in-nepal-for-targeted-spear-phishing/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s2",
+   "title": "Update: Unit 42 sees NemesIIS (CVE-2026-142748) used to deploy Sorry ransomware on an Exchange server, running in memory as SYSTEM from exploit to encryption in seconds",
+   "short": "NemesIIS → Sorry ransomware",
+   "category": "threat-intel",
+   "summary": "Unit 42 updated its NemesIIS brief on Dec 12. It saw an attacker exploit CVE-2026-142748 to deploy ransomware on a vulnerable Exchange server. The .sorry extension and ransom note match the Sorry ransomware family, which emerged in 2026, and no actor is named. Injected VB.NET code is compiled and run by w3wp.exe. A loader downloads a .NET assembly and loads it in memory, then starts MSBuild.exe with an inline C# task that loads the FileEncryptor20 encryptor. The ransomware stops SQL Server and MySQL services and starts encrypting within seconds of a single exploit request. Exchange application pools run as LocalSystem, so every stage runs as SYSTEM inside Microsoft-signed processes, and no ransomware executable is written to disk. Encryption hit Exchange and IIS directories, which can take Outlook on the web, the Exchange admin center and EWS offline. No lateral movement or exfiltration was seen. Unit 42 calls w3wp.exe spawning MSBuild.exe a high-fidelity sign of compromise. Its mitigation advice is unchanged: patch, rotate ASP.NET machineKeys, restart IIS. Separately, Previdian told The Hacker News (Dec 11) that its honeypots saw 61 exploitation attempts from seven IPs against IIS2Bleed (CVE-2026-145705, CVSS 7.5, an HTTP.sys out-of-bounds read that can leak web.config, including the machineKey), and nearly 24,000 NemesIIS attempts.",
+   "sources": [
+    {
+     "name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+    },
+    {
+     "name": "The Hacker News (IIS2Bleed probing)",
+     "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html"
+    }
+   ],
+   "update": true
+  },
+  {
+   "id": "s3",
+   "title": "FBIJobs.gov breach claimed by ShinyHunters affected at least 100,000 people, including clearance files for White House staff and federal judges, Raskin says",
+   "short": "FBIJobs.gov breach ≥100,000",
+   "category": "threat-intel",
+   "summary": "AP (via SecurityWeek, Dec 11) reports that Rep. Jamie Raskin wrote to FBI Director Kash Patel on Dec 9 demanding testimony on recent breaches. Raskin says the FBI told Congress that the September breach of the FBIJobs.gov recruitment portal, by a group calling itself ShinyHunters, affected at least 100,000 people, and that the total 'will likely be significantly higher'. Those affected include agents, other law-enforcement officers, and security-clearance investigation materials for White House personnel, federal judges and congressional staff. Raskin says the hackers exploited a software vulnerability the FBI knew about but did not adequately fix. ShinyHunters said it acted over what it called false claims in a May FBI advisory. The FBI is also investigating a separate November compromise of the National Crime Information Center (NCIC) database and has not disclosed its scope. The Record says officials reportedly believe Chinese state hackers were responsible. The FBI's 'Rapid Response' X account replied that 'This FBI did not HIDE anything'.",
+   "sources": [
+    {
+     "name": "SecurityWeek / AP",
+     "url": "https://www.securityweek.com/hack-of-fbi-jobs-portal-compromised-personal-information-on-at-least-100000-people-lawmaker-says/"
+    },
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/raskin-demands-answers-from-fbi-patel-over-data-breaches"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s4",
+   "title": "UK Labour Party takes campaigning and membership tools offline after a cyber incident; NCSC supporting, ICO notified",
+   "short": "UK Labour Party incident",
+   "category": "threat-intel",
+   "summary": "The Record (Dec 10) reports that the UK's governing Labour Party is investigating a cyber incident affecting some of its systems. It said it had 'taken steps to contain it' and took its digital campaigning and membership tools offline. On Dec 10 it was still determining whether members' or supporters' personal data was affected. It reported the incident to the NCSC, which is supporting the response, and is notifying the ICO. Tools reportedly affected include Labour One, Contact Creator (reportedly holding member and supporter contact details), Labour Hub, Doorstep, Organise, Insight, Polling Day Dash and Scan. Labour has not said when the incident began, how it was detected or who is responsible, and no group has claimed it. The disclosure came on the day the UK published its National Cyber Action Plan.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/uk-labour-party-cyberattack"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s5",
+   "title": "Black Hat Europe: researcher shows immigration back-office systems in six countries exposed millions of passport and visa records, some with approve/deny powers",
+   "short": "Passport systems in six countries",
+   "category": "research",
+   "summary": "Security researcher Eaton Zveare presented at Black Hat Europe on Dec 10 (The Record, Dec 11). He found the flaws in autumn 2025 by searching Bing for 'backoffice admin login'. In Nigeria he had full access to 830,000 international passport applications from 54 countries, could approve or deny visas and control applicant fees, and could see domestic passport data for 2.47 million Nigerians and the border management system. In Ethiopia, 1.3 million applications were exposed, along with the power to change visa fees and expiry dates. In Fiji anyone could view all 24,000 visa applications, some about minors. In Sri Lanka anyone could manage deportation and readmission applications, and hackers found those flaws before Zveare did. In Zambia an API returned passport numbers by name, exposing about 1,200 North Koreans' passports. In Ghana up to 1.5 million visa applications were easily reachable. Nigeria's flaws are now fixed; The Record does not give the status for the other five countries. Dark Web Informer reports that Nigeria's immigration service confirmed a cyberattack after the disclosure.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/passport-systems-breached-hacked-researcher-eaton-zveare"
+    },
+    {
+     "name": "Dark Web Informer",
+     "url": "https://darkwebinformer.com/passport-data-exposed-by-immigration-flaws-in-six-countries/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s6",
+   "title": "Intel's 'Etherscape': a malicious cloud tenant escapes its VM through SR-IOV network-card drivers to run code in the host kernel",
+   "short": "Etherscape SR-IOV VM escape",
+   "category": "research",
+   "summary": "Intel's INT31 team presented Etherscape at Black Hat Europe (SecurityWeek, Dec 11). Intel calls it 'a practical, hypervisor-agnostic VM escape'. An unprivileged VM sends crafted management requests through its virtual network interface to the host-side driver that handles single root I/O virtualization (SR-IOV) virtual functions. That gives arbitrary code execution with host-kernel privileges and possible access to other tenants' data on the same server. The initial bug, CVE-2024-23497 in the Linux driver for Intel 800 Series Ethernet products, was patched in August 2024. A follow-up search found more than 25 more high- or critical-severity flaws. Intel says it worked with partners to deploy patches and mitigations before disclosure, and it is releasing an open-source fuzzer for virtualized-accelerator drivers. It says the attack surface extends to other hardware accelerators, and SecurityWeek notes GPUs and DPUs.",
+   "sources": [
+    {
+     "name": "SecurityWeek",
+     "url": "https://www.securityweek.com/intels-etherscape-attack-turns-network-cards-into-a-vm-escape-route/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s7",
+   "title": "Research: why no major OS turns on CET shadow stacks by default, what they really cost (1-2% Intel, 4-6% AMD), and the first browser to pass its tests with them on",
+   "short": "CET shadow stacks demystified",
+   "category": "research",
+   "summary": "Anand Balaji, Abhishek Sharma, Taehyun Noh, Zachary Yedidia, Hovav Shacham and Shravan Narayan (arXiv 2612.15916, listed Dec 11) examine Intel and AMD hardware shadow stacks (part of CET), shipping since 2020 to block return-oriented programming. No major OS or mainstream Linux distribution enables them by default in userspace. The authors argue this is because shadow stacks need substantial software support, with design trade-offs for usability and backward compatibility, and many independent system components have to cooperate. Measured overhead on SPECspeed integer is about 1-2% on Intel and 4-6% on AMD (geometric mean), with some benchmarks over 10%. They identify a possible Zen 4 erratum that contributes to AMD's higher overhead. They added shadow-stack support to Firefox, including its JavaScript JIT. That build is the first browser to pass its full test suite with CET shadow stacks enabled, and the patches have been upstreamed.",
+   "sources": [
+    {
+     "name": "arXiv 2612.15916",
+     "url": "https://arxiv.org/abs/2612.15916"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s8",
+   "title": "FerroLens: flawed 'SAFETY' comments in Rust-for-Linux unsafe code — 391 found, leading to 26 soundness bugs in the kernel",
+   "short": "FerroLens: Rust-for-Linux soundness",
+   "category": "research",
+   "summary": "Researchers from UC Irvine and UC Riverside (Priya Govindasamy, Zhiyun Qian, Chengyu Song, Ardalan Amiri Sani and others; arXiv 2612.15912, listed Dec 11) note that Rust's memory-safety guarantees cover only safe Rust. The Linux kernel's Rust code relies heavily on unsafe blocks for raw pointers and C interop, and developers justify those blocks in 'safety comments'. The authors show these comments often contain reasoning errors that can lead to soundness bugs. Their tool, FerroLens, searches the Rust-for-Linux codebase for flawed safety comments. So far it has found 391 flawed comments and helped detect 26 soundness bugs in the kernel.",
+   "sources": [
+    {
+     "name": "arXiv 2612.15912",
+     "url": "https://arxiv.org/abs/2612.15912"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s9",
+   "title": "'AIpocalypse Now?': an economic model finds AI-sped vulnerability discovery is survivable for software in use if fixes keep pace, but harsh on new components",
+   "short": "AIpocalypse Now? model",
+   "category": "research",
+   "summary": "Sam Flanders (arXiv 2612.16331, listed Dec 11; cross-listed in game theory and economics) models software adoption when attackers and defenders share the same AI-accelerated discovery capability, and early users' incidents lead to fixes that protect later users. Findings: if fixes ship as fast as flaws are found, losses on software in use grow only logarithmically with attacker capability; if rollout or fix capacity doesn't scale, losses grow in proportion. New components are especially exposed, because a wave of attacks can arrive before any repairs exist. Above a launch threshold, components need a sponsor to be adopted. A sponsor's audit spending has a ceiling, so many worthwhile components never launch. The model is calibrated on vulnerability-lifetime data and yields eight predictions.",
+   "sources": [
+    {
+     "name": "arXiv 2612.16331",
+     "url": "https://arxiv.org/abs/2612.16331"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s10",
+   "title": "Elastic Defend adds behaviour-based ransomware blocking on Linux and custom YARA rules for scanning process memory",
+   "short": "Elastic: Linux ransomware + YARA memory",
+   "category": "defense",
+   "summary": "Elastic Security Labs (Dec 11) announced two features, generally available in Elastic Security 9.6. Linux ransomware protection (Platinum) brings Elastic Defend's Windows and macOS ransomware protection to Linux servers. It watches for 'the behavior of encryption rather than a specific family', so it can catch new ELF encryptors without a signature, and it can run in detection mode first to baseline critical servers. Custom YARA memory scanning (Enterprise) lets analysts write YARA rules that Defend applies to the executable memory of running processes. Rules are managed on a YARA signatures tab in Kibana's Artifacts page, can apply globally or per policy, and raise a 'Memory Threat – Detected' alert naming the rule. Elastic pitches it at fileless implants that file scans miss. Its examples are an unnamed fileless Linux backdoor and a packed ESXi encryptor.",
+   "sources": [
+    {
+     "name": "Elastic Security Labs",
+     "url": "https://www.elastic.co/security-labs/blog/linux-ransomware-protection-yara-memory-scanning"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s11",
+   "title": "DHS inspector general: CISA deployed Continuous Diagnostics and Mitigation tools to 96 agencies without the independent testing DHS policy requires",
+   "short": "DHS OIG: CDM tools untested",
+   "category": "defense",
+   "summary": "A DHS Office of Inspector General report released Dec 9 (The Record, Dec 11) finds CISA violated federal rules by deploying untested tools from its Continuous Diagnostics and Mitigation (CDM) program to 'the 96 participating federal agencies'. The tools cover hardware and software inventories, user credentialing and authentication, and incident preparation and response. The program received nearly $3.9 billion from its 2012 launch through 2025. The independent testing contract lapsed in July 2025, when former DHS Secretary Kristi Noem let it expire under a policy requiring her personal review of contracts over $100,000. CISA fully deployed some asset-management tools without testing even after finding 'performance issues'. It still lacks the required independent test agent. CISA agreed with the OIG's key recommendations, including a plan to test tools already deployed, and did not respond to The Record.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/cisa-failed-to-test-cyber-tools-deployed-to-100-federal-agencies"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s12",
+   "title": "GitHub's bug bounty: AI-assisted hunting doubles submissions to 4,100 and pushes 2026 payouts to $967,280; working proofs of concept now required",
+   "short": "GitHub bounty: AI doubles reports",
+   "category": "defense",
+   "summary": "SecurityWeek (Dec 12), citing GitHub's Dec 10 blog, reports that GitHub paid $967,280 in bounties from Jan 1 to Nov 30, 2026, already above all of 2025 ($756,278). It received 4,100 submissions across its public and VIP programs, more than double the previous year, and attributes the rise partly to researchers using AI. GitHub now requires a working proof of concept and validated outputs before submission. Its largest-ever reward, $100,000, went to Wiz researchers for CVE-2026-3854, a critical RCE in GitHub's internal Git infrastructure that affected github.com, Enterprise Cloud and Enterprise Server. The invite-only VIP program is now permanent, with top rewards above $30,000. Public bounties are now fixed amounts, topping out at $10,000.",
+   "sources": [
+    {
+     "name": "SecurityWeek",
+     "url": "https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s13",
+   "title": "Chainalysis: more than $30 billion in bitcoin moved out of quantum-vulnerable addresses in about a week after the NSA's Dec 2 warning",
+   "short": "$30B BTC leaves vulnerable addresses",
+   "category": "cyber-finance",
+   "summary": "Chainalysis (Dec 11) counts more than $30 billion in bitcoin moved out of quantum-vulnerable addresses (those with an exposed public key) in about a week, across more than 610,000 transactions. The trigger was the NSA's Dec 2 warning that AI advances may have made cryptographic systems weaker than thought, with a call to move quickly to post-quantum cryptography. The share of bitcoin held in vulnerable addresses fell from 35.9% to 33%. About $1 billion of 'lost' bitcoin (unmoved for 10+ years) resurfaced, about 1% of a roughly 2 million BTC lost-and-vulnerable cohort. The oldest coins came from a May 2009 mining reward. Non-custodial wallets migrated 7.6 times their usual volume and services 4.4 times. Exchanges and financial institutions moved billions while upgrading custody set-ups. Chainalysis also traced millions of dollars in flows from darknet markets, fraud shops, scams and thefts. Only 3% of traced BTC from the lost-coin group went directly to exchanges. Bitcoin fell from about $59,000 before Dec 3 to about $41,000 by Dec 4. Chainalysis notes that some moves may simply be ordinary spending.",
+   "sources": [
+    {
+     "name": "Chainalysis",
+     "url": "https://www.chainalysis.com/blog/quantum-vulnerable-bitcoin-addresses-december-2026/"
+    }
+   ],
+   "update": false
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "name": "StormBamboo",
+   "type": "actor"
+  },
+  {
+   "id": "e2",
+   "name": "HEADACHE / Roxwrapper",
+   "type": "malware"
+  },
+  {
+   "id": "e3",
+   "name": "Sliver",
+   "type": "tool"
+  },
+  {
+   "id": "e4",
+   "name": "Tibet & Nepal",
+   "type": "region"
+  },
+  {
+   "id": "e5",
+   "name": "Nested-archive Mark-of-the-Web bypass",
+   "type": "technique"
+  },
+  {
+   "id": "e6",
+   "name": "NemesIIS (CVE-2026-142748)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e7",
+   "name": "Sorry ransomware",
+   "type": "malware"
+  },
+  {
+   "id": "e8",
+   "name": "IIS2Bleed (CVE-2026-145705)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e9",
+   "name": "In-memory execution in signed binaries (w3wp.exe → MSBuild.exe)",
+   "type": "technique"
+  },
+  {
+   "id": "e10",
+   "name": "Microsoft Exchange / IIS",
+   "type": "tool"
+  },
+  {
+   "id": "e11",
+   "name": "ShinyHunters",
+   "type": "actor"
+  },
+  {
+   "id": "e12",
+   "name": "FBI",
+   "type": "regulator"
+  },
+  {
+   "id": "e13",
+   "name": "US federal government",
+   "type": "sector"
+  },
+  {
+   "id": "e14",
+   "name": "United Kingdom",
+   "type": "region"
+  },
+  {
+   "id": "e15",
+   "name": "Political parties",
+   "type": "sector"
+  },
+  {
+   "id": "e16",
+   "name": "Immigration & passport systems",
+   "type": "sector"
+  },
+  {
+   "id": "e17",
+   "name": "Black Hat Europe 2026",
+   "type": "research-topic"
+  },
+  {
+   "id": "e18",
+   "name": "SR-IOV VM escape",
+   "type": "research-topic"
+  },
+  {
+   "id": "e19",
+   "name": "CVE-2024-23497",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e20",
+   "name": "Intel",
+   "type": "company"
+  },
+  {
+   "id": "e21",
+   "name": "CET shadow stacks",
+   "type": "defense"
+  },
+  {
+   "id": "e22",
+   "name": "Rust-for-Linux unsafe code",
+   "type": "research-topic"
+  },
+  {
+   "id": "e23",
+   "name": "AI-accelerated vulnerability discovery",
+   "type": "research-topic"
+  },
+  {
+   "id": "e24",
+   "name": "Elastic Defend",
+   "type": "tool"
+  },
+  {
+   "id": "e25",
+   "name": "YARA memory scanning",
+   "type": "defense"
+  },
+  {
+   "id": "e26",
+   "name": "Linux ransomware",
+   "type": "malware"
+  },
+  {
+   "id": "e27",
+   "name": "CISA CDM program",
+   "type": "defense"
+  },
+  {
+   "id": "e28",
+   "name": "CISA",
+   "type": "regulator"
+  },
+  {
+   "id": "e29",
+   "name": "GitHub",
+   "type": "company"
+  },
+  {
+   "id": "e30",
+   "name": "Bitcoin",
+   "type": "crypto-asset"
+  },
+  {
+   "id": "e31",
+   "name": "Post-quantum migration",
+   "type": "research-topic"
+  },
+  {
+   "id": "e32",
+   "name": "NSA",
+   "type": "regulator"
+  },
+  {
+   "id": "e33",
+   "name": "Chainalysis",
+   "type": "company"
+  },
+  {
+   "id": "e34",
+   "name": "Volexity",
+   "type": "company"
+  },
+  {
+   "id": "e35",
+   "name": "Ransomware",
+   "type": "research-topic"
+  }
+ ],
+ "edges": [
+  {
+   "source": "s1",
+   "target": "e1",
+   "relation": "reports campaign by",
+   "evidence": "s1: Volexity attributes the flood-lure campaign to China-nexus StormBamboo.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e34",
+   "target": "e1",
+   "relation": "tracks",
+   "evidence": "s1: Volexity names and tracks StormBamboo (formerly StormCloud).",
+   "kind": "sourced"
+  },
+  {
+   "source": "e1",
+   "target": "e2",
+   "relation": "uses",
+   "evidence": "s1: the archive launches HEADACHE (aka Roxwrapper).",
+   "kind": "sourced"
+  },
+  {
+   "source": "e2",
+   "target": "e3",
+   "relation": "downloads",
+   "evidence": "s1: HEADACHE fetches and runs the Sliver implant.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e4",
+   "relation": "targets",
+   "evidence": "s1: 200+ targets, primarily Tibetan and Nepalese organisations.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e5",
+   "relation": "uses",
+   "evidence": "s1: ZIP nested in TAR.GZ is believed to strip Mark of the Web.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e6",
+   "relation": "exploits",
+   "evidence": "s2: Unit 42 saw CVE-2026-142748 exploited to deploy ransomware.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e7",
+   "relation": "deploys",
+   "evidence": "s2: .sorry extension and note match the Sorry family.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e6",
+   "target": "e7",
+   "relation": "used to deliver",
+   "evidence": "s2: a single NemesIIS request led to Sorry encryption within seconds.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e8",
+   "relation": "notes probing of",
+   "evidence": "s2: Previdian saw 61 IIS2Bleed attempts from seven IPs.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e9",
+   "relation": "uses",
+   "evidence": "s2: w3wp.exe compiles injected code; MSBuild.exe loads FileEncryptor20 in memory.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e10",
+   "relation": "hits",
+   "evidence": "s2: encryption reached Exchange and IIS directories.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e6",
+   "target": "e10",
+   "relation": "affects",
+   "evidence": "s2: NemesIIS targets IIS/ASP.NET; the victim was an Exchange server.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e35",
+   "relation": "reports",
+   "evidence": "s2: ransomware deployed via an IIS exploit.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e11",
+   "relation": "breach claimed by",
+   "evidence": "s3: a group calling itself ShinyHunters breached FBIJobs.gov.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e12",
+   "relation": "victim",
+   "evidence": "s3: FBI recruitment portal breached; separate NCIC hack under investigation.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e13",
+   "relation": "exposes data of",
+   "evidence": "s3: clearance materials for White House staff, federal judges, congressional staff.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e14",
+   "relation": "in",
+   "evidence": "s4: UK governing party; NCSC supporting.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e15",
+   "relation": "hits",
+   "evidence": "s4: Labour Party campaigning and membership tools offline.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e16",
+   "relation": "exposes",
+   "evidence": "s5: flaws in immigration back-office systems in six countries.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e17",
+   "relation": "presented at",
+   "evidence": "s5: Zveare presented Dec 10 at Black Hat Europe.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e17",
+   "relation": "presented at",
+   "evidence": "s6: Intel presented Etherscape at Black Hat Europe.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e18",
+   "relation": "demonstrates",
+   "evidence": "s6: hypervisor-agnostic VM escape via SR-IOV drivers.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e19",
+   "relation": "builds on",
+   "evidence": "s6: initial bug CVE-2024-23497 in the Intel 800 Series Linux driver.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e20",
+   "relation": "by",
+   "evidence": "s6: Intel's INT31 research team.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e21",
+   "relation": "measures",
+   "evidence": "s7: overhead and enablement barriers of CET shadow stacks.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e20",
+   "relation": "measures CPUs of",
+   "evidence": "s7: 1-2% overhead on Intel vs 4-6% on AMD.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e22",
+   "relation": "audits",
+   "evidence": "s8: FerroLens finds 391 flawed safety comments, 26 soundness bugs.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e23",
+   "relation": "models",
+   "evidence": "s9: adoption when AI accelerates vulnerability discovery.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e23",
+   "relation": "cites",
+   "evidence": "s12: GitHub attributes the submission surge partly to AI-assisted research.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e29",
+   "relation": "about",
+   "evidence": "s12: GitHub's bug bounty programme.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e24",
+   "relation": "announces features in",
+   "evidence": "s10: Elastic Defend 9.6.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e25",
+   "relation": "adds",
+   "evidence": "s10: custom YARA rules applied to executable process memory.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e26",
+   "relation": "blocks",
+   "evidence": "s10: behaviour-based blocking of Linux encryptors.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e35",
+   "relation": "defends against",
+   "evidence": "s10: ransomware protection extended to Linux.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e27",
+   "relation": "audits",
+   "evidence": "s11: OIG finds CDM tools deployed without independent testing.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e28",
+   "relation": "finds fault with",
+   "evidence": "s11: CISA violated federal testing rules.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e13",
+   "relation": "covers",
+   "evidence": "s11: tools deployed to 96 federal agencies.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e27",
+   "target": "e28",
+   "relation": "run by",
+   "evidence": "s11: CDM is a CISA programme.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e30",
+   "relation": "measures moves of",
+   "evidence": "s13: $30B+ in BTC moved from vulnerable addresses.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e31",
+   "relation": "driven by",
+   "evidence": "s13: holders moved coins to safer addresses after the PQC warning.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e32",
+   "relation": "triggered by",
+   "evidence": "s13: NSA's Dec 2 warning on AI and cryptography.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e33",
+   "relation": "by",
+   "evidence": "s13: Chainalysis analysis.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "s2",
+   "relation": "could catch in-memory payloads like",
+   "evidence": "Analysis: s2's encryptor runs only in memory inside signed processes; s10's YARA memory scanning targets that gap (not tested against Sorry).",
+   "kind": "analysis"
+  },
+  {
+   "source": "e25",
+   "target": "e9",
+   "relation": "addresses",
+   "evidence": "Analysis: memory scanning is one way to see payloads that never touch disk.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s3",
+   "target": "s11",
+   "relation": "both point to federal security gaps",
+   "evidence": "Analysis: s3 alleges a known, unfixed flaw at the FBI; s11 finds CISA's own monitoring tools went untested.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s3",
+   "target": "s4",
+   "relation": "state and political institutions hit",
+   "evidence": "Analysis: both are data-rich government or political bodies breached this month; no link between the incidents is reported.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s1",
+   "target": "s5",
+   "relation": "government systems as attack surface",
+   "evidence": "Analysis: s1 abused a hijacked provincial-government mailbox; s5 shows government back-office portals open to anyone who finds them.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s6",
+   "target": "s7",
+   "relation": "hardware security needs software support",
+   "evidence": "Analysis: both show hardware isolation/protection features undermined or unused because of driver and software gaps.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s7",
+   "target": "s8",
+   "relation": "memory-safety at different layers",
+   "evidence": "Analysis: CET hardens control flow in C/C++ code, FerroLens checks the assumptions behind kernel unsafe Rust.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s9",
+   "target": "s12",
+   "relation": "real-world signal for model",
+   "evidence": "Analysis: GitHub's doubled, AI-assisted submissions are the kind of discovery speed-up s9 models.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s13",
+   "target": "e23",
+   "relation": "AI-driven crypto concern",
+   "evidence": "Analysis: the NSA warning behind s13 concerned AI advances in cryptanalysis, a sibling of AI-sped bug finding.",
+   "kind": "analysis"
+  }
+ ],
+ "storylines": [
+  {
+   "id": "t1",
+   "name": "Exploit to encryption, in memory",
+   "story_ids": [
+    "s2",
+    "s10"
+   ],
+   "summary": "NemesIIS is now a ransomware entry point, running file-less as SYSTEM; Elastic adds memory scanning and Linux encryption blocking."
+  },
+  {
+   "id": "t2",
+   "name": "Government systems as targets and launchpads",
+   "story_ids": [
+    "s1",
+    "s3",
+    "s4",
+    "s5",
+    "s11"
+   ],
+   "summary": "A hijacked government mailbox used for spear-phishing, FBI and Labour breaches, wide-open passport portals, and CISA's untested tools."
+  },
+  {
+   "id": "t3",
+   "name": "Hardening below the application",
+   "story_ids": [
+    "s6",
+    "s7",
+    "s8"
+   ],
+   "summary": "VM escape through NIC drivers, the real cost of CET shadow stacks, and flawed safety reasoning in kernel Rust."
+  },
+  {
+   "id": "t4",
+   "name": "AI speeds discovery; money and defenders adjust",
+   "story_ids": [
+    "s9",
+    "s12",
+    "s13"
+   ],
+   "summary": "A model of AI-accelerated bug finding, GitHub's AI-swollen bounty queue, and $30B in bitcoin moving after the NSA's crypto warning."
+  }
+ ]
+}

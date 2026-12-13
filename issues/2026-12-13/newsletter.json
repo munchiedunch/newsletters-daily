@@ -1,0 +1,73 @@
+{
+ "top_line": "Unit 42 says NemesIIS exploitation has turned into ransomware: one request took an Exchange server to Sorry-encrypted files within seconds, entirely in memory as SYSTEM. Volexity details StormBamboo's flood-lure espionage against 200+ mostly Tibetan and Nepalese targets, and the FBI's jobs-portal breach now stands at 100,000+ people. In finance, Chainalysis counts $30B+ in bitcoin moved out of quantum-vulnerable addresses after the NSA's warning.",
+ "notices": [
+  {
+   "level": "warn",
+   "text": "Could not open directly this run (outside this environment's network allow-list): Volexity (S1 relies on The Hacker News' account), techxplore, Boston Globe, WJLA, Cleveland19, Security Affairs, Irish Times, principal.com, corporate.ryanair.com and CoinGecko. Two leads were left out because no source could be opened: Ryanair's disclosure of a breach at payment provider APEXX (~500,000 passengers, per search results), and Maryland's Dec 11 state of emergency over attacks on its unemployment portal (an update to yesterday's S5)."
+  },
+  {
+   "level": "info",
+   "text": "Weekend issue: Dark Web Informer had no new posts on Dec 12-13 beyond stories covered or included here. An EDGAR full-text search found no 8-K Item 1.05 filings for Dec 10-13. The arXiv items come from Friday's cs.CR listing, and markets reflect Friday's close plus weekend crypto."
+  }
+ ],
+ "why": {
+  "s1": "Disaster-relief lures sent from real government mailboxes are hard to filter, and the nested-archive trick removes the SmartScreen warning users rely on. <b>Analysis:</b> alert on archive-in-archive downloads followed by DLL loads from user folders, and on Sliver beacons. NGOs working with Tibetan communities should treat 'verification' requests as suspect.",
+  "s2": "This is the step defenders feared: NemesIIS now leads straight to encryption, and on Exchange it runs as SYSTEM with no file on disk. <b>Analysis:</b> if you run IIS or Exchange, hunt now for w3wp.exe spawning MSBuild.exe. Patching alone isn't enough: rotate the machineKeys too, and check whether IIS2Bleed could have leaked them.",
+  "s3": "Clearance-investigation files are high-value intelligence and identity-theft material, and the alleged root cause is a known, unfixed flaw. <b>Analysis:</b> people who applied to the FBI or went through federal background checks should expect targeted phishing.",
+  "s4": "Party membership and canvassing systems hold large contact databases, and a breach at the governing party is politically sensitive. Attribution and scope are still open.",
+  "s5": "Six national portals show how a search-engine query can expose identity documents at scale, including approve/deny control over visas. <b>Analysis:</b> it's a reminder to keep admin back-offices off the public internet and behind authentication.",
+  "s6": "In multi-tenant clouds, the NIC driver becomes a hypervisor-independent escape route, and Intel says similar risks extend to GPUs and DPUs. <b>Analysis:</b> homelab and private-cloud users passing SR-IOV virtual functions to untrusted VMs should keep host NIC drivers and firmware current.",
+  "s7": "Shadow stacks are a strong anti-ROP control that most systems leave off, and this paper explains why and measures the cost. <b>Analysis:</b> the upstreamed Firefox support removes one barrier to wider default enablement.",
+  "s8": "Rust in the kernel is only as safe as the reasoning behind its unsafe blocks. 26 soundness bugs found through flawed comments is a concrete measure of that gap.",
+  "s9": "It offers a framework for the debate over AI-driven bug finding: outcomes depend on fix and rollout capacity, not discovery alone. <b>Analysis:</b> it argues for funding maintainers and patch pipelines, not just scanners.",
+  "s10": "Behavioural ransomware blocking on Linux and analyst-written memory YARA close two common gaps: ESXi/Linux encryptors and file-less implants. <b>Analysis:</b> start Linux blocking in detection mode on servers with heavy legitimate file churn.",
+  "s11": "CDM is the federal government's main monitoring backbone, and tools that were never independently tested may give agencies false assurance.",
+  "s12": "GitHub's numbers are a measurable sign that AI-assisted research is flooding bounty programmes, and the new PoC requirement shows how vendors are pushing back on noise.",
+  "s13": "It shows a crypto-security warning moving real money at scale: billions repositioned in a week, with illicit funds among them. <b>Analysis:</b> mass migrations of long-dormant coins are a useful cover for laundering, so expect blockchain analytics firms to keep watching these flows."
+ },
+ "connections": [
+  "<b>Sourced:</b> S2 shows NemesIIS (CVE-2026-142748) delivering Sorry ransomware that runs only in memory inside w3wp.exe and MSBuild.exe; S10's Elastic features target exactly that class: memory-resident payloads and Linux/ESXi encryptors.",
+  "<b>Sourced:</b> S13's $30B bitcoin migration was triggered by the NSA's Dec 2 warning about AI-weakened cryptography, the same AI-and-crypto thread covered in earlier issues.",
+  "<b>Sourced:</b> S5 and S6 were both presented at Black Hat Europe this week.",
+  "<b>Analysis:</b> S1, S3, S4, S5 and S11 together show government systems as both victims and tools: a hijacked provincial mailbox used to send lures, breached FBI and party systems, open passport portals, and untested federal monitoring.",
+  "<b>Analysis:</b> S9 models what S12 measures: AI is speeding up vulnerability discovery, and the bottleneck moves to triage and fix capacity.",
+  "<b>Analysis:</b> S6, S7 and S8 all find that hardware or language protections fail without matching driver and software work."
+ ],
+ "markets": [
+  {
+   "label": "S&P 500 (last session)",
+   "figure": "7,066.17 (+19.60, +0.28%)",
+   "as_of": "close Fri Dec 11",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-11-222517190.html"
+  },
+  {
+   "label": "Dow / Nasdaq Composite",
+   "figure": "48,993.88 (-154.72, -0.31%) / 23,587.96 (+253.66, +1.09%); Broadcom +8.72% on its AI chip outlook led the Nasdaq",
+   "as_of": "close Fri Dec 11",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-11-222517190.html"
+  },
+  {
+   "label": "US 10-yr yield / Brent crude",
+   "figure": "4.883% (-0.046) / $83.04 (-5.13, -5.82%)",
+   "as_of": "last close Fri Dec 11 (shown Sun Dec 13)",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  },
+  {
+   "label": "Fed (context)",
+   "figure": "FOMC raised the target range by 25 bp to 4.00-4.25%, vote 12-0; 'Inflation remains elevated'",
+   "as_of": "statement Wed Dec 9",
+   "source_name": "Federal Reserve",
+   "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+  },
+  {
+   "label": "Bitcoin / Ether (S13)",
+   "figure": "$47,709.23 (-0.27%) / $1,472.10 (+0.32%)",
+   "as_of": "Sun Dec 13, ~13:13 UTC",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/BTC-USD/"
+  }
+ ]
+}
