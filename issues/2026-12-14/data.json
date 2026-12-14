@@ -1,0 +1,845 @@
+{
+ "date": "2026-12-14",
+ "stories": [
+  {
+   "id": "s1",
+   "category": "threat-intel",
+   "update": false,
+   "title": "UK says Russia's FSB Center 16 was 'almost certainly' behind a June 2026 cyberattack on a British energy organisation, and sanctions the unit",
+   "short": "UK blames FSB Center 16 for energy attack",
+   "summary": "The Record (Dec 14) reports that Britain has publicly blamed the FSB's signals-intelligence arm, Center 16 (formally the Center for Radio-Electronic Intelligence by Means of Communication), for a June 2026 cyberattack on an unnamed British energy organisation. The government says Center 16 was 'almost certainly' responsible, the highest confidence level in its assessment standards. It called the attack 'the first known of its kind' by the Russian state against the UK. It says the impact was limited and never threatened energy supply, but the hostile intent was clear. It did not name the target, say how long the intrusion lasted, or answer questions. Afterwards, officials from the energy department, the NCSC and Ofgem briefed energy-company chief executives on protecting their systems. The UK sanctioned Center 16 itself, freezing any UK assets and barring associates from UK company directorships, though the statement of reasons does not mention the energy attack. The announcement was made jointly with Poland, whose grid Center 16 attacked in December 2025; the UK says that attack could have left 500,000 people without power. The Record notes that ESET and Dragos first linked the Polish attack to Sandworm, while CERT Polska attributed it to the FSB. It also notes that US officials say Center 16 houses Turla (Secret Blizzard), and that the UK's 2022 factsheet linked the unit to Energetic Bear, Berserk Bear and Dragonfly.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/uk-blames-fsb-for-energy-cyberattack"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "category": "threat-intel",
+   "update": true,
+   "title": "Update: NemesIIS (CVE-2026-142748) backdoored at least 80 US government servers in under 13 hours, Infrawatch says, likely with the ARTEX agent; CISA now flags ransomware use",
+   "short": "NemesIIS hits 80+ US gov servers",
+   "summary": "SecurityWeek (Dec 14) pulls together new NemesIIS reporting. Infrawatch says 81 servers were backdoored with web shells on Dec 9-10, in under 13 hours, with full system-level control on 31. They ran about 80 internet-facing sites belonging to 65 entities: seven federal agencies, three US courts, 10 state agencies and 45 municipal bodies. Infrawatch says a Chinese-speaking actor 'likely' used the ARTEX agentic penetration-testing framework, running at least 928 tasks in 13 hours with 23 exploit variants built on public proof-of-concept code. The web shells collected host information and could extract the keys used to encrypt user sessions. Hudson Rock describes an exposed attacker server listing 91 targeted hostnames, 90 of them .gov, and a separate operation with 527 compromised hosts across 273 organisations. Huntress counted at least 3,395 servers in about 3,066 organisations as of Dec 12 (13:33 UTC). Its Dec 12 update says ransomware followed exploitation 'in a limited number of incidents', all so far on end-of-support Windows Server 2012 R2, with scheduled tasks running MSBuild as SYSTEM and files given the .sorry extension. CISA flagged the flaw as used in ransomware attacks on Dec 12. Sophos says the Weaxor gang 'appears' to have added the exploit. Censys counted 554,431 ASP.NET services on unpatched builds on Dec 11. Patching does not remove an existing intrusion.",
+   "sources": [
+    {
+     "name": "SecurityWeek",
+     "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+    },
+    {
+     "name": "Huntress (update #8)",
+     "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+    },
+    {
+     "name": "Infrawatch (primary, not opened)",
+     "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Mailbird Next 4.38.2 for Windows shipped with malware in its official 64-bit installers and in-app updates; users told to update to 4.39.1 and reset credentials",
+   "short": "Trojanized Mailbird Next installers",
+   "summary": "The Hacker News (Dec 14) reports a security notice from email-client maker Mailbird: 64-bit Windows builds of Mailbird Next 4.38.2, released Nov 19, were tampered with in both the official installer and the in-app update. Genuine and tampered packages share the same version number. Mac and mobile users were not affected, and no user count was given. Mailbird reverse-engineered the payload and calls it 'broad access malware and not specifically targeting Mailbird email/data'. It cannot say whether the access was used on any given machine. No malware family, actor or root cause is named. Version 4.39.1, released over the weekend, removes it and shows an in-app alert if malware was found. Published indicators: domains bleakmidnight[.]com and addwfdf[.]jkiuy[.]shop (the second is built in but its use is unconfirmed), and installer SHA-256 67d9798210bc4cd697856a794d58589d9a2209254bf036e773c282ab328ce91a. Advice: run a full AV scan, change email and other passwords from a separate trusted device, revoke sessions and app passwords, turn on MFA, reinstall Windows if infected, never reuse old 4.38.2 installers, and block the indicators.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html"
+    },
+    {
+     "name": "Mailbird security notice (primary, not opened)",
+     "url": "https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "category": "threat-intel",
+   "update": true,
+   "title": "Update: Vite dev-server attacks (CVE-2026-140097) now plant a hidden '/_sw_rpc' implant that steals Claude Code, Codex and other AI-agent credentials",
+   "short": "Vite implant steals AI-agent creds",
+   "summary": "The Hacker News (Dec 14), reporting Lupovis research, says attackers exploiting CVE-2026-140097 (CVSS 9.1) in Vite dev servers exposed with --host or server.host now install an implant Lupovis calls '/_sw_rpc'. It patches Node.js's http/https server emit methods and runs JavaScript sent in POST requests to that hidden path. Results come back inside the attacker's own requests, so there is no C2 server. It looks for ~/.claude/.credentials.json, ~/.claude.json and the macOS 'Claude Code-credentials' Keychain item; ~/.codex/auth.json; and Antigravity, Gemini CLI, OpenCode and other agent configs, plus .env, AWS, Docker Compose, Kubernetes, n8n, Supabase, Firebase and Cloudflare Workers settings. With passwordless sudo, or via a reachable Docker socket (privileged container mounting /etc), it gives itself root, plants an SSH key and takes the victim's private key. Lupovis saw three implant versions within seven hours on Dec 12, and counted 48 addresses across 39 networks in 20 countries carrying the family. CISA's KEV deadline for the flaw is Dec 14. Advice: if compromised, kill the dev servers, remove the attacker's SSH key, replace keys, revoke AI-tool sessions and rotate every secret the process could read.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+    },
+    {
+     "name": "Lupovis (primary, not opened)",
+     "url": "https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Mitel MiCollab: a second actor targets Canadian and German servers through the AWV upload, then goes after Active Directory; Mitel revises its hardening script while patches are pending",
+   "short": "MiCollab exploitation reaches AD",
+   "summary": "The Hacker News (Dec 14) reports that Mitel is aware of exploitation of MiCollab 10.3 (10.3.0.18) and earlier and MiVoice Business SVI R2.1.0.9 and earlier, and released an updated hardening script on Dec 10 (advisory MISA-2026-0015). Full patches are still in development. CISA added five MiCollab CVEs (CVE-2026-133275, CVE-2026-133303, CVE-2026-133311, CVE-2026-133323, CVE-2026-133324) to KEV weeks ago, after Accenture reported that an unknown actor may have used them as zero-days in an AI-assisted data-theft campaign. Lupovis now describes a second, separate actor that finds MiCollab servers via Shodan searches limited to Canada and Germany. It gets code execution through the AWV conference-scheduling upload, harvests host secrets and uses them for domain access. Its toolkit includes Zerologon, EternalBlue and PetitPotam scripts, PwnKit, a Chisel tunnel and Veeam backup-file readers. PHP web-shell uploads hit Lupovis sensors on Dec 13. Hunting advice: new .php/.sh/.log/.out files under /home/e-smith/awc/slides/, a Chisel process, /tmp/r2.sh, and psql or ldapsearch runs on the MiCollab host. On domain controllers, look for Kerberos AS requests without pre-authentication and LDAP bind bursts from the MiCollab server. Keep AWV off the internet.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html"
+    },
+    {
+     "name": "Mitel MISA-2026-0015 (not opened)",
+     "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "category": "threat-intel",
+   "update": true,
+   "title": "Update: Social Security cuts its links to state unemployment systems after the AI-aided attacks; Trump orders a federal cybersecurity review (NSPM-19)",
+   "short": "SSA cuts off state UI systems",
+   "summary": "AP (via SecurityWeek, Dec 14) reports that the Social Security Administration has temporarily suspended its computer connections with state unemployment-insurance systems, apparently to protect its own data. It says it is looking for ways to restore access for states that were not hit or are 'confirmed secure', but gave no timeline. A former Labor Department official says the main effect is likely on verifying new claims (about 192,000 a week nationally) rather than paying the nearly 1.7 million continuing claims. As of Saturday afternoon (Dec 13), unemployment systems were still offline in Kansas, Maryland, Missouri and Texas; New Jersey and Wisconsin were back. More than a dozen states told AP at least one portal was affected, and some state payment systems and health-insurance exchanges were also hit. Experts believe AI tools helped the attackers move faster. A federal criminal investigation is open. In a separate AP story, President Trump on Friday issued a memorandum (NSPM-19) ordering a review across civilian agencies, basic security requirements for states receiving some federal grants, use of advanced AI tools for defence, upgrades to older technology, and consideration of disconnecting some systems from the internet. No deadlines were given.",
+   "sources": [
+    {
+     "name": "SecurityWeek / AP",
+     "url": "https://www.securityweek.com/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks/"
+    },
+    {
+     "name": "SecurityWeek / AP (NSPM-19)",
+     "url": "https://www.securityweek.com/trump-orders-federal-cybersecurity-review-as-ai-fueled-attacks-hit-states/"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "category": "research",
+   "update": false,
+   "title": "Research: a study of 10 billion ECDSA, Schnorr and EdDSA signatures recovers 410,566 private keys from weak or reused nonces, mostly money in Bitcoin Taproot",
+   "short": "10B signatures, 410k keys recovered",
+   "summary": "Samson Umezulike, Fabian Bäumer, Sebastian Strasda and Sebastian Schinzel (arXiv 2612.18307, listed Dec 14) analysed more than 10 billion ECDSA, Schnorr and EdDSA signatures from seven sources across blockchains and network security protocols. They say it is the first study of Schnorr and EdDSA at this scale. Besides biased nonces, they find cross-key nonce reuse: when one operator signs for many keys in a single operation, a shared nonce exposes all of them. In total they recovered 410,566 private keys holding about $6.6 million, mostly in 678 Bitcoin Taproot keys whose wallets hold 98% of the funds. The authors conclude that 'silent but exploitable nonce-generation failures persist in active real-world deployments', even for schemes with well-specified nonce generation.",
+   "sources": [
+    {
+     "name": "arXiv 2612.18307",
+     "url": "https://arxiv.org/abs/2612.18307"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "category": "research",
+   "update": false,
+   "title": "Research: even a working quantum computer would have only a ~3 to 5.5-hour window in which attacking Bitcoin transactions pays, an economic model finds",
+   "short": "Economics of quantum attacks on Bitcoin",
+   "summary": "Yan Tao, Xiaoran Cai, Yunyu He and Claudio J. Tessone (arXiv 2612.17500, listed Dec 14) model quantum 'on-spend' attacks, where an attacker derives a key from a public key exposed in a pending transaction. The model weighs computation cost, transaction value and confirmation delay. Even treating the whole Bitcoin supply as the prize, they find the profitable window on an honest network is about three to five and a half hours across a range of machine costs. Network-level transaction withholding can extend the window, and payment splitting can reduce profitable opportunities. Their point: being able to break Bitcoin's signatures does not automatically make attacking it economically worthwhile.",
+   "sources": [
+    {
+     "name": "arXiv 2612.17500",
+     "url": "https://arxiv.org/abs/2612.17500"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "category": "research",
+   "update": false,
+   "title": "CallDiff: LLM serving parsers can silently drop tool calls before an agent's 'all-or-nothing' authorization check sees them",
+   "short": "CallDiff: tool calls lost before auth",
+   "summary": "Kailun Xu (arXiv 2612.17987, listed Dec 14) studies agents that approve a multi-call turn atomically: if any proposed tool call is denied or malformed, nothing runs. That only holds if the authorization gate sees every call the model emitted. The paper shows serving parsers such as SGLang's (an audit of all 42 SGLang 0.5.23 detectors and an 11-parser matrix) filter and recover from malformed JSON in ways that silently drop undeclared or odd calls while forwarding an allowed companion call, with an empty audit trail. Fixed-byte replay isolates the parser hop on 24/24 SGLang records (vLLM: 0/24). Across 12 malformed and duplicate-key cases, the qwen25 parser fails open on up to 10/12 and hermes on up to 6/12. The author's 'Total Fail-Closed Recognizer' gets 0/12 fail-open commits.",
+   "sources": [
+    {
+     "name": "arXiv 2612.17987",
+     "url": "https://arxiv.org/abs/2612.17987"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "category": "defense",
+   "update": false,
+   "title": "Kaspersky: where cloud pentesters cross the first trust boundary — linked-object IDOR, SSRF through URL fields, hidden provider components and AI-assistant confused deputies",
+   "short": "Kaspersky: cloud external-layer pentesting",
+   "summary": "Matvey Bukhtoyarov and Kaspersky Security Services (Securelist, Dec 14) map the external layer of cloud platforms into three surfaces: management ingress, public data ingress and provider-mediated processing. Recurring weaknesses, mostly illustrated with public cases, include: configuration flags (extensions, HA, backups, storage integration) that quietly enable provider components with their own accounts and trust; operations that join objects (attach a volume, restore a backup) checking permission for the call but not ownership of each referenced object, as in Oracle Cloud's AttachMe; SSRF through any URL field (webhooks, imports, connectors) to reach metadata endpoints and steal identity tokens; provider workers that parse uploaded images; weak isolation in managed Kubernetes (GKE Autopilot allowlist bypasses, Azurescape); and AI assistants tricked into running tools with a victim's privileges, or leaking data through poorly scoped caches and vector stores. The implied defences: check ownership of every linked object, treat config flags as architecture changes, block metadata and private ranges for outbound platform requests, tie privileged allowlists to strong identity, and test isolation with your own canary tenants.",
+   "sources": [
+    {
+     "name": "Securelist (Kaspersky)",
+     "url": "https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280/"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "category": "cyber-finance",
+   "update": false,
+   "title": "Etherscan says attackers exploited NemesIIS and IIS2Bleed on some of its servers; scope still under investigation",
+   "short": "Etherscan servers breached via IIS flaws",
+   "summary": "The Hacker News (Dec 14) reports that Etherscan, the main Ethereum block explorer, said on its status page that after a review prompted by the recent disclosures it had 'identified instances of exploitation on some of our servers'. The attackers used NemesIIS (CVE-2026-142748, ASP.NET RCE) and IIS2Bleed (CVE-2026-145705, an HTTP.sys out-of-bounds read that can leak web.config contents, including the machineKey). Etherscan has not said whether internal data was accessed or who was responsible. It says it is patching, rotating keys and credentials and hardening infrastructure. No user losses are reported. It urged users to watch for phishing and never share private keys or seed phrases. The article says nothing about rotating Etherscan API keys.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "category": "cyber-finance",
+   "update": false,
+   "title": "Breach at payment processor APEXX exposes 575,000+ Ryanair, Jet2 and Virgin Atlantic customers; Wizz Air and LOT report separate incidents",
+   "short": "APEXX payment-processor breach",
+   "summary": "SecurityWeek (Dec 14) reports five European airline disclosures. Three trace to London payment firm APEXX Global: Ryanair (about 500,000 passengers; names, contact details and booking references, no payment data), Jet2 (about 75,000 per the BBC; 'limited personal data', with payment data for fewer than two dozen customers) and Virgin Atlantic (about 100; it uses APEXX for under 1% of transactions). APEXX says the intrusion was quickly contained but has not said how attackers got in or what was taken, and no attacker is identified. Separately, Wizz Air detected an intrusion on Dec 10 exposing email addresses and password hashes and told customers to reset passwords. LOT's parent PGL said on Saturday that attackers used a third-party claims provider's credentials and downloaded some data, and that this was unrelated to the other breaches.",
+   "sources": [
+    {
+     "name": "SecurityWeek",
+     "url": "https://www.securityweek.com/five-european-airlines-disclose-customer-data-breaches/"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "category": "cyber-finance",
+   "update": false,
+   "title": "Deloitte tells US employees an intruder took payroll records: SSNs, bank account and routing numbers, corporate card numbers and pay",
+   "short": "Deloitte payroll-data breach",
+   "summary": "SecurityWeek (Dec 14), citing Deloitte's sample notice filed with the California Attorney General on Dec 11 and a Bloomberg report, says Deloitte identified unauthorized access to 'internal data relating to personnel payroll records' on Sep 21. Its investigation concluded on Nov 12 that personal and financial data may have been taken: names, Social Security numbers, dates of birth, financial account and routing numbers, corporate credit card numbers (without expiry or security codes) and compensation. Only US employees are affected, per Bloomberg, and Deloitte says no client data or systems were affected. Employees were emailed on Dec 10, 80 days after detection. The headcount, entry point and attacker are not disclosed. Deloitte says it has no evidence of publication or misuse. The Gentlemen ransomware group claimed a Deloitte hack in October, but it is unclear whether that is the same incident. Staff get 24 months of credit and identity monitoring.",
+   "sources": [
+    {
+     "name": "SecurityWeek",
+     "url": "https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/"
+    }
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "name": "FSB Center 16",
+   "type": "actor"
+  },
+  {
+   "id": "e2",
+   "name": "Turla / Secret Blizzard",
+   "type": "actor"
+  },
+  {
+   "id": "e3",
+   "name": "Energy sector",
+   "type": "sector"
+  },
+  {
+   "id": "e4",
+   "name": "United Kingdom",
+   "type": "region"
+  },
+  {
+   "id": "e5",
+   "name": "Poland",
+   "type": "region"
+  },
+  {
+   "id": "e6",
+   "name": "UK sanctions",
+   "type": "regulator"
+  },
+  {
+   "id": "e7",
+   "name": "NemesIIS CVE-2026-142748",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e8",
+   "name": "IIS2Bleed CVE-2026-145705",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e9",
+   "name": "ARTEX agentic framework",
+   "type": "tool"
+  },
+  {
+   "id": "e10",
+   "name": "Sorry ransomware",
+   "type": "malware"
+  },
+  {
+   "id": "e11",
+   "name": "Weaxor",
+   "type": "actor"
+  },
+  {
+   "id": "e12",
+   "name": "US federal/state/local gov",
+   "type": "sector"
+  },
+  {
+   "id": "e13",
+   "name": "CISA KEV",
+   "type": "regulator"
+  },
+  {
+   "id": "e14",
+   "name": "ASP.NET machineKey theft",
+   "type": "technique"
+  },
+  {
+   "id": "e15",
+   "name": "Mailbird",
+   "type": "company"
+  },
+  {
+   "id": "e16",
+   "name": "Software supply-chain compromise",
+   "type": "technique"
+  },
+  {
+   "id": "e17",
+   "name": "Vite CVE-2026-140097",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e18",
+   "name": "/_sw_rpc implant",
+   "type": "malware"
+  },
+  {
+   "id": "e19",
+   "name": "AI coding-agent credentials",
+   "type": "research-topic"
+  },
+  {
+   "id": "e20",
+   "name": "Mitel MiCollab",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e21",
+   "name": "Active Directory",
+   "type": "technique"
+  },
+  {
+   "id": "e22",
+   "name": "Social Security Administration",
+   "type": "regulator"
+  },
+  {
+   "id": "e23",
+   "name": "State unemployment systems",
+   "type": "sector"
+  },
+  {
+   "id": "e24",
+   "name": "NSPM-19 review",
+   "type": "regulator"
+  },
+  {
+   "id": "e25",
+   "name": "Nonce reuse / weak nonces",
+   "type": "research-topic"
+  },
+  {
+   "id": "e26",
+   "name": "Bitcoin",
+   "type": "crypto-asset"
+  },
+  {
+   "id": "e27",
+   "name": "Quantum attacks on signatures",
+   "type": "research-topic"
+  },
+  {
+   "id": "e28",
+   "name": "LLM agent tool-call authorization",
+   "type": "research-topic"
+  },
+  {
+   "id": "e29",
+   "name": "Cloud tenant isolation",
+   "type": "defense"
+  },
+  {
+   "id": "e30",
+   "name": "SSRF / IDOR",
+   "type": "technique"
+  },
+  {
+   "id": "e31",
+   "name": "Etherscan",
+   "type": "company"
+  },
+  {
+   "id": "e32",
+   "name": "Ethereum",
+   "type": "crypto-asset"
+  },
+  {
+   "id": "e33",
+   "name": "APEXX Global",
+   "type": "company"
+  },
+  {
+   "id": "e34",
+   "name": "Airlines",
+   "type": "sector"
+  },
+  {
+   "id": "e35",
+   "name": "Deloitte",
+   "type": "company"
+  },
+  {
+   "id": "e36",
+   "name": "Payroll & bank data",
+   "type": "sector"
+  },
+  {
+   "id": "e37",
+   "name": "Lupovis",
+   "type": "company"
+  },
+  {
+   "id": "e38",
+   "name": "Huntress",
+   "type": "company"
+  },
+  {
+   "id": "e39",
+   "name": "Third-party / vendor breach",
+   "type": "technique"
+  }
+ ],
+ "edges": [
+  {
+   "source": "s1",
+   "target": "e1",
+   "relation": "attributes energy attack to",
+   "evidence": "s1: UK says Center 16 'almost certainly' carried out the June 2026 attack.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e3",
+   "relation": "targeted",
+   "evidence": "s1: victim was an unnamed British energy organisation.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e4",
+   "relation": "announced by",
+   "evidence": "s1: UK government attribution, PM Burnham quoted.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e5",
+   "relation": "joint announcement with",
+   "evidence": "s1: announced alongside Poland, whose grid Center 16 attacked in Dec 2025.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e6",
+   "relation": "sanctions",
+   "evidence": "s1: UK sanctioned Center 16 itself (asset freeze, directorship ban).",
+   "kind": "sourced"
+  },
+  {
+   "source": "e1",
+   "target": "e2",
+   "relation": "houses (per US officials)",
+   "evidence": "s1: The Record: US officials say Center 16 houses Turla (Secret Blizzard).",
+   "kind": "sourced"
+  },
+  {
+   "source": "e1",
+   "target": "e5",
+   "relation": "attacked grid of",
+   "evidence": "s1: UK/EU blamed Center 16 for Poland's Dec 2025 grid attack.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e7",
+   "relation": "reports exploitation of",
+   "evidence": "s2: CVE-2026-142748 used against 80+ US gov servers.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e9",
+   "relation": "actor likely used",
+   "evidence": "s2: Infrawatch says a Chinese-speaking actor 'likely' used ARTEX.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e10",
+   "relation": "ransomware deployed",
+   "evidence": "s2: Huntress/Unit 42 saw Sorry (.sorry) after exploitation.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e11",
+   "relation": "appears to have adopted exploit",
+   "evidence": "s2: Sophos says Weaxor 'appears' to have added the exploit.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e12",
+   "relation": "victims include",
+   "evidence": "s2: 7 federal agencies, 3 courts, 10 state agencies, 45 municipal bodies.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e13",
+   "relation": "flagged ransomware use",
+   "evidence": "s2: CISA flagged ransomware use on Dec 12.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e14",
+   "relation": "web shells can extract",
+   "evidence": "s2: shells could extract keys used to encrypt user sessions.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e38",
+   "relation": "counts 3,395 servers",
+   "evidence": "s2: Huntress update #8, Dec 12.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e7",
+   "relation": "exploited at Etherscan",
+   "evidence": "s11: Etherscan servers hit via NemesIIS.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e8",
+   "relation": "exploited at Etherscan",
+   "evidence": "s11: Etherscan servers hit via IIS2Bleed.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e8",
+   "target": "e14",
+   "relation": "leaks",
+   "evidence": "s11: IIS2Bleed can leak web.config including the machineKey.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e31",
+   "relation": "victim",
+   "evidence": "s11: Etherscan disclosed server compromise.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e31",
+   "target": "e32",
+   "relation": "block explorer for",
+   "evidence": "s11: Etherscan is the Ethereum block explorer.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e15",
+   "relation": "vendor disclosed",
+   "evidence": "s3: Mailbird security notice for Next 4.38.2.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e16",
+   "relation": "technique",
+   "evidence": "s3: tampered official installers and in-app updates.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e17",
+   "relation": "exploitation of",
+   "evidence": "s4: CVE-2026-140097 in exposed Vite dev servers.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e18",
+   "relation": "deploys",
+   "evidence": "s4: Lupovis names the '/_sw_rpc' implant.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e18",
+   "target": "e19",
+   "relation": "steals",
+   "evidence": "s4: targets ~/.claude, ~/.codex and other agent configs.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e37",
+   "relation": "research by",
+   "evidence": "s4: Lupovis research reported by The Hacker News.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e13",
+   "relation": "KEV deadline Dec 14",
+   "evidence": "s4: CISA KEV federal patch deadline Dec 14.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e20",
+   "relation": "exploitation of",
+   "evidence": "s5: Mitel aware of exploitation; hardening script revised.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e21",
+   "relation": "pivots into",
+   "evidence": "s5: Lupovis: second actor harvests secrets for domain access.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e37",
+   "relation": "research by",
+   "evidence": "s5: Lupovis describes the second actor.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e13",
+   "relation": "five CVEs in KEV",
+   "evidence": "s5: CISA added five MiCollab CVEs weeks ago.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e22",
+   "relation": "suspends connections",
+   "evidence": "s6: SSA temporarily cut links to state UI systems.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e23",
+   "relation": "targets",
+   "evidence": "s6: UI systems in KS, MD, MO, TX still offline Dec 13.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e24",
+   "relation": "prompted",
+   "evidence": "s6: AP: Trump memo NSPM-19 orders a federal review.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e12",
+   "relation": "victims",
+   "evidence": "s6: state government systems hit since Dec 4.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e25",
+   "relation": "measures",
+   "evidence": "s7: biased nonces and cross-key nonce reuse.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e26",
+   "relation": "most funds in Taproot keys",
+   "evidence": "s7: 678 Taproot keys hold 98% of $6.6M recovered.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e27",
+   "relation": "models economics of",
+   "evidence": "s8: on-spend quantum attack profitability.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e26",
+   "relation": "applies to",
+   "evidence": "s8: Bitcoin network model.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e28",
+   "relation": "shows bypass of",
+   "evidence": "s9: parsers drop calls before whole-turn authorization.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e29",
+   "relation": "maps weaknesses in",
+   "evidence": "s10: managed-service and Kubernetes isolation failures.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e30",
+   "relation": "common flaws",
+   "evidence": "s10: linked-object IDOR and SSRF through URL fields.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e33",
+   "relation": "vendor breached",
+   "evidence": "s12: APEXX Global breach behind three airlines' disclosures.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e34",
+   "relation": "customers exposed",
+   "evidence": "s12: Ryanair, Jet2, Virgin Atlantic (+ separate Wizz Air, LOT).",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e39",
+   "relation": "vendor-driven",
+   "evidence": "s12: payment-processor and claims-provider breaches.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e35",
+   "relation": "victim",
+   "evidence": "s13: Deloitte notified US employees.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e36",
+   "relation": "exposed",
+   "evidence": "s13: SSNs, bank account/routing numbers, card numbers, pay.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "s11",
+   "relation": "same flaw, crypto-sector victim",
+   "evidence": "s2/s11: both describe NemesIIS (CVE-2026-142748) exploitation; Etherscan names it.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "s6",
+   "relation": "both hit US state & local government",
+   "evidence": "Analysis: both involve AI-assisted attacks on state government systems this month; no source ties the unemployment attacks to NemesIIS.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s4",
+   "target": "s9",
+   "relation": "AI agents as the target",
+   "evidence": "Analysis: s4 steals agent credentials, s9 shows agent authorization can be bypassed in the parser; both treat agent plumbing as attack surface.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s3",
+   "target": "s4",
+   "relation": "developer/endpoint tooling as entry point",
+   "evidence": "Analysis: a trusted email client's updates and a dev server both become the delivery vehicle.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s7",
+   "target": "s8",
+   "relation": "Bitcoin key-exposure risk",
+   "evidence": "Analysis: s7 shows keys lost today to bad nonces; s8 bounds a future quantum threat. Both concern exposed Bitcoin signing material.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s10",
+   "target": "s4",
+   "relation": "SSRF/metadata defences apply",
+   "evidence": "Analysis: Kaspersky's advice to scope secrets and block metadata access limits what an implant like '/_sw_rpc' can harvest.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s12",
+   "target": "s13",
+   "relation": "third-party/financial data exposure",
+   "evidence": "Analysis: both expose payment or bank-linked data via a vendor or internal payroll system.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s5",
+   "target": "s2",
+   "relation": "edge servers into domain access",
+   "evidence": "Analysis: both show internet-facing servers (MiCollab, IIS) used to steal secrets and reach further inside.",
+   "kind": "analysis"
+  },
+  {
+   "source": "e1",
+   "target": "e3",
+   "relation": "historic energy targeting",
+   "evidence": "s1: UK 2022 factsheet tied Center 16 groups to 2017 activity against UK energy firms.",
+   "kind": "sourced"
+  }
+ ],
+ "storylines": [
+  {
+   "id": "t1",
+   "name": "IIS exploitation hits government and crypto",
+   "story_ids": [
+    "s2",
+    "s11",
+    "s5"
+   ],
+   "summary": "NemesIIS backdoors 80+ US government servers and reaches Etherscan; MiCollab exploitation shows the same edge-server-to-domain path."
+  },
+  {
+   "id": "t2",
+   "name": "States under pressure",
+   "story_ids": [
+    "s1",
+    "s6"
+   ],
+   "summary": "The UK names and sanctions FSB Center 16 for an energy attack; the US cuts off state unemployment systems and orders a federal review."
+  },
+  {
+   "id": "t3",
+   "name": "Developer and AI-agent tooling as attack surface",
+   "story_ids": [
+    "s3",
+    "s4",
+    "s9",
+    "s10"
+   ],
+   "summary": "Trojanized Mailbird updates, a Vite implant that steals AI-agent credentials, tool calls lost before authorization, and cloud trust boundaries."
+  },
+  {
+   "id": "t4",
+   "name": "Keys, payments and payroll",
+   "story_ids": [
+    "s7",
+    "s8",
+    "s12",
+    "s13"
+   ],
+   "summary": "410k keys from bad nonces, the limits of quantum attacks on Bitcoin, a payment-processor breach and a payroll-data theft."
+  }
+ ]
+}

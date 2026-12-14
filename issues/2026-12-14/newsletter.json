@@ -1,0 +1,43 @@
+{
+ "top_line": "Britain names Russia's FSB Center 16 as 'almost certainly' behind a June attack on a UK energy organisation, and sanctions the unit. NemesIIS keeps spreading: Infrawatch says 80+ US government servers were backdoored in under 13 hours, likely using the ARTEX agent, and Etherscan says it was breached through the same IIS flaws. Elsewhere, Mailbird's official Windows installers shipped malware, and Social Security has cut off state unemployment systems after the AI-aided attacks.",
+ "notices": [
+  {
+   "level": "warn",
+   "text": "Could not open directly this run (outside this environment's network allow-list or blocked): gov.uk, Infrawatch, Lupovis, Risky Business, BleepingComputer, Microsoft Security blog, Talos, CISA (403) and the arXiv RSS feed. Primary sources for S1 (UK government), S2 (Infrawatch), S4 and S5 (Lupovis) are therefore cited through The Record, SecurityWeek and The Hacker News."
+  },
+  {
+   "level": "info",
+   "text": "Dark Web Informer had no new posts since Dec 11 beyond items already covered. US markets had not opened when this issue was built: the markets rows show Friday's close and Monday pre-market futures."
+  }
+ ],
+ "why": {
+  "s1": "A public 'almost certainly' attribution plus sanctions on the unit itself is the UK's strongest move yet against Center 16, which US officials say also houses Turla. <b>Analysis:</b> energy and utility operators should treat this as a cue to audit internet-exposed network devices and OT remote access.",
+  "s2": "This shows how fast an agentic tool can turn a public proof of concept into dozens of government compromises, and that ransomware crews are now on the same flaw. Patching does not evict an intruder. <b>Analysis:</b> patch, rotate machineKeys, then hunt for web shells and MSBuild launched by scheduled tasks. Treat Windows Server 2012 R2 IIS hosts as top priority.",
+  "s3": "Signed, official updates from a known vendor are trusted by default, so this bypasses most user caution. <b>Analysis:</b> if you run Mailbird Next on Windows, check the version history for 4.38.2 and search DNS logs for the two published domains.",
+  "s4": "AI coding-agent credential files are now explicit targets: a token in ~/.claude or ~/.codex can give attackers your agents' access. <b>Analysis:</b> never expose a Vite dev server with --host on an untrusted network. Homelab users running dev servers in containers should check that the Docker socket isn't reachable from them.",
+  "s5": "Unified-comms servers often sit at the edge with domain credentials, and patches aren't out yet. <b>Analysis:</b> until Mitel ships fixes, keep AWV off the internet and watch DCs for AS-REP-style requests coming from the MiCollab host.",
+  "s6": "Pulling a federal data feed shows how far the state-level incidents have spread, and NSPM-19 ties some federal grants to security baselines. <b>Analysis:</b> claimants in affected states may see slower verification of new claims; the scale of the attack is still unclear.",
+  "s7": "Over 400,000 keys recovered from signatures that look valid shows that nonce bugs persist in real wallets and protocols. <b>Analysis:</b> anyone running multi-key or batch-signing services should audit how they generate nonces. The Taproot finding echoes Ledger's Taproot advisory covered on Dec 12.",
+  "s8": "It puts numbers on the quantum risk that triggered this month's $30B migration of exposed bitcoin (covered Dec 13). <b>Analysis:</b> a narrow profitable window doesn't remove the risk for coins whose public keys are already exposed, which this model doesn't address.",
+  "s9": "Agent safety controls are only as good as the parser in front of them, and this failure mode leaves no audit trail. <b>Analysis:</b> if you self-host agents on SGLang or similar servers, fail closed on malformed or undeclared tool calls.",
+  "s10": "It is a checklist of where cloud and managed services leak trust, and it covers AI assistants too. <b>Analysis:</b> IMDS/metadata blocking and per-object ownership checks are cheap wins for self-hosted platforms as well.",
+  "s11": "This is the first major crypto-infrastructure victim of NemesIIS, and Etherscan sits in many users' and developers' workflows. <b>Analysis:</b> expect Etherscan-themed phishing. Consider rotating Etherscan API keys while scope is unknown, even though Etherscan hasn't asked.",
+  "s12": "One payment processor's breach reached three airlines at once, a concentration risk in payments. <b>Analysis:</b> affected travellers should expect booking-reference phishing that uses real itinerary details.",
+  "s13": "Bank account and routing numbers with SSNs enable payroll-diversion and account-takeover fraud. <b>Analysis:</b> the 80-day gap before notification will draw scrutiny; whether this is the Gentlemen claim is unconfirmed."
+ },
+ "connections": [
+  "<b>Sourced:</b> S2 and S11 involve the same flaw, NemesIIS (CVE-2026-142748); Etherscan says IIS2Bleed (CVE-2026-145705) was also used, and that flaw can leak the machineKey that S2's web shells were after.",
+  "<b>Sourced:</b> The Record notes that US officials say S1's FSB Center 16 houses Turla (Secret Blizzard), whose .NET tooling Microsoft detailed in the Dec 12 issue.",
+  "<b>Sourced:</b> S4 and S5 both come from Lupovis sensor research, and both flaws are in CISA's KEV catalog.",
+  "<b>Analysis:</b> S2 and S6 both describe AI-assisted attacks on US state and local government this month, but no source links the unemployment-system attacks to NemesIIS.",
+  "<b>Analysis:</b> S4 and S9 both treat the plumbing of AI agents as attack surface: one steals agent credentials, the other loses tool calls before authorization. S10's advice on scoping secrets and blocking metadata access limits what an implant like S4's can harvest.",
+  "<b>Analysis:</b> S7 and S8 both concern exposed Bitcoin signing material: keys lost today to bad nonces versus a bounded future quantum threat."
+ ],
+ "markets": [
+  {"label": "S&P 500 (last session)", "figure": "7,066.17 (+19.60, +0.28%)", "as_of": "close Fri Dec 11", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/"},
+  {"label": "Dow / Nasdaq Composite", "figure": "48,993.88 (-154.72, -0.31%) / 23,587.96 (+253.66, +1.09%)", "as_of": "close Fri Dec 11", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/"},
+  {"label": "US index futures (pre-market)", "figure": "S&P 500 7,145.50 (+0.18%), Dow 49,536 (+0.20%), Nasdaq 26,355.25 (+0.12%)", "as_of": "Mon Dec 14, ~1h20m before the open", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/"},
+  {"label": "US 10-yr yield / crude oil (front month)", "figure": "4.883% (-0.046) / $77.77 (+0.57, +0.74%)", "as_of": "Mon Dec 14 pre-market snapshot", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/"},
+  {"label": "Bitcoin / Ether", "figure": "$46,640.26 (-2.56%) / $1,447.88 (-2.19%)", "as_of": "Mon Dec 14 pre-market snapshot", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/"}
+ ]
+}

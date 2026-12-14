@@ -1,0 +1,54 @@
+[
+ {
+  "title": "UK says Russia's FSB Center 16 was 'almost certainly' behind a June 2026 cyberattack on a British energy organisation, and sanctions the unit",
+  "url": "https://therecord.media/uk-blames-fsb-for-energy-cyberattack"
+ },
+ {
+  "title": "Update: NemesIIS (CVE-2026-142748) backdoored at least 80 US government servers in under 13 hours, Infrawatch says, likely with the ARTEX agent; CISA now flags ransomware use",
+  "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+ },
+ {
+  "title": "Mailbird Next 4.38.2 for Windows shipped with malware in its official 64-bit installers and in-app updates; users told to update to 4.39.1 and reset credentials",
+  "url": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html"
+ },
+ {
+  "title": "Update: Vite dev-server attacks (CVE-2026-140097) now plant a hidden '/_sw_rpc' implant that steals Claude Code, Codex and other AI-agent credentials",
+  "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+ },
+ {
+  "title": "Mitel MiCollab: a second actor targets Canadian and German servers through the AWV upload, then goes after Active Directory; Mitel revises its hardening script while patches are pending",
+  "url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html"
+ },
+ {
+  "title": "Update: Social Security cuts its links to state unemployment systems after the AI-aided attacks; Trump orders a federal cybersecurity review (NSPM-19)",
+  "url": "https://www.securityweek.com/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks/"
+ },
+ {
+  "title": "Research: a study of 10 billion ECDSA, Schnorr and EdDSA signatures recovers 410,566 private keys from weak or reused nonces, mostly money in Bitcoin Taproot",
+  "url": "https://arxiv.org/abs/2612.18307"
+ },
+ {
+  "title": "Research: even a working quantum computer would have only a ~3 to 5.5-hour window in which attacking Bitcoin transactions pays, an economic model finds",
+  "url": "https://arxiv.org/abs/2612.17500"
+ },
+ {
+  "title": "CallDiff: LLM serving parsers can silently drop tool calls before an agent's 'all-or-nothing' authorization check sees them",
+  "url": "https://arxiv.org/abs/2612.17987"
+ },
+ {
+  "title": "Kaspersky: where cloud pentesters cross the first trust boundary — linked-object IDOR, SSRF through URL fields, hidden provider components and AI-assistant confused deputies",
+  "url": "https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280/"
+ },
+ {
+  "title": "Etherscan says attackers exploited NemesIIS and IIS2Bleed on some of its servers; scope still under investigation",
+  "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+ },
+ {
+  "title": "Breach at payment processor APEXX exposes 575,000+ Ryanair, Jet2 and Virgin Atlantic customers; Wizz Air and LOT report separate incidents",
+  "url": "https://www.securityweek.com/five-european-airlines-disclose-customer-data-breaches/"
+ },
+ {
+  "title": "Deloitte tells US employees an intruder took payroll records: SSNs, bank account and routing numbers, corporate card numbers and pay",
+  "url": "https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/"
+ }
+]
