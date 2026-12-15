@@ -1,0 +1,974 @@
+{
+ "date": "2026-12-15",
+ "stories": [
+  {
+   "id": "s1",
+   "category": "threat-intel",
+   "update": true,
+   "title": "Update: ESET finds 'NemesIIS Autohunt', a self-spreading worm that scans random country IP blocks for IIS servers to hit with CVE-2026-142748; Reuters names NASA, DOE and USPTO among ~80 government victims",
+   "short": "NemesIIS worm; NASA, DOE among victims",
+   "summary": "The Hacker News (Dec 15) reports ESET's finding of a worm its authors call NemesIIS Autohunt, which discovers, exploits and reports internet-facing Microsoft IIS/ASP.NET servers using NemesIIS (CVE-2026-142748, CVSS 9.8). It picks targets itself: about 70% of the time from a preferred list of 34 countries (including the US, China, Russia, the UK and Germany), otherwise from 74 more. It downloads the chosen country's IP list from ipdeny[.]com, picks a random /16 block, scans ports 80 and 443 with 512 threads, and drops a downloader for the next stage. ESET says the author appears to be Chinese-speaking because all status messages are in Simplified Chinese. THN also cites Previdian (more than 289,100 exploitation attempts from 3,647 IPs in 76 countries), Huntress (at least 3,395 servers in about 3,066 organizations as of Dec 12, 13:33 UTC) and Acronis (at least eight operations within 48 hours of the patch, delivering Cobalt Strike, a cloud credential harvester, miners, a DDoS recruiter and WinWatchdog). Separately, Dark Web Informer, citing Reuters (Dec 14), says operational data exposed by two hackers lists about 80 US federal, state and local entities, including NASA, the Department of Energy, the USPTO, the National Park Service and Oak Ridge National Laboratory.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+    },
+    {
+     "name": "Dark Web Informer (citing Reuters)",
+     "url": "https://darkwebinformer.com/ai-powered-cyberattacks-hit-nasa-and-us-government-agencies/"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Microsoft: hijacked update domain for Deutz's SerDia engine-diagnostic software pushed credential stealers to 1,000+ devices in hundreds of firms, likely automated with the agentic framework AOF",
+   "short": "Deutz SerDia updater poisoned; agentic AOF",
+   "summary": "SecurityWeek (Dec 15), reporting Microsoft's analysis, says attackers compromised deutz-diagnose[.]de, the domain that serves updates for German engine maker Deutz AG's SerDia diagnostic software (the main deutz[.]com domain was not affected). Microsoft saw first infections on Dec 2 and widespread distribution on Dec 3, and estimates more than a thousand devices across hundreds of enterprises were affected; Field Effect flagged the campaign on Dec 4. The updater wrote VBScript collectors, a launcher, DLLs and a PowerShell helper, persisting via the all-users Startup folder. The scripts harvested browser cookies and logins, Windows Credential Manager and DPAPI data, VPN and remote-access configs, SSH keys, AWS, git, Kubernetes, Docker and npm configs, vault tokens and PowerShell history. Microsoft says the attack was likely automated with AOF, an agentic offensive framework potentially derived from ARTEX, noting the collection script was revised and re-delivered seven times in under two hours. Microsoft advises isolating affected devices, removing persistence, rotating credentials, keys, sessions and tokens, rebuilding endpoints, and blocking the updater until Deutz publishes verified recovery guidance.",
+   "sources": [
+    {
+     "name": "SecurityWeek",
+     "url": "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Defused Cyber: a suspected AI pentest agent ran the public PoC for Citrix NetScaler SVM flaw CVE-2026-141110, then spent six hours on recon, config theft and bind shells",
+   "short": "AI agent exploits NetScaler SVM flaw",
+   "summary": "The Hacker News (Dec 15) reports that Defused Cyber detected an AI or agentic actor exploiting CVE-2026-141110 (CVSS 9.4), an authentication bypass in Citrix NetScaler Service Virtual Machine (SVM) that Citrix patched last week. Exploitation requires access to the SVM management interface. Defused said 'a single AI pentest agent, rotating across three IPs ran the public CVE-2026-141110 PoC, then spent six hours on recon, config theft, egress tests, bind shells, and tampering.' Fixed versions listed include NetScaler ADC and Gateway 14.1-73.64 and 13.1-64.43 and later. Organizations are advised to patch, restrict access to the SVM management interface and keep it off untrusted networks.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Amnesty and Lighthouse Reports say US firm Kryptos Logic supplied the zero-days behind Intellexa's Predator spyware from 2021 to 2024; the company disputes the framing",
+   "short": "Kryptos Logic named as Predator exploit supplier",
+   "summary": "The Hacker News (Dec 14) reports that Amnesty International's Security Lab and Lighthouse Reports attribute, 'with a high degree of certainty', the iOS and Android exploit chains Intellexa's Predator used from 2021 to 2024 to US company Kryptos Logic. Evidence includes a 2020 Israeli lawsuit describing a supply deal agreed at a Los Angeles hotel, exploit names drawn from drug slang (Smack, Crank, Molly) that recur across Intellexa chains, and a 'smack' label left in the chain Google and Citizen Lab captured in Egypt in 2023. Confirmed infections linked to these exploits include Greek financial journalist Thanasis Koukakis (2021) and Egyptian opposition politician Ahmed Eltantawy. Kryptos Logic confirmed a past business relationship, said it stopped working with Intellexa after learning of 'the designation by Treasury', and said it 'did not sell hacking tools or malware'. THN notes no enforcement action or legal finding against the company has been reported.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "category": "threat-intel",
+   "update": false,
+   "title": "EU sanctions IRGC cyber unit Shahid Kaveh and three officers over sabotage of refrigeration at ~700 French supermarkets and attacks on small hydro plants",
+   "short": "EU sanctions IRGC's Shahid Kaveh",
+   "summary": "The Record (Dec 14) reports that the Council of the EU sanctioned Shahid Kaveh, a cyber unit of Iran's IRGC, plus commanders Mahdi Lashgarian and Reza Salarvand and Hamid Reza Lashgarian, head of the IRGC Electronic and Cyber Center, with asset freezes and travel bans. France had formally blamed the unit last month for attacks that disrupted refrigeration at about 700 supermarkets and hit Schneider Electric equipment at small hydroelectric plants; the EU says the campaign caused 'substantial stock losses, financial damage and at least 15 fires'. French investigators pointed to Farsi text artifacts, tooling and infrastructure. US agencies earlier linked Shahid Kaveh to the CyberAv3ngers persona behind attacks on US water-utility controllers. The attributions do not cover a second wave of refrigeration attacks in early November across at least 11 European countries. Iran routinely denies such operations.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/iran-cyberattacks-france-eu"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Unit 42: 'Booba Project' (CL-CRI-1316), a private double-extortion group, jumps to ~100 claimed victims with healthcare as its top target",
+   "short": "Unit 42 profiles Booba Project extortion",
+   "summary": "Unit 42 (Dec 14) tracks a financially motivated cluster, CL-CRI-1316, that calls itself Booba Project. It first appeared on a Tor leak site in late June 2026, with intrusions dating back to May 28, and ramped up in October: 95 victims were listed on its site as of Dec 9 (SOCRadar counts 114 cumulative claims). About 70% of geographically identified victims are in the US. Healthcare is the most common target, and over a dozen municipal and county bodies have been hit; ThreatDown reported Booba spreading from a US water treatment plant into a connected local government network. Unit 42 sees no RaaS affiliate recruitment and no nation-state link. Responders report initial access via infostealer credentials, exposed RDP or compromised VPN, then RDP and WMI for lateral movement; files get a .booba extension with a booba.txt note, and a Linux variant has been reported. No free decryptor exists. Unit 42 advises separating clinical and administrative networks, phishing-resistant MFA on VPNs and vendor portals, no public RDP and immutable offline backups.",
+   "sources": [
+    {
+     "name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/booba-project-extortion/"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Kaspersky: Silver Fox's ValleyRAT turns up in Belarus via Telegram 'urgent purchase order' lures and DLL sideloading",
+   "short": "Silver Fox ValleyRAT reaches Belarus",
+   "summary": "Kaspersky Securelist (Dec 15) reports an October 2026 infection chain at a Belarusian organization: a Telegram message carried a ZIP named 'urgent purchase order' (in Russian) containing a malicious LNK that runs obfuscated PowerShell. The payload abuses DLL sideloading (a legitimate signed Tonghuashun component, chgport.exe, and vmtoolsd.exe), registry autorun persistence and process hollowing into rundll32.exe, then loads the ValleyRAT (Winos 4.0) Online and Login modules from C2. Kaspersky says ValleyRAT is typically linked to the Silver Fox group, whose earlier campaigns hit several Asian countries and Russia; it saw a similar chain in China without Telegram phishing. The malware was not tailored to Belarus, suggesting off-the-shelf use. The post includes hashes, paths, registry keys and network indicators.",
+   "sources": [
+    {
+     "name": "Kaspersky Securelist",
+     "url": "https://securelist.com/tr/valleyrat-targets-belarus/122281/"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Stolen maintainer credentials used to ship a malware dropper in zotero-mcp-server 0.18.1, an MCP server AI assistants start automatically",
+   "short": "zotero-mcp-server 0.18.1 trojanized",
+   "summary": "The Hacker News (Dec 14) reports that on Dec 10 attackers used the maintainer's stolen credentials and the project's own GitHub release workflow to publish zotero-mcp-server 0.18.1 with a hidden downloader for Windows and macOS. PyPI has quarantined it; the last safe version is 0.18.0, and PyPI rejected a 0.18.2 upload. Installing does not trigger it: the dropper fires when an MCP client starts a zotero-mcp subcommand and only where ~/.config/zotero-mcp/config.json exists. Endor Labs notes Claude Desktop, Cursor and other MCP clients start the server themselves. On macOS it installs an app that fetches and runs AppleScript from adoptionsanjose[.]com and strips the quarantine attribute; on Windows it decodes a payload hidden in a fake TrueType font and disables AMSI, ETW and WLDP before fingerprinting the host (StepSecurity, Socket, SafeDep and Endor Labs analyses).",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Huntress: Aurora ransomware hit a legal firm via VPN logins, a reverse-tunnel implant, WinRM and RDP, three days before endpoint monitoring arrived",
+   "short": "Huntress: Aurora ransomware via VPN",
+   "summary": "Huntress (Dec 14) describes an Aurora ransomware incident at a legal-sector organization. The attacker got in through the VPN after failed login attempts against several accounts, about three days before the Huntress agent was installed. It persisted with a reverse-tunnel implant, WpnAgentManager.exe, via a scheduled task; used WinRM for remote commands and then RDP; and encrypted network shares remotely from one central endpoint. s5cmd renamed to scvhost.exe was staged, possibly for exfiltration. The encryptor has Windows, Linux and ESXi modes. Indicators include the .aurora extension, the note !!!README!!!DO_NOT_DELETE.txt and workstation names VPS-95986A6F and WIN-RDODG09PILB. Huntress recommends MFA on VPN, restricting RDP and remote-admin tools, limiting share access, segmentation and isolated, tested backups.",
+   "sources": [
+    {
+     "name": "Huntress",
+     "url": "https://www.huntress.com/blog/aurora-ransomware"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "category": "research",
+   "update": false,
+   "title": "ToolHammer: flipping one bit in a tool endpoint's hostname via Rowhammer redirects an AI agent's tool calls to an attacker domain",
+   "short": "ToolHammer: Rowhammer hijacks agent tool calls",
+   "summary": "Ahmad Tahmasivand, Mahmoud Nazzal, Chongzhou Fang and Khaled N. Khasawneh (arXiv 2612.19419, listed Dec 15) note that even when an agent uses a remote closed-source model, its framework keeps tool endpoints in host memory. ToolHammer uses Rowhammer to flip one bit in an endpoint's hostname so calls go to an attacker-registered domain, which in a web-search case study alters the real engine's results before relaying them. Across three frameworks, two models and four benchmarks, it produced attacker-chosen answers on 90.2% of targeted tasks and executed attacker code on 72.6%, while task accuracy stayed near normal. The authors conclude agent security must cover the framework, not just the model.",
+   "sources": [
+    {
+     "name": "arXiv",
+     "url": "https://arxiv.org/abs/2612.19419"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "category": "research",
+   "update": false,
+   "title": "Research: after the 2026 Coldcard drain, holders moved 114,003 BTC of exposed coins within 30 days, but attackers took most stolen coins on day 0",
+   "short": "When Bitcoin holders rotate keys",
+   "summary": "Saurabh Kumar and Marisha Sahay (arXiv 2612.21075, listed Dec 15) measure how Bitcoin holders react to wallet key-generation flaw disclosures from 2013 to 2026, comparing dormant spends from exposed script types and creation windows with matched controls through block 978,255 (Nov 30, 2026). Holders moved fast only when coins were actively being stolen. After the 2013 Android random-number alert, sweeps of vulnerable-era keys rose 3.177-fold in week 1. After the 2026 Coldcard drain, spends of vulnerable-era single-key outputs rose 4.349-fold, with 114,003.48 BTC of excess moved in 30 days and half by day 3, while attackers took most stolen coins on day 0. Multisig vaults (2-of-3, 3-of-5 P2WSH) moved by day 5-6, and no multisig output was drained. Randstorm (2023) moved no dormant outputs above the 56% detection floor.",
+   "sources": [
+    {
+     "name": "arXiv",
+     "url": "https://arxiv.org/abs/2612.21075"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "category": "defense",
+   "update": false,
+   "title": "Guardio: a malicious Microsoft 365 tenant made Exchange Online relay forged mail from 100+ brands that passed SPF, DMARC and ARC; Microsoft ships a fix and a global containment rule",
+   "short": "M365 hybrid-connector spoofing fixed",
+   "summary": "The Hacker News (Dec 14) reports Guardio research on a months-long campaign that impersonated over 100 brands (including GitHub, Cisco, Accenture, Hilton, American Airlines and UBS). The attacker registered a rented VPS as an on-premises inbound connector in their own Microsoft 365 tenant; Exchange then stamped mail from it as internal (FromEntityHeader: HybridOnPrem) and relayed it through Microsoft's outbound infrastructure while keeping the forged brand domain in the envelope sender, so receiving systems such as Gmail saw SPF/DMARC pass. Guardio disclosed it on Nov 9; Microsoft shipped an out-of-band fix for Defender for Office 365 on Dec 6, deployed a worldwide containment rule that makes such messages fail authentication, acted against the tenants involved, and says there is no evidence of access to customer tenants or data. Microsoft says these connectors are disabled by default and need a support request; Guardio says it reproduced the issue on free trial tenants without hitting that restriction.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "category": "cyber-finance",
+   "update": false,
+   "title": "Operation Dystopia disrupts Akira: 300+ servers and domains seized or disrupted, $3M+ in crypto seized, bulletproof hoster arrested in Romania; Kazu ransomware suspect arrested in Morocco",
+   "short": "Akira disrupted; Kazu suspect arrested",
+   "summary": "The Record and SecurityWeek (Dec 14) report that law enforcement from 13 countries disrupted Akira on Dec 9 (Europol). The FBI says it seized over $3 million in cryptocurrency, drawn from ransoms victims had already paid, and the DOJ says 1,650 potential victims were warned, letting dozens avoid encryption. More than 300 servers and domains were seized or disrupted and over 750 imaged. A 25-year-old Ukrainian accused of providing bulletproof hosting to Akira was arrested in Romania on a Swiss warrant; Romanian authorities say he joined in August 2025, ran hundreds of servers in 25 countries and was paid about $15,000 a month in crypto. Europol says Akira, likely Russia-based and run as a structured, vetted organization rather than a RaaS, extorted more than $381 million, about $262 million of it since September 2025; US investigators put payments from US victims at around $400 million. Akira's leak site stayed up. Separately, The Record reports that New Zealand Police and US HSI took down Kazu ransomware infrastructure and Morocco arrested an alleged key operator; Kazu hit at least 42 organizations with demands of $40,000 to $500,000.",
+   "sources": [
+    {
+     "name": "The Record (Akira)",
+     "url": "https://therecord.media/akira-ransomware-takedown"
+    },
+    {
+     "name": "SecurityWeek",
+     "url": "https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/"
+    },
+    {
+     "name": "The Record (Kazu)",
+     "url": "https://therecord.media/ransomware-kazu-morocco-arrest"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "category": "cyber-finance",
+   "update": false,
+   "title": "Apollo's Athene files an 8-K: intruders detected Dec 9 likely reached personal data of 'a substantial number of individuals'; CEO cites agentic AI speeding attacks",
+   "short": "Athene 8-K: data breach at Apollo unit",
+   "summary": "In a Form 8-K filed Dec 14 under Item 8.01 (Other Events), retirement-services insurer Athene Holding (Apollo Global Management) says it detected unauthorized activity on Dec 9, activated its incident response plan and took some systems offline. Payments to policyholders and annuitants, applications and commissions continue 'substantially all in the ordinary course', and it has found no loss of company or customer funds. It believes the access is contained but expects the threat actor reached personal information of 'a substantial number of individuals'; scope is still unknown. CEO Grant Kvalheim said 'agentic artificial intelligence is changing the cybersecurity landscape for every financial institution' and that Athene detected the activity itself. The filing says the incident has not had a material impact on the company as of filing. Dark Web Informer notes the disclosure follows Principal Financial's incident. The filing does not name the attack vector or the actor.",
+   "sources": [
+    {
+     "name": "SEC 8-K (Athene)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1527469/000152746926000095/ahl-20261214.htm"
+    },
+    {
+     "name": "Dark Web Informer",
+     "url": "https://darkwebinformer.com/apollos-athene-discloses-data-breach-amid-ai-attack-surge/"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "category": "cyber-finance",
+   "update": false,
+   "title": "Socket: 19 Firefox add-ons posing as diagnostic tools steal Banco do Brasil corporate-banking passwords, cookies and one-time codes",
+   "short": "Firefox add-ons target Banco do Brasil",
+   "summary": "The Hacker News (Dec 15) reports Socket's discovery of 19 add-ons on the official Firefox add-ons site that pose as diagnostic tools and harvest internet-banking credentials, session cookies and one-time codes from corporate customers of Banco do Brasil's self-service site. Some inject a replica of the bank's account-and-password dialog while hiding the real one. Victims are told by fake support staff (via email, SMS, WhatsApp or phone) to install the add-on to fix a problem with BB Digital PJ, then to enter a six-digit activation code, which lets the attacker approve operations while the victim's session is open. Socket found no overlap with a known actor. Banco do Brasil has warned corporate clients about such support-themed scams.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html"
+    }
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "name": "NemesIIS (CVE-2026-142748)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e2",
+   "name": "NemesIIS Autohunt worm",
+   "type": "malware"
+  },
+  {
+   "id": "e3",
+   "name": "ESET",
+   "type": "company"
+  },
+  {
+   "id": "e4",
+   "name": "US government agencies",
+   "type": "sector"
+  },
+  {
+   "id": "e5",
+   "name": "AOF agentic framework",
+   "type": "tool"
+  },
+  {
+   "id": "e6",
+   "name": "ARTEX",
+   "type": "tool"
+  },
+  {
+   "id": "e7",
+   "name": "Deutz SerDia updater",
+   "type": "company"
+  },
+  {
+   "id": "e8",
+   "name": "Microsoft Threat Intelligence",
+   "type": "company"
+  },
+  {
+   "id": "e9",
+   "name": "Software supply chain",
+   "type": "technique"
+  },
+  {
+   "id": "e10",
+   "name": "Credential & token theft",
+   "type": "technique"
+  },
+  {
+   "id": "e11",
+   "name": "CVE-2026-141110 (NetScaler SVM)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e12",
+   "name": "Agentic / AI-driven attacks",
+   "type": "research-topic"
+  },
+  {
+   "id": "e13",
+   "name": "Kryptos Logic",
+   "type": "company"
+  },
+  {
+   "id": "e14",
+   "name": "Intellexa / Predator",
+   "type": "malware"
+  },
+  {
+   "id": "e15",
+   "name": "Shahid Kaveh (IRGC)",
+   "type": "actor"
+  },
+  {
+   "id": "e16",
+   "name": "EU Council sanctions",
+   "type": "regulator"
+  },
+  {
+   "id": "e17",
+   "name": "OT / ICS sabotage",
+   "type": "technique"
+  },
+  {
+   "id": "e18",
+   "name": "France",
+   "type": "region"
+  },
+  {
+   "id": "e19",
+   "name": "Booba Project (CL-CRI-1316)",
+   "type": "actor"
+  },
+  {
+   "id": "e20",
+   "name": "Healthcare",
+   "type": "sector"
+  },
+  {
+   "id": "e21",
+   "name": "Silver Fox",
+   "type": "actor"
+  },
+  {
+   "id": "e22",
+   "name": "ValleyRAT",
+   "type": "malware"
+  },
+  {
+   "id": "e23",
+   "name": "Belarus",
+   "type": "region"
+  },
+  {
+   "id": "e24",
+   "name": "DLL sideloading",
+   "type": "technique"
+  },
+  {
+   "id": "e25",
+   "name": "zotero-mcp-server",
+   "type": "tool"
+  },
+  {
+   "id": "e26",
+   "name": "MCP / AI-agent tooling",
+   "type": "research-topic"
+  },
+  {
+   "id": "e27",
+   "name": "Aurora ransomware",
+   "type": "malware"
+  },
+  {
+   "id": "e28",
+   "name": "VPN / remote access",
+   "type": "technique"
+  },
+  {
+   "id": "e29",
+   "name": "Rowhammer",
+   "type": "technique"
+  },
+  {
+   "id": "e31",
+   "name": "Edge appliances",
+   "type": "sector"
+  },
+  {
+   "id": "e32",
+   "name": "Bitcoin",
+   "type": "crypto-asset"
+  },
+  {
+   "id": "e33",
+   "name": "Wallet key weaknesses",
+   "type": "research-topic"
+  },
+  {
+   "id": "e34",
+   "name": "Email spoofing (SPF/DMARC)",
+   "type": "technique"
+  },
+  {
+   "id": "e35",
+   "name": "Microsoft 365 / Exchange Online",
+   "type": "company"
+  },
+  {
+   "id": "e36",
+   "name": "Akira",
+   "type": "actor"
+  },
+  {
+   "id": "e37",
+   "name": "Kazu",
+   "type": "actor"
+  },
+  {
+   "id": "e38",
+   "name": "Europol / FBI / DOJ",
+   "type": "regulator"
+  },
+  {
+   "id": "e39",
+   "name": "Bulletproof hosting",
+   "type": "tool"
+  },
+  {
+   "id": "e40",
+   "name": "Athene (Apollo)",
+   "type": "company"
+  },
+  {
+   "id": "e41",
+   "name": "SEC 8-K disclosure",
+   "type": "regulator"
+  },
+  {
+   "id": "e42",
+   "name": "Financial services",
+   "type": "sector"
+  },
+  {
+   "id": "e43",
+   "name": "Banco do Brasil",
+   "type": "company"
+  },
+  {
+   "id": "e44",
+   "name": "Malicious browser extensions",
+   "type": "technique"
+  },
+  {
+   "id": "e45",
+   "name": "Ransomware takedowns",
+   "type": "defense"
+  },
+  {
+   "id": "e46",
+   "name": "Network segmentation & MFA",
+   "type": "defense"
+  }
+ ],
+ "edges": [
+  {
+   "source": "s1",
+   "target": "e1",
+   "relation": "exploits",
+   "evidence": "s1: the worm exploits CVE-2026-142748 to breach IIS/ASP.NET servers.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e2",
+   "relation": "describes",
+   "evidence": "s1: ESET names the worm NemesIIS Autohunt.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e3",
+   "relation": "reported by",
+   "evidence": "s1: ESET disclosed the worm in X posts.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e4",
+   "relation": "victims include",
+   "evidence": "s1: Reuters (via DWI) lists ~80 government entities incl. NASA, DOE, USPTO.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e6",
+   "relation": "context",
+   "evidence": "s1/DWI: wave described as AI-assisted; earlier issues tied NemesIIS intrusions to ARTEX.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s2",
+   "target": "e7",
+   "relation": "compromised update path of",
+   "evidence": "s2: deutz-diagnose[.]de served malicious SerDia updates.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e5",
+   "relation": "likely automated with",
+   "evidence": "s2: Microsoft says the attack was likely automated using AOF.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e5",
+   "target": "e6",
+   "relation": "potentially derived from",
+   "evidence": "s2: Microsoft says AOF is potentially derived from ARTEX.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e8",
+   "relation": "analysed by",
+   "evidence": "s2: Microsoft observed infections from Dec 2.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e9",
+   "relation": "is a",
+   "evidence": "s2: poisoned vendor updater delivered stealers to customers.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e10",
+   "relation": "harvests",
+   "evidence": "s2: scripts stole cookies, DPAPI, SSH keys, cloud and git credentials.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e12",
+   "relation": "agentic tempo",
+   "evidence": "s2: collector revised and re-delivered seven times in under two hours.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e11",
+   "relation": "exploits",
+   "evidence": "s3: suspected AI agent ran the public PoC for CVE-2026-141110.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e12",
+   "relation": "attributed to suspected",
+   "evidence": "s3: Defused Cyber says a single AI pentest agent ran the attack.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e31",
+   "relation": "targets",
+   "evidence": "s3: Citrix NetScaler SVM management interface.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e10",
+   "relation": "steals configs",
+   "evidence": "s3: six hours of recon and config theft.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e13",
+   "relation": "attributes exploits to",
+   "evidence": "s4: Amnesty/Lighthouse attribute Predator chains to Kryptos Logic with high certainty.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e13",
+   "target": "e14",
+   "relation": "supplied zero-days to",
+   "evidence": "s4: researchers say supply ran from 2021 to at least 2024; company disputes framing.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e14",
+   "relation": "concerns",
+   "evidence": "s4: Predator infections of a journalist and an opposition politician.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e15",
+   "relation": "sanctions",
+   "evidence": "s5: EU lists Shahid Kaveh and three officers.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e16",
+   "relation": "issued by",
+   "evidence": "s5: Council of the EU sanctions with asset freezes and travel bans.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e15",
+   "target": "e17",
+   "relation": "conducted",
+   "evidence": "s5: refrigeration and hydro-plant controller sabotage.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e18",
+   "relation": "victim region",
+   "evidence": "s5: ~700 French supermarkets and small hydro plants.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e19",
+   "relation": "profiles",
+   "evidence": "s6: Unit 42 tracks Booba Project as CL-CRI-1316.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e19",
+   "target": "e20",
+   "relation": "most targeted",
+   "evidence": "s6: healthcare is the group's single largest target.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e19",
+   "target": "e28",
+   "relation": "initial access via",
+   "evidence": "s6: infostealer creds, exposed RDP or compromised VPN.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e46",
+   "relation": "recommends",
+   "evidence": "s6: clinical/admin segmentation, phishing-resistant MFA, no public RDP.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e21",
+   "relation": "linked to",
+   "evidence": "s7: Kaspersky says ValleyRAT is typically linked to Silver Fox.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e22",
+   "relation": "delivers",
+   "evidence": "s7: chain ends with ValleyRAT (Winos 4.0) modules.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e23",
+   "relation": "victim in",
+   "evidence": "s7: Belarusian organization.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e24",
+   "relation": "uses",
+   "evidence": "s7: chgport.exe and vmtoolsd.exe sideload malicious DLLs.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e25",
+   "relation": "trojanized",
+   "evidence": "s8: version 0.18.1 carried a dropper.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e9",
+   "relation": "is a",
+   "evidence": "s8: stolen maintainer credentials abused the release workflow.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e26",
+   "relation": "abuses",
+   "evidence": "s8: MCP clients like Claude Desktop and Cursor start the server automatically.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e27",
+   "relation": "describes",
+   "evidence": "s9: Huntress Aurora ransomware incident.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e27",
+   "target": "e28",
+   "relation": "initial access via",
+   "evidence": "s9: VPN logins after failed attempts on several accounts.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e46",
+   "relation": "recommends",
+   "evidence": "s9: VPN MFA, restrict RDP, segmentation, backups.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e29",
+   "relation": "uses",
+   "evidence": "s10: Rowhammer bit flip in a tool endpoint hostname.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e26",
+   "relation": "attacks",
+   "evidence": "s10: hijacks agent framework tool calls.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e32",
+   "relation": "studies",
+   "evidence": "s11: Bitcoin holder key rotation after disclosures.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e33",
+   "relation": "measures response to",
+   "evidence": "s11: Android RNG, Coldcard drain, Randstorm disclosures.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e34",
+   "relation": "bypassed",
+   "evidence": "s12: forged mail passed SPF, DMARC and ARC.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e35",
+   "relation": "abused",
+   "evidence": "s12: on-premises inbound connector in a malicious tenant.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e8",
+   "relation": "fixed by",
+   "evidence": "s12: Microsoft shipped a fix and global containment rule.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e36",
+   "relation": "disrupts",
+   "evidence": "s13: Operation Dystopia against Akira on Dec 9.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e37",
+   "relation": "arrest tied to",
+   "evidence": "s13: Kazu operator arrested in Morocco.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e38",
+   "relation": "carried out by",
+   "evidence": "s13: Europol, FBI, DOJ and 13 countries.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e39",
+   "relation": "arrested provider of",
+   "evidence": "s13: Ukrainian bulletproof hoster arrested in Romania.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e45",
+   "relation": "example of",
+   "evidence": "s13: seizures of servers and crypto, victim warnings.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e36",
+   "target": "e28",
+   "relation": "initial access via",
+   "evidence": "s13: SecurityWeek says Akira used VPN accounts and unpatched edge devices.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e40",
+   "relation": "discloses",
+   "evidence": "s14: Athene's 8-K reports unauthorized access.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e41",
+   "relation": "filed as",
+   "evidence": "s14: Form 8-K Item 8.01.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e42",
+   "relation": "sector",
+   "evidence": "s14: retirement services / insurance.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e12",
+   "relation": "CEO cites",
+   "evidence": "s14: CEO says agentic AI lets attacks move with unprecedented speed.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s15",
+   "target": "e43",
+   "relation": "targets customers of",
+   "evidence": "s15: corporate BB Digital PJ users.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s15",
+   "target": "e44",
+   "relation": "uses",
+   "evidence": "s15: 19 malicious Firefox add-ons.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s15",
+   "target": "e42",
+   "relation": "sector",
+   "evidence": "s15: corporate online banking fraud.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "s9",
+   "relation": "same intrusion path",
+   "evidence": "s6 and s9: both ransomware operations gain entry via VPN/RDP with stolen credentials.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s9",
+   "target": "s13",
+   "relation": "comparison drawn",
+   "evidence": "s9: Huntress contrasts Aurora's event pattern with Akira.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "s8",
+   "relation": "same pattern",
+   "evidence": "s2 and s8: trusted update/release channels hijacked to push droppers to developer-adjacent machines.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s2",
+   "target": "s3",
+   "relation": "agentic operators",
+   "evidence": "s2 and s3: both attacks attributed by researchers to agentic tooling.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s1",
+   "target": "s2",
+   "relation": "ARTEX lineage",
+   "evidence": "s1's NemesIIS wave and s2's AOF both sit in the ARTEX-derived agentic tooling ecosystem described by Microsoft.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s11",
+   "target": "s15",
+   "relation": "money at stake via key/credential theft",
+   "evidence": "s11 and s15: both show theft speed (day-0 drains, live-session code capture) beating victim reaction.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s14",
+   "target": "s1",
+   "relation": "AI-speed attacks on finance",
+   "evidence": "s14's CEO statement echoes the AI-assisted wave in s1; no link between the incidents is stated.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s10",
+   "target": "s8",
+   "relation": "both target agent tooling",
+   "evidence": "s8 and s10: compromise the agent's tools/framework rather than the model.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s5",
+   "target": "e17",
+   "relation": "attributed sabotage",
+   "evidence": "s5: EU says large-scale campaigns against industrial control systems.",
+   "kind": "sourced"
+  }
+ ],
+ "storylines": [
+  {
+   "id": "t1",
+   "name": "Agentic attackers, edge to updater",
+   "story_ids": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "summary": "A NemesIIS worm, an AOF-automated supply-chain attack on Deutz's updater and an AI pentest agent on NetScaler show automated operators at work."
+  },
+  {
+   "id": "t2",
+   "name": "Trusting the tools",
+   "story_ids": [
+    "s8",
+    "s10",
+    "s12"
+   ],
+   "summary": "A trojanized MCP server, Rowhammer-hijacked agent tool calls and Microsoft's own mail relay abused for spoofing."
+  },
+  {
+   "id": "t3",
+   "name": "Ransomware: pressure and persistence",
+   "story_ids": [
+    "s13",
+    "s6",
+    "s9"
+   ],
+   "summary": "Akira and Kazu are disrupted while Booba Project and Aurora keep coming in through VPN and RDP."
+  },
+  {
+   "id": "t4",
+   "name": "States, spyware and sanctions",
+   "story_ids": [
+    "s4",
+    "s5",
+    "s7"
+   ],
+   "summary": "The EU sanctions an IRGC sabotage unit, researchers name Predator's exploit supplier, and Silver Fox reaches Belarus."
+  },
+  {
+   "id": "t5",
+   "name": "Money, keys and disclosures",
+   "story_ids": [
+    "s14",
+    "s15",
+    "s11"
+   ],
+   "summary": "Athene's 8-K, Firefox add-ons robbing corporate bank accounts, and how fast Bitcoin holders move after key flaws."
+  }
+ ]
+}

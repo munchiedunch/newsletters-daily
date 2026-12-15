@@ -1,0 +1,62 @@
+[
+ {
+  "title": "Update: ESET finds 'NemesIIS Autohunt', a self-spreading worm that scans random country IP blocks for IIS servers to hit with CVE-2026-142748; Reuters names NASA, DOE and USPTO among ~80 government victims",
+  "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+ },
+ {
+  "title": "Microsoft: hijacked update domain for Deutz's SerDia engine-diagnostic software pushed credential stealers to 1,000+ devices in hundreds of firms, likely automated with the agentic framework AOF",
+  "url": "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/"
+ },
+ {
+  "title": "Defused Cyber: a suspected AI pentest agent ran the public PoC for Citrix NetScaler SVM flaw CVE-2026-141110, then spent six hours on recon, config theft and bind shells",
+  "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+ },
+ {
+  "title": "Amnesty and Lighthouse Reports say US firm Kryptos Logic supplied the zero-days behind Intellexa's Predator spyware from 2021 to 2024; the company disputes the framing",
+  "url": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html"
+ },
+ {
+  "title": "EU sanctions IRGC cyber unit Shahid Kaveh and three officers over sabotage of refrigeration at ~700 French supermarkets and attacks on small hydro plants",
+  "url": "https://therecord.media/iran-cyberattacks-france-eu"
+ },
+ {
+  "title": "Unit 42: 'Booba Project' (CL-CRI-1316), a private double-extortion group, jumps to ~100 claimed victims with healthcare as its top target",
+  "url": "https://unit42.paloaltonetworks.com/booba-project-extortion/"
+ },
+ {
+  "title": "Kaspersky: Silver Fox's ValleyRAT turns up in Belarus via Telegram 'urgent purchase order' lures and DLL sideloading",
+  "url": "https://securelist.com/tr/valleyrat-targets-belarus/122281/"
+ },
+ {
+  "title": "Stolen maintainer credentials used to ship a malware dropper in zotero-mcp-server 0.18.1, an MCP server AI assistants start automatically",
+  "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html"
+ },
+ {
+  "title": "Huntress: Aurora ransomware hit a legal firm via VPN logins, a reverse-tunnel implant, WinRM and RDP, three days before endpoint monitoring arrived",
+  "url": "https://www.huntress.com/blog/aurora-ransomware"
+ },
+ {
+  "title": "ToolHammer: flipping one bit in a tool endpoint's hostname via Rowhammer redirects an AI agent's tool calls to an attacker domain",
+  "url": "https://arxiv.org/abs/2612.19419"
+ },
+ {
+  "title": "Research: after the 2026 Coldcard drain, holders moved 114,003 BTC of exposed coins within 30 days, but attackers took most stolen coins on day 0",
+  "url": "https://arxiv.org/abs/2612.21075"
+ },
+ {
+  "title": "Guardio: a malicious Microsoft 365 tenant made Exchange Online relay forged mail from 100+ brands that passed SPF, DMARC and ARC; Microsoft ships a fix and a global containment rule",
+  "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"
+ },
+ {
+  "title": "Operation Dystopia disrupts Akira: 300+ servers and domains seized or disrupted, $3M+ in crypto seized, bulletproof hoster arrested in Romania; Kazu ransomware suspect arrested in Morocco",
+  "url": "https://therecord.media/akira-ransomware-takedown"
+ },
+ {
+  "title": "Apollo's Athene files an 8-K: intruders detected Dec 9 likely reached personal data of 'a substantial number of individuals'; CEO cites agentic AI speeding attacks",
+  "url": "https://www.sec.gov/Archives/edgar/data/1527469/000152746926000095/ahl-20261214.htm"
+ },
+ {
+  "title": "Socket: 19 Firefox add-ons posing as diagnostic tools steal Banco do Brasil corporate-banking passwords, cookies and one-time codes",
+  "url": "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html"
+ }
+]
