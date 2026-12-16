@@ -1,0 +1,82 @@
+{
+ "top_line": "Attackers are going after keys: Microsoft confirmed the self-spreading NemesIIS worm and Trend Micro disclosed a NemesIIS breach, Hive Pro watched an AI-assisted actor take vCenter's SAML signing key in 69 seconds, and SAP's CVSS 10 SAML bypass is under attack. Redis engineers' GitHub accounts pushed secret-dumping workflows to nine repos. On the money side, MetLife and Allstate filed with the SEC, Redsys exposed about 500,000 cards and Woolworths put its losses at A$180 million.",
+ "notices": [
+  {
+   "level": "warn",
+   "text": "Could not open directly this run (blocked or outside this environment's network allow-list): SecurityWeek article pages (its RSS feed worked), CISA advisories, SEC EDGAR, The Hacker News RSS, the arXiv RSS feed (listing pages worked) and Yahoo Finance's data API. The SAP item (S4) relies on The Hacker News, MetLife and Allstate's SEC filings (S12) on The Record and BleepingComputer, and the Hostile Harbor item (S7) on BleepingComputer's report of Huntress research."
+  },
+  {
+   "level": "info",
+   "text": "US markets had not opened when this issue was built: the markets rows show Tuesday's close and Wednesday pre-market snapshots."
+  }
+ ],
+ "why": {
+  "s1": "The NemesIIS wave has now reached a security vendor and has a worm that spreads it automatically. <b>Analysis:</b> Microsoft's line that patching does not remove persistence is the key point. Any IIS/ASP.NET server that was exposed and unpatched after the fix should be rebuilt or fully hunted, with machine keys replaced. If you reused your Trend Micro partner-portal password anywhere else, change it.",
+  "s2": "Pre-OS wipers used to belong to sophisticated actors; ESET says this one shows the technique no longer needs them. <b>Analysis:</b> Secure Boot is what stands between an unsigned UEFI payload and your disks. Confirm it is enabled on every machine, homelab hosts included, and keep offline backups.",
+  "s3": "A stolen SAML signing key lets an attacker forge logins for any vCenter user, bypassing passwords and MFA, until the certificate is rotated. Patching alone does not fix that. <b>Analysis:</b> if a vCenter was internet-facing and unpatched, patch it, rotate the STS signing certificate, look for unfamiliar directory accounts such as 'svcmon', and keep vCenter and ONLYOFFICE off the internet.",
+  "s4": "Attackers built working tooling for a CVSS 10 SAP flaw within a month and without a public exploit, so the window after SAP Patch Day keeps shrinking. <b>Analysis:</b> SAP systems usually hold financial and HR data, so check SAML-enabled ICF services and DDIC/SAP* logons now.",
+  "s5": "Anyone who can write to a repo can add a workflow that reads its secrets, and encoding them defeats GitHub's log masking. <b>Analysis:</b> restrict GitHub environments by branch and require approval for signing keys, and treat public build logs as a way for data to leave. Until Redis says it has rotated keys, pin Redis packages and images by checksum or digest.",
+  "s6": "On-chain C2 can't be taken down by a registrar or hosting provider, and a high install count proved meaningless as a trust signal. <b>Analysis:</b> if you write Solidity, check your installed VS Code/Open VSX extensions against Unit 42's IoC list and look for unexpected LaunchAgents, systemd user services or Run keys.",
+  "s7": "Takeover and persistence finished within seconds, faster than a person can respond, and the rogue authenticator survives a password reset. <b>Analysis:</b> after any M365 phishing case, check registered authentication methods, not just sessions and passwords.",
+  "s8": "The paper is a direct challenge to the assumption that an AI worm can be stopped by a kill switch or by cutting off its inference provider. <b>Analysis:</b> cheap, unpatched IoT devices on flat networks are the worm's fuel in this model, which is a concrete reason to segment and update homelab IoT.",
+  "s9": "It is one of the first live, large-scale measurements of how agent-assisted attackers fare against layered defences, and the result is encouraging for defenders. Simple rules worked because segmentation made attackers noisy. <b>Analysis:</b> for small networks, segmentation plus a few well-chosen host rules may matter more than which AI model an attacker uses.",
+  "s10": "The Windows Terminal twist gets past a common ClickFix detection (PowerShell spawned by explorer.exe), and the intrusion that followed was hands-on and quick to reach credentials. <b>Analysis:</b> the headless-conhost and 'attrib +h +s' rules Huntress gives are cheap to add to Sysmon/Sigma pipelines.",
+  "s11": "AI coding agents that install packages on their own are a direct path for the supply-chain attacks elsewhere in this issue. The paper shows a policy guard outside the model catching what the agent's own safety checks missed. <b>Analysis:</b> this is a research prototype, but the idea of vetting the full dependency tree at the tool boundary can be applied today with pre-install hooks.",
+  "s12": "Two more large US insurers have filed SEC disclosures after Athene, and Allstate explicitly calls its attackers AI-driven. <b>Analysis:</b> both say they expect no material financial impact, but Allstate's outage of several weeks shows how much disruption a cyber incident can cause even when it is not judged material.",
+  "s13": "Redsys sits between Spanish banks, merchants and cardholders, so one gateway breach reaches many card issuers at once. <b>Analysis:</b> if you shopped online in Spain recently and typed your card in manually, watch for card reissue notices and unfamiliar charges.",
+  "s14": "This is a concrete, disclosed revenue figure for a single cyber incident, and the company says the losses will keep growing until systems are back. The data-sale claim is unverified.",
+  "s15": "Going after the ISP and the guards, rather than the scammers themselves, targets the infrastructure that keeps the compounds running. <b>Analysis:</b> it fits the run of actions since Thailand's Operation Disruption Week, which we covered on Dec 10."
+ },
+ "connections": [
+  "<b>Sourced:</b> Microsoft (S1) and Hive Pro (S3) both warn that patching does not remove what attackers already took: persistence and machine keys for NemesIIS, a SAML signing key and a rogue admin for vCenter.",
+  "<b>Analysis:</b> S3 and S4 end the same way, with forged SAML authentication. Signing-key rotation and SAML logon review belong in incident response for both.",
+  "<b>Analysis:</b> S5 and S6 both steal from developers through tools they trust (CI workflows, IDE extensions). S11 proposes a guard at the moment an AI agent installs a dependency.",
+  "<b>Sourced:</b> Allstate (S12) calls its attackers AI-driven, and Hive Pro (S3) describes an AI-assisted actor. <b>Analysis:</b> no source links those incidents to each other or to the NemesIIS wave (S1).",
+  "<b>Analysis:</b> the live study (S9) found simple host rules caught noisy intrusions in segmented networks. Huntress's TerminalFix rules (S10) are that kind of rule, and Akvan (S8) is a reason to segment IoT.",
+  "<b>Analysis:</b> S12, S13 and S14 show the financial side of this month's attacks: SEC filings, about 500,000 exposed cards and A$180M in lost sales."
+ ],
+ "markets": [
+  {
+   "label": "S&P 500 (last session)",
+   "figure": "6,893.46 (-91.12, -1.30%)",
+   "as_of": "close Tue Dec 15",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  },
+  {
+   "label": "Dow / Nasdaq Composite / Russell 2000",
+   "figure": "47,713.51 (-1.62%) / 23,106.43 (-0.87%) / 2,585.55 (-1.34%)",
+   "as_of": "close Tue Dec 15",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  },
+  {
+   "label": "US index futures",
+   "figure": "S&P 500 7,007.25 (+0.68%), Dow 48,205 (+0.13%), Nasdaq 26,383.25 (+1.41%)",
+   "as_of": "Wed Dec 16 pre-market, ~1h20m before the open",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  },
+  {
+   "label": "Cybersecurity: CrowdStrike / Palo Alto Networks",
+   "figure": "$231.75 (+1.94%) / $439.64 (+2.21%); pre-market $236.08 (+1.87%) / $450.42 (+2.45%)",
+   "as_of": "close Tue Dec 15; pre-market ~8:11 a.m. ET Wed",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/PANW/"
+  },
+  {
+   "label": "Allstate (ALL), tied to S12",
+   "figure": "$246.67 (-1.25%); pre-market $245.00 (-0.67%)",
+   "as_of": "close Tue Dec 15; pre-market 7:00 a.m. ET Wed",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/ALL/"
+  },
+  {
+   "label": "Bitcoin / Ether / 10-yr yield",
+   "figure": "$43,939.60 (-4.00%) / $1,374.22 (-1.64%) / 4.839% (-0.02)",
+   "as_of": "Wed Dec 16, ~13:10 UTC snapshot",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  }
+ ]
+}

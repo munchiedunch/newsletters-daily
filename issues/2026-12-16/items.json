@@ -1,0 +1,62 @@
+[
+ {
+  "title": "Update: Microsoft confirms the self-spreading NemesIIS worm, Trend Micro says NemesIIS let attackers steal partner-portal passwords, and Sophos investigated 1,600+ hit servers",
+  "url": "https://therecord.media/nemesiis-autohunt"
+ },
+ {
+  "title": "ESET: new Iran-aligned group 'Rusty Boots' hit an Israeli company with military ties using RandReaper, a Rust UEFI wiper that Secure Boot should block",
+  "url": "https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html"
+ },
+ {
+  "title": "CISA adds exploited VMware vCenter (CVE-2026-123903) and ONLYOFFICE (CVE-2026-142119) flaws to KEV; Hive Pro says an AI-assisted actor took vCenter's SAML signing key within 69 seconds",
+  "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
+ },
+ {
+  "title": "Onapsis: attackers built their own tooling to exploit SAP NetWeaver SAML bypass CVE-2026-120017 (CVSS 10.0) about a month after the patch, forging logins as DDIC and SAP*",
+  "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html"
+ },
+ {
+  "title": "Two Redis engineers' GitHub accounts pushed secret-dumping workflows to nine Redis repos, two of which reached the APT package-signing key; a near-identical template hit the bex project the next day",
+  "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html"
+ },
+ {
+  "title": "Unit 42: 16 Open VSX extensions posing as Solidity linters got their payload URL from an Ethereum smart contract and loaded a Trojan hidden in a JPEG into memory",
+  "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/"
+ },
+ {
+  "title": "Huntress: 'Hostile Harbor' phishing kit automated 2,800+ Microsoft 365 takeovers across 265 organisations, registering a 'NO_DEVICE' authenticator for persistence",
+  "url": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/"
+ },
+ {
+  "title": "Akvan: researchers build a controlled prototype of an LLM worm spread across cheap IoT devices that writes new exploits when patched and survives every classic containment strategy",
+  "url": "https://arxiv.org/abs/2612.24445"
+ },
+ {
+  "title": "Live exercise: in 360 environments attacked by 36 human-agent teams, five simple host rules flagged 94.5% of compromised environments, and model choice explained 0.02% of attacker score",
+  "url": "https://arxiv.org/abs/2612.24947"
+ },
+ {
+  "title": "Huntress: 'TerminalFix', a ClickFix variant that uses Windows Terminal instead of the Run dialog, led to DLL sideloading, SAM-hive theft and lateral movement with Impacket",
+  "url": "https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion"
+ },
+ {
+  "title": "Research tool: nlip-depsguard vets every package an AI coding agent tries to install; it blocked all risky installs in tests, where Claude Code's auto mode caught about 9-13%",
+  "url": "https://arxiv.org/abs/2612.23238"
+ },
+ {
+  "title": "MetLife and Allstate tell the SEC about cyberattacks: MetLife data on US Group Benefits portals was exposed; Allstate says outages since Nov 18 were 'artificial intelligence-driven cyberattacks'",
+  "url": "https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals"
+ },
+ {
+  "title": "Spain's Redsys says attackers breached part of its e-commerce payment gateway; about 500,000 cards' numbers, expiry dates and CVVs may be exposed",
+  "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/"
+ },
+ {
+  "title": "Update: Woolworths tells the ASX a second cyberattack cost about A$180 million in sales from Dec 8 to 13; a seller called 'KrimCo' claims a 90GB customer-data archive (unverified)",
+  "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/"
+ },
+ {
+  "title": "Treasury sanctions Laos Mobile, which allegedly cabled internet into Myanmar's Tai Chang scam compound, and five Cambodian security firms; DOJ charges Laos Mobile's operator Wu Huagang",
+  "url": "https://home.treasury.gov/news/press-releases/sb0711"
+ }
+]
