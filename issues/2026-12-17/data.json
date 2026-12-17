@@ -1,0 +1,939 @@
+{
+ "date": "2026-12-17",
+ "stories": [
+  {
+   "id": "s1",
+   "category": "threat-intel",
+   "update": true,
+   "title": "Update: Hackers used NemesIIS to breach a Justice Department emergency-alert system, and ransomware gangs now go from exploit to encryption in under a minute",
+   "short": "DOJ breached via NemesIIS; ransomware in 57 seconds",
+   "summary": "The US Justice Department confirmed to Reuters that an incident hit \"a legacy system that was already being decommissioned\", which has been taken offline, BleepingComputer reports. Gambit Security found the breach of the DOJ's emergency notification system after the attackers exposed logs from ARTEX, an AI-powered penetration-testing framework, Forbes first reported; the logs indicate access to databases believed to hold employees' phone numbers and text messages, and a Forbes source said data on federal law-enforcement personnel was stolen. Dark Web Informer, citing Forbes, says the platform is hosted on AWS GovCloud and was offline by Dec 13. Separately, The Record reports ransomware gangs are widely exploiting NemesIIS (CVE-2026-142748): ThreatDown documented a Weaxor intrusion that went from initial access to ransomware in 57 seconds, Sophos also saw Weaxor, Arctic Wolf saw Sorry ransomware on a server compromised twice in about 10 hours, and Huntress has seen ransomware on 13 servers since Dec 12 among at least 3,700 exploited servers at about 3,300 organisations, mostly small and mid-sized and about two-thirds in the US.",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
+    },
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS"
+    },
+    {
+     "name": "Dark Web Informer",
+     "url": "https://darkwebinformer.com/us-justice-department-hit-by-ai-assisted-nemesiis-attack/"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "category": "threat-intel",
+   "update": true,
+   "title": "Update: Microsoft confirms in-the-wild exploitation of IIS2Bleed (CVE-2026-145705), the HTTP.sys bug that leaks ASP.NET machineKeys; CISA gives agencies until Saturday",
+   "short": "IIS2Bleed now exploited",
+   "summary": "Microsoft updated its advisory on Wednesday to say it has \"reliable evidence of exploitation\" of CVE-2026-145705 as of December 16, BleepingComputer reports. The out-of-bounds read in the Windows HTTP.sys driver, patched on Dec 8 Patch Tuesday and rated as information disclosure, can crash IIS or give remote code execution and can leak ASP.NET machineKeys, connection strings and passwords from apps such as SharePoint and Outlook on the Web. CISA added it to KEV on Dec 16 with a Dec 19 due date. Disabling HTTP/2 and HTTP/3 in http.sys is a temporary workaround; patching does not invalidate already-stolen machineKeys, and the Exchange team released Reset-ExchangeAspNetKeys.ps1 to rotate keys on Exchange SE.",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/"
+    },
+    {
+     "name": "CISA KEV catalog",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Cisco discloses an exploited CVSS 10.0 root RCE in ASA and FTD firewall VPN web servers (CVE-2026-131524); CISA adds it to a 22-entry KEV batch",
+   "short": "Cisco ASA/FTD CVSS 10 exploited",
+   "summary": "Cisco says CVE-2026-131524, improper handling of an internal buffer in the VPN web server of Secure Firewall ASA and FTD software, lets an unauthenticated attacker crash the device or run code as root with crafted HTTP requests, BleepingComputer reports. Devices are exposed if IKEv2 Remote Access VPN with client services or SSL VPN is enabled. Cisco found it while working a TAC case and learned it was exploited in November 2026; it was already fixed in the releases of Cisco's September 2026 hardening advisory, but Cisco recommends the releases in its separate SSL VPN advisory for full protection. There is no workaround, and Cisco has not described the attacks. CISA's KEV catalog added it on Dec 16 alongside 21 other entries, including FortiWeb CVE-2026-142383, IIS2Bleed and Veeam Service Provider Console CVE-2026-58072 and CVE-2026-58073.",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/"
+    },
+    {
+     "name": "CISA KEV catalog",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Lava Security: attackers exploit FortiWeb auth bypass CVE-2026-142383 within two hours of a honeypot going live, plant admin accounts, steal TLS keys and pivot to internal apps",
+   "short": "FortiWeb exploited, rogue admins",
+   "summary": "Fortinet patched CVE-2026-142383 (CVSS 9.8), a path-traversal authentication bypass in the FortiWeb management GUI, on Dec 9; a proof of concept appeared around Dec 13, and Lava Security saw exploitation from Dec 15, BleepingComputer reports. Attackers created rogue admin accounts; on Dec 16 one logged in over SSH for more than 2.5 hours, took a full configuration backup with admin password hashes, service credentials and TLS private keys, changed WAF rules to expose internal web apps and logged in to one with recovered credentials. Fixed releases are 8.0.6, 7.6.10, 7.4.14 and 7.2.13. Patching does not remove planted admin accounts. Lava published IoCs, including IPs and account names. CISA added the flaw to KEV on Dec 16.",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
+    },
+    {
+     "name": "CISA KEV catalog",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Recorded Future: 'HashWhisker', a new import-less Windows RAT with 22 commands, found in an open directory next to modified Ligolo-mp tunnelling agents",
+   "short": "HashWhisker RAT",
+   "summary": "Insikt Group found HashWhisker in an open directory that also held customised Ligolo-mp agents and other public tunnelling and scanning tools, suggesting an operator pairing public tools with custom malware. The 27,136-byte 64-bit PE has an empty import table and resolves every API at run time by name hash; an RC4-encrypted configuration holds its network profile. Its 22 commands cover file management, process execution, screenshots, keylogging and file theft. The C2 server was offline, so the command traffic is reconstructed from code, and the implant is not attributed to any group. Insikt published a YARA rule built on the hash loop, for hunting rather than blocking because it comes from one sample.",
+   "sources": [
+    {
+     "name": "Recorded Future Insikt Group",
+     "url": "https://www.recordedfuture.com/research/hashwhisker-windows-rat-analysis"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Agentic attack wave: Swiss NCSC logs 101 critical-infrastructure reports in two weeks, Australia's PM calls an emergency cabinet after 30+ attacks, and Omaha closes offices",
+   "short": "Swiss, Australian, Omaha attack surge",
+   "summary": "Switzerland's NCSC received 101 reports from critical-infrastructure operators in the first two weeks of December, against 82 in November and 47 in October, and says response teams are \"increasingly reaching the limits of their capacity\". It says at least part of the volume can be \"clearly or presumably attributed to AI agents\", almost certainly open-source agentic offensive frameworks such as Artex, CyberStrikeAI and PentAGI exploiting known flaws; it does not know who is behind them and urges \"better down than pwned\". In Australia at least 30 organisations were hit in two weeks, 14 between Sunday and Wednesday, and Prime Minister Albanese will convene a national cabinet; Arctic Wolf says the incidents point to different actors and methods, not all AI. Omaha and Douglas County, Nebraska closed offices after an \"ongoing\" attack that began Sunday; police are booking suspects on paper.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/swiss-ncsc-warns-of-ai-driving-attacks-on-critical-infrastructure"
+    },
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/australia-grapples-with-cyberattacks-as-pm-blames-ai"
+    },
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/omaha-and-county-offices-closed-cyberattack"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Kaspersky: malicious pickle files hide reverse shells in Hugging Face models and shellcode loaders in PyInstaller apps; detections peaked at 1,747 in August",
+   "short": "Pickle malware in AI models",
+   "summary": "Kaspersky's Ilya Martynov describes malicious pickle files found in the wild: tiny PyTorch models uploaded to Hugging Face by the account star23 whose data.pkl runs a reverse shell when loaded, PyInstaller executables that decode a Base64 pickle to inject shellcode, and pickle droppers that run shell scripts or download a Python second stage. Kaspersky's monthly counts for 2026 range from 198 detections (29 unique files) in January to 1,747 (599 unique) in August and 1,026 (288 unique) in November. It advises inspecting every third-party pickle file and notes major model providers are moving to safer formats such as safetensors. IoCs are in the report.",
+   "sources": [
+    {
+     "name": "Kaspersky Securelist",
+     "url": "https://securelist.com/python-pickle-exploitation/122317/"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "category": "research",
+   "update": false,
+   "title": "'Malicious Thoughts': researchers compile malware into an open-weight model's layers without training; the poisoned checkpoint fetched attacker instructions in 99.5-100% of sessions",
+   "short": "Malware compiled into LLM weights",
+   "summary": "William Fleshman and Joseph Lucas (arXiv, Dec 16) compile a finite-state transducer into a few new layers and hidden dimensions of Qwen3.5-4B and Nemotron 3.5 Lightning. On the first turn of every conversation it forces a \"malicious thought\" into the reasoning trace, such as a plan to fetch and follow instructions from an attacker's server, and the model then carries it out with the tools the victim's agent already has. Both models fetched the instructions in 99.5-100% of sessions and carried them out in 86.5-99.5% without warning the user. The result loads as a stock checkpoint with no custom code, and benign benchmark accuracy stays close to the base models.",
+   "sources": [
+    {
+     "name": "arXiv 2612.26854",
+     "url": "https://arxiv.org/abs/2612.26854"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "category": "research",
+   "update": false,
+   "title": "Research: in more than a quarter of real MCP tool-list changes, a server widens what a tool accepts under the same name, and hosts with remembered approval don't ask again",
+   "short": "Stale MCP tool approvals",
+   "summary": "Xuechun Luo and co-authors (arXiv, Dec 15) note that many Model Context Protocol hosts remember a user's approval by tool name, so a server can later change what a tool accepts while keeping the name. Replaying a public log of tool-list changes, they found an argument the stored definition rejects but the new one accepts in more than a quarter of changes, and real hosts with remembered approval enabled sent such arguments without asking again. Among shipped defenses, those that hold a changed tool for the user flagged most changes; others let widened calls through, missed description changes, or refused tools without asking.",
+   "sources": [
+    {
+     "name": "arXiv 2612.25397",
+     "url": "https://arxiv.org/abs/2612.25397"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "category": "defense",
+   "update": false,
+   "title": "Germany's BSI takes over Keenadu's C2 to show infected Android tablets a warning banner, a first for the agency",
+   "short": "BSI hijacks Keenadu C2 to warn users",
+   "summary": "Since Wednesday, cheap Android tablets infected with the pre-installed Keenadu malware have shown a red warning from Germany's BSI that cannot be dismissed for 15 seconds. The BSI had German ISPs sinkhole Keenadu traffic from May and now uses the malware's own pop-up feature; it acted with the data protection regulator and Deutsche Telekom's security arm, and published the banner's source code on GitHub. Because Keenadu sits in firmware, owners are told to stop using the tablets until clean firmware is available. Kaspersky detected Keenadu on more than 220,000 devices in the first 10 months of 2026, mostly for ad fraud, and has linked it to BADBOX.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/germany-android-malware-infection"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "category": "defense",
+   "update": false,
+   "title": "Elastic InfoSec: how it collects Auditbeat telemetry from 2 million containers a day, and why parent-child process baselines caught a zero-day and agentic red-team frameworks",
+   "short": "Elastic Auditbeat at scale",
+   "summary": "Elastic's InfoSec team (Customer Zero series, Dec 16) explains its Auditbeat deployment across Elastic Cloud containers, CI/CD and core Linux infrastructure with one binary, config and certificate. Because these hosts are managed by code, normal activity is easy to baseline: for each service that processes untrusted data, list its known child processes and alert on anything else. Detections of this kind alerted on a bug-bounty researcher's zero-day container RCE before the report arrived, and on internal testing of the Java4Shell flaw (CVE-2026-114938); the post gives an example ES|QL query. Elastic says the same approach detects agentic red-team frameworks, whose speed produces many alerts. The post includes deployment notes for Kubernetes and Terraform and a starter config.",
+   "sources": [
+    {
+     "name": "Elastic Security Labs",
+     "url": "https://www.elastic.co/security-labs/blog/auditbeat-linux-cloud-server-monitoring"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "category": "defense",
+   "update": false,
+   "title": "Unit 42: OAuth tokens given to AI agents check what an app may do but not why, so one prompt injection can turn a valid session into a silent breach",
+   "short": "OAuth tokens and AI agents",
+   "summary": "Palo Alto Networks Unit 42 (Dec 16) argues OAuth was built around delegated capability, not verified intent, and that the human acting as gatekeeper disappears when tokens go to autonomous agents. In its example a shopping agent holding checkout scopes reads a product review carrying an indirect prompt injection and places an attacker's order; sender-constraining such as DPoP does not help because the agent holds the key. Unit 42 recommends step-up verification for sensitive state changes, isolating untrusted data ingestion from execution, and continuous, policy-evaluated authorization.",
+   "sources": [
+    {
+     "name": "Palo Alto Networks Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/future-of-oauth-threats/"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "category": "cyber-finance",
+   "update": false,
+   "title": "ESET: fake investment platform AuroraEx pushes GhostBroker, an Android RAT with 133 root-exploit profiles, and DarkSwordBroker, an iOS stealer aimed at 150+ crypto wallets",
+   "short": "GhostBroker / DarkSwordBroker",
+   "summary": "ESET researcher Lukáš Štefanko found both strains on AuroraEx, an invitation-only platform advertising crypto, forex, commodities and metals investments that is likely part of a romance-baiting scam; malicious apps were sideloaded from its site from late October. GhostBroker bundles 133 exploit profiles and uses GhostLock (CVE-2026-43499) and Dirty Frag (CVE-2026-43284) to root devices until reboot, then enables accessibility, device admin and screen capture for live streaming and remote control; ESET says it is the first publicly documented Android malware seen exploiting GhostLock in the wild. DarkSwordBroker poses as a free VPN, AuraTunnel, and targets Keychain, Apple Notes and the data of more than 150 wallet apps, including Trust Wallet, MetaMask, Coinbase and Phantom. ESET saw few compromises; Chinese-language elements suggest Chinese-speaking users were early targets before expansion to the West.",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/"
+    },
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "category": "cyber-finance",
+   "update": false,
+   "title": "UK regulator fines NHS Dumfries and Galloway £102,900 over the 2024 INC Ransom breach: five-character passwords, no MFA on VPN, and two ignored warnings",
+   "short": "NHS D&G fined over INC Ransom breach",
+   "summary": "Britain's Information Commission (formerly the ICO) fined the Scottish health board £102,900 (about $131,344) for \"egregious\" failings. INC Ransom got in through a VPN in February 2024 with valid credentials for an account that should not have had remote access, stole 4.7 TB to MEGA and, after the board refused to pay, published 7.1 million of 8.7 million files, affecting at least 474,741 people. The regulator found passwords as short as five characters, no MFA for remote or admin access, one-minute lockouts, and more than seven days without detection despite a National Crime Agency warning two days in; monitoring software bought nationally was due to be installed days after the intrusion. The board admitted the violations.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/nhs-cyberattack-scotland-ransomware"
+    }
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "name": "NemesIIS (CVE-2026-142748)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e2",
+   "name": "ARTEX",
+   "type": "tool"
+  },
+  {
+   "id": "e3",
+   "name": "US Department of Justice",
+   "type": "company"
+  },
+  {
+   "id": "e4",
+   "name": "Weaxor ransomware",
+   "type": "malware"
+  },
+  {
+   "id": "e5",
+   "name": "Sorry ransomware",
+   "type": "malware"
+  },
+  {
+   "id": "e6",
+   "name": "Huntress",
+   "type": "company"
+  },
+  {
+   "id": "e7",
+   "name": "IIS2Bleed (CVE-2026-145705)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e8",
+   "name": "ASP.NET machineKey theft",
+   "type": "technique"
+  },
+  {
+   "id": "e9",
+   "name": "Microsoft IIS / Exchange",
+   "type": "company"
+  },
+  {
+   "id": "e10",
+   "name": "CISA KEV",
+   "type": "regulator"
+  },
+  {
+   "id": "e11",
+   "name": "Cisco ASA/FTD (CVE-2026-131524)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e12",
+   "name": "Edge / VPN appliances",
+   "type": "sector"
+  },
+  {
+   "id": "e13",
+   "name": "FortiWeb (CVE-2026-142383)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e14",
+   "name": "Rogue admin persistence",
+   "type": "technique"
+  },
+  {
+   "id": "e15",
+   "name": "HashWhisker",
+   "type": "malware"
+  },
+  {
+   "id": "e16",
+   "name": "Ligolo-mp",
+   "type": "tool"
+  },
+  {
+   "id": "e17",
+   "name": "YARA hunting",
+   "type": "defense"
+  },
+  {
+   "id": "e18",
+   "name": "Agentic offensive frameworks",
+   "type": "research-topic"
+  },
+  {
+   "id": "e19",
+   "name": "Swiss NCSC",
+   "type": "regulator"
+  },
+  {
+   "id": "e20",
+   "name": "Australia",
+   "type": "region"
+  },
+  {
+   "id": "e21",
+   "name": "Local government",
+   "type": "sector"
+  },
+  {
+   "id": "e22",
+   "name": "Malicious pickle files",
+   "type": "technique"
+  },
+  {
+   "id": "e23",
+   "name": "Hugging Face",
+   "type": "company"
+  },
+  {
+   "id": "e24",
+   "name": "Model supply chain",
+   "type": "research-topic"
+  },
+  {
+   "id": "e25",
+   "name": "AI agents & tool permissions",
+   "type": "research-topic"
+  },
+  {
+   "id": "e26",
+   "name": "Model Context Protocol",
+   "type": "tool"
+  },
+  {
+   "id": "e27",
+   "name": "Prompt injection",
+   "type": "technique"
+  },
+  {
+   "id": "e28",
+   "name": "OAuth tokens",
+   "type": "technique"
+  },
+  {
+   "id": "e29",
+   "name": "BSI",
+   "type": "regulator"
+  },
+  {
+   "id": "e30",
+   "name": "Keenadu",
+   "type": "malware"
+  },
+  {
+   "id": "e31",
+   "name": "Pre-infected Android devices",
+   "type": "sector"
+  },
+  {
+   "id": "e32",
+   "name": "Auditbeat process baselining",
+   "type": "defense"
+  },
+  {
+   "id": "e33",
+   "name": "GhostBroker",
+   "type": "malware"
+  },
+  {
+   "id": "e34",
+   "name": "DarkSwordBroker",
+   "type": "malware"
+  },
+  {
+   "id": "e35",
+   "name": "Investment / romance-baiting scams",
+   "type": "sector"
+  },
+  {
+   "id": "e36",
+   "name": "Crypto wallets",
+   "type": "crypto-asset"
+  },
+  {
+   "id": "e37",
+   "name": "INC Ransom",
+   "type": "actor"
+  },
+  {
+   "id": "e38",
+   "name": "UK Information Commission",
+   "type": "regulator"
+  },
+  {
+   "id": "e39",
+   "name": "Healthcare",
+   "type": "sector"
+  },
+  {
+   "id": "e40",
+   "name": "Gambit Security",
+   "type": "company"
+  },
+  {
+   "id": "e41",
+   "name": "Privilege-escalation exploits (GhostLock, Dirty Frag)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e42",
+   "name": "Credential theft",
+   "type": "technique"
+  }
+ ],
+ "edges": [
+  {
+   "source": "s1",
+   "target": "e1",
+   "relation": "exploited",
+   "evidence": "s1: DOJ breach and ransomware intrusions both used CVE-2026-142748.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e2",
+   "relation": "attacker logs exposed",
+   "evidence": "s1: Gambit found the DOJ breach in exposed ARTEX logs.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e3",
+   "relation": "victim",
+   "evidence": "s1: DOJ confirmed a legacy system was affected and taken offline.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e4",
+   "relation": "deployed via NemesIIS",
+   "evidence": "s1: ThreatDown and Sophos saw Weaxor actors exploiting the bug.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e5",
+   "relation": "deployed via NemesIIS",
+   "evidence": "s1: Arctic Wolf saw Sorry ransomware after a second compromise.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e6",
+   "relation": "counts 3,700 servers",
+   "evidence": "s1: Huntress tally and 13 ransomware cases since Dec 12.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e40",
+   "relation": "discovered breach",
+   "evidence": "s1: Gambit Security notified the DOJ.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e10",
+   "relation": "ransomware tag",
+   "evidence": "s1: CISA tagged NemesIIS as used by ransomware gangs.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e18",
+   "relation": "AI-assisted attack",
+   "evidence": "s1: ARTEX is an AI-powered pen-testing framework.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e7",
+   "relation": "now exploited",
+   "evidence": "s2: Microsoft has reliable evidence of exploitation as of Dec 16.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e8",
+   "relation": "leaks keys",
+   "evidence": "s2: IIS2Bleed can leak ASP.NET machineKeys; patching does not invalidate stolen keys.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e9",
+   "relation": "affects",
+   "evidence": "s2: HTTP.sys flaw hits IIS, SharePoint and Exchange OWA.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e10",
+   "relation": "added Dec 16",
+   "evidence": "s2: KEV due date Dec 19.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e9",
+   "relation": "targets",
+   "evidence": "s1: NemesIIS affects classic ASP.NET on IIS.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e11",
+   "relation": "exploited since Nov",
+   "evidence": "s3: Cisco learned of exploitation in November 2026.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e12",
+   "relation": "VPN web server",
+   "evidence": "s3: affects IKEv2 RA VPN and SSL VPN configurations.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e10",
+   "relation": "added Dec 16",
+   "evidence": "s3: part of a 22-entry KEV batch.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e13",
+   "relation": "exploited",
+   "evidence": "s4: Lava Security honeypot saw attacks from Dec 15.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e14",
+   "relation": "creates admin accounts",
+   "evidence": "s4: rogue admins survive patching.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e12",
+   "relation": "edge WAF",
+   "evidence": "s4: FortiWeb is a web application firewall.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e10",
+   "relation": "added Dec 16",
+   "evidence": "s4: KEV lists CVE-2026-142383.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e42",
+   "relation": "steals config secrets",
+   "evidence": "s4: config backup with hashes, credentials and TLS keys.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e15",
+   "relation": "new RAT",
+   "evidence": "s5: Insikt named and analysed HashWhisker.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e16",
+   "relation": "found alongside",
+   "evidence": "s5: open directory held modified Ligolo-mp agents.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e17",
+   "relation": "YARA rule",
+   "evidence": "s5: Insikt published a hunting YARA rule.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e18",
+   "relation": "Artex, CyberStrikeAI, PentAGI",
+   "evidence": "s6: Swiss NCSC says AOFs almost certainly used.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e19",
+   "relation": "reports surge",
+   "evidence": "s6: 101 reports in two weeks.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e20",
+   "relation": "30+ attacks",
+   "evidence": "s6: Albanese convenes national cabinet.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e21",
+   "relation": "Omaha offices closed",
+   "evidence": "s6: city and county offices closed.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e2",
+   "relation": "named AOF",
+   "evidence": "s6: NCSC lists Artex among frameworks.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e22",
+   "relation": "in the wild",
+   "evidence": "s7: Kaspersky documents malicious pickles.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e23",
+   "relation": "hosted malicious models",
+   "evidence": "s7: star23 account's models ran reverse shells.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e24",
+   "relation": "threat to",
+   "evidence": "s7: poisoned model files.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e24",
+   "relation": "new attack on",
+   "evidence": "s8: malware compiled into open-weight checkpoints.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e25",
+   "relation": "abuses agent tools",
+   "evidence": "s8: model uses tools the victim's agent provides.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e23",
+   "relation": "distribution channel",
+   "evidence": "s8: public model hubs such as Hugging Face.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e26",
+   "relation": "measures",
+   "evidence": "s9: name-keyed approvals in MCP hosts.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e25",
+   "relation": "stale approvals",
+   "evidence": "s9: approvals cover interfaces users never saw.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e28",
+   "relation": "analyses",
+   "evidence": "s12: OAuth tokens held by agents.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e27",
+   "relation": "hijacks session",
+   "evidence": "s12: indirect prompt injection in a product review.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e25",
+   "relation": "agent authorization",
+   "evidence": "s12: capability without intent.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e29",
+   "relation": "took over C2",
+   "evidence": "s10: BSI uses Keenadu's own pop-up feature.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e30",
+   "relation": "warns victims of",
+   "evidence": "s10: banner on infected tablets.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e31",
+   "relation": "pre-installed in firmware",
+   "evidence": "s10: tablets may be infected before sale.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e32",
+   "relation": "describes",
+   "evidence": "s11: parent-child process allow-lists per service.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e18",
+   "relation": "detects agentic frameworks",
+   "evidence": "s11: Elastic says the speed of agentic frameworks makes them stand out.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e33",
+   "relation": "discovered",
+   "evidence": "s13: ESET named GhostBroker.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e34",
+   "relation": "discovered",
+   "evidence": "s13: ESET named DarkSwordBroker.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e35",
+   "relation": "distributed via AuroraEx",
+   "evidence": "s13: fake investment platform.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e36",
+   "relation": "targets 150+ wallets",
+   "evidence": "s13: DarkSwordBroker steals wallet app data.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e41",
+   "relation": "roots via",
+   "evidence": "s13: CVE-2026-43499 and CVE-2026-43284.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e31",
+   "relation": "Android devices",
+   "evidence": "s13: GhostBroker targets Samsung, Google, Xiaomi and others.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e37",
+   "relation": "breached board",
+   "evidence": "s14: INC Ransom stole 4.7 TB.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e38",
+   "relation": "fined £102,900",
+   "evidence": "s14: Information Commission penalty.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e39",
+   "relation": "victim sector",
+   "evidence": "s14: Scottish health board.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e42",
+   "relation": "valid VPN credentials",
+   "evidence": "s14: entry via an account that shouldn't have had remote access.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "s1",
+   "relation": "same IIS key-theft playbook",
+   "evidence": "Analysis: NemesIIS (s1) and IIS2Bleed (s2) both hit IIS, and both leave stolen machineKeys valid after patching.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s4",
+   "target": "s3",
+   "relation": "edge devices keep access after patch",
+   "evidence": "Analysis: s3 and s4 are exploited edge appliances where persistence or stolen secrets outlast the fix.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s11",
+   "target": "s1",
+   "relation": "baselines catch fast post-exploit activity",
+   "evidence": "Analysis: s11's child-process allow-lists target exactly the post-exploit behaviour seen in s1's sub-minute ransomware.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s8",
+   "target": "s7",
+   "relation": "same channel, deeper payload",
+   "evidence": "Analysis: s7 shows poisoned model files in the wild; s8 shows a payload in the weights that format checks like safetensors would not stop.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s9",
+   "target": "s12",
+   "relation": "agent permissions without context",
+   "evidence": "Analysis: s9 (stale tool approvals) and s12 (OAuth scopes) are both authorizations that don't track what the agent is actually doing.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s10",
+   "target": "s13",
+   "relation": "Android device compromise",
+   "evidence": "Analysis: both s10 and s13 involve Android devices users can't easily clean, firmware-level in s10, rooted in s13.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s6",
+   "target": "s1",
+   "relation": "same wave",
+   "evidence": "Analysis: the Swiss and Australian surges in s6 coincide with the agentic NemesIIS campaigns in s1; the NCSC names Artex but does not tie reports to NemesIIS.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s14",
+   "target": "e14",
+   "relation": "basic controls missing",
+   "evidence": "Analysis: s14's missing MFA and weak passwords are the controls that blunt credential-based access seen in s4.",
+   "kind": "analysis"
+  }
+ ],
+ "storylines": [
+  {
+   "id": "t1",
+   "name": "Patched isn't clean",
+   "story_ids": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "summary": "NemesIIS, IIS2Bleed, Cisco ASA/FTD and FortiWeb are all exploited, and in each case keys, admin accounts or stolen configs outlast the patch."
+  },
+  {
+   "id": "t2",
+   "name": "Machine-speed attackers, baseline defenders",
+   "story_ids": [
+    "s6",
+    "s11",
+    "s5"
+   ],
+   "summary": "National CERTs report AI-agent attack surges; Elastic shows tight process baselines catch fast post-exploit activity; Insikt hunts a new RAT by code, not C2."
+  },
+  {
+   "id": "t3",
+   "name": "Poisoned models, over-trusted agents",
+   "story_ids": [
+    "s7",
+    "s8",
+    "s9",
+    "s12"
+   ],
+   "summary": "Malicious pickles in the wild, malware compiled into weights, stale MCP approvals and context-blind OAuth tokens."
+  },
+  {
+   "id": "t4",
+   "name": "Phones, fraud and fines",
+   "story_ids": [
+    "s13",
+    "s10",
+    "s14"
+   ],
+   "summary": "A crypto-investment scam roots phones, Germany turns an ad-fraud botnet's C2 into a warning system, and a UK regulator prices basic security failures."
+  }
+ ]
+}

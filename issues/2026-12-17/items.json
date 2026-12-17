@@ -1,0 +1,58 @@
+[
+ {
+  "title": "Update: Hackers used NemesIIS to breach a Justice Department emergency-alert system, and ransomware gangs now go from exploit to encryption in under a minute",
+  "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
+ },
+ {
+  "title": "Update: Microsoft confirms in-the-wild exploitation of IIS2Bleed (CVE-2026-145705), the HTTP.sys bug that leaks ASP.NET machineKeys; CISA gives agencies until Saturday",
+  "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/"
+ },
+ {
+  "title": "Cisco discloses an exploited CVSS 10.0 root RCE in ASA and FTD firewall VPN web servers (CVE-2026-131524); CISA adds it to a 22-entry KEV batch",
+  "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/"
+ },
+ {
+  "title": "Lava Security: attackers exploit FortiWeb auth bypass CVE-2026-142383 within two hours of a honeypot going live, plant admin accounts, steal TLS keys and pivot to internal apps",
+  "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
+ },
+ {
+  "title": "Recorded Future: 'HashWhisker', a new import-less Windows RAT with 22 commands, found in an open directory next to modified Ligolo-mp tunnelling agents",
+  "url": "https://www.recordedfuture.com/research/hashwhisker-windows-rat-analysis"
+ },
+ {
+  "title": "Agentic attack wave: Swiss NCSC logs 101 critical-infrastructure reports in two weeks, Australia's PM calls an emergency cabinet after 30+ attacks, and Omaha closes offices",
+  "url": "https://therecord.media/swiss-ncsc-warns-of-ai-driving-attacks-on-critical-infrastructure"
+ },
+ {
+  "title": "Kaspersky: malicious pickle files hide reverse shells in Hugging Face models and shellcode loaders in PyInstaller apps; detections peaked at 1,747 in August",
+  "url": "https://securelist.com/python-pickle-exploitation/122317/"
+ },
+ {
+  "title": "'Malicious Thoughts': researchers compile malware into an open-weight model's layers without training; the poisoned checkpoint fetched attacker instructions in 99.5-100% of sessions",
+  "url": "https://arxiv.org/abs/2612.26854"
+ },
+ {
+  "title": "Research: in more than a quarter of real MCP tool-list changes, a server widens what a tool accepts under the same name, and hosts with remembered approval don't ask again",
+  "url": "https://arxiv.org/abs/2612.25397"
+ },
+ {
+  "title": "Germany's BSI takes over Keenadu's C2 to show infected Android tablets a warning banner, a first for the agency",
+  "url": "https://therecord.media/germany-android-malware-infection"
+ },
+ {
+  "title": "Elastic InfoSec: how it collects Auditbeat telemetry from 2 million containers a day, and why parent-child process baselines caught a zero-day and agentic red-team frameworks",
+  "url": "https://www.elastic.co/security-labs/blog/auditbeat-linux-cloud-server-monitoring"
+ },
+ {
+  "title": "Unit 42: OAuth tokens given to AI agents check what an app may do but not why, so one prompt injection can turn a valid session into a silent breach",
+  "url": "https://unit42.paloaltonetworks.com/future-of-oauth-threats/"
+ },
+ {
+  "title": "ESET: fake investment platform AuroraEx pushes GhostBroker, an Android RAT with 133 root-exploit profiles, and DarkSwordBroker, an iOS stealer aimed at 150+ crypto wallets",
+  "url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/"
+ },
+ {
+  "title": "UK regulator fines NHS Dumfries and Galloway £102,900 over the 2024 INC Ransom breach: five-character passwords, no MFA on VPN, and two ignored warnings",
+  "url": "https://therecord.media/nhs-cyberattack-scotland-ransomware"
+ }
+]

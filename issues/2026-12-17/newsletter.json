@@ -1,0 +1,80 @@
+{
+ "top_line": "Patching isn't enough this week: hackers used NemesIIS to breach a Justice Department emergency-alert system and ransomware gangs now encrypt within a minute of exploiting it. Microsoft confirmed IIS2Bleed is exploited, and CISA added Cisco's CVSS 10 ASA/FTD flaw and a FortiWeb bypass that plants admin accounts to a 22-entry KEV batch. Swiss and Australian authorities report AI-agent-driven attack surges, researchers compile malware into model weights, and ESET finds crypto-stealing phone malware behind a fake investment platform.",
+ "notices": [
+  {
+   "level": "warn",
+   "text": "Could not open directly this run (blocked or outside this environment's network allow-list): SecurityWeek article pages (its RSS feed worked), The Hacker News feed, ESET's own blog, Lava Security, Cisco's advisory site, Germany's BSI, Switzerland's NCSC, Google Threat Intelligence's feed and Project Zero. ESET's GhostBroker research (S13) relies on BleepingComputer and The Record; Lava Security's FortiWeb findings (S4) and Cisco's advisory (S3) on BleepingComputer; BSI and NCSC items on The Record. Reports that Abbott's breach affected 14.5 million people and that Cyera raised $1B were left out because those articles could not be opened."
+  },
+  {
+   "level": "info",
+   "text": "US markets had not opened when this issue was built: the markets rows show Wednesday's close plus Thursday pre-market and overnight snapshots."
+  }
+ ],
+ "why": {
+  "s1": "A cabinet department was breached through a bug patched nine days ago, and the attackers' own AI tool logs exposed it. <b>Analysis:</b> 57 seconds from exploit to ransomware leaves no time for a person to respond to an alert. Any IIS server that was internet-facing and unpatched after Dec 8 should be treated as compromised: rebuild or hunt it, and rotate its machine keys.",
+  "s2": "IIS2Bleed is the second IIS bug this month that leaks ASP.NET machineKeys, and a stolen key keeps working after the patch. <b>Analysis:</b> patch, rotate keys (Exchange admins can use Microsoft's script), and if you can't patch yet, turn off HTTP/2 and HTTP/3 in http.sys.",
+  "s3": "A CVSS 10 root RCE on firewall VPN endpoints was exploited for weeks before it was disclosed. <b>Analysis:</b> if an ASA/FTD runs SSL VPN or IKEv2 client services, check the version with Cisco's Software Checker. Treat 'fixed in September' as only a starting point, because Cisco points to the newer SSL VPN releases.",
+  "s4": "Lava saw the first attack within two hours of the honeypot going live, and attackers then pivoted through the WAF into internal apps. <b>Analysis:</b> after patching, list FortiWeb admin accounts, take the management interface off the internet, and if compromised rotate stored credentials and reissue the TLS certificates whose keys were on the device.",
+  "s5": "A small, unattributed custom RAT running alongside public tunnelling tools is a common intrusion pattern. <b>Analysis:</b> the code-based YARA rule keeps working when the C2 changes, so it is worth adding to retro-hunts. Also alert on Ligolo-style tunnelling agents.",
+  "s6": "Government CERTs on two continents now say in public that AI agents are driving incident volume, and the Swiss expect much of it to go unreported. <b>Analysis:</b> 'better down than pwned' is a useful rule: plan in advance which systems you can safely take offline.",
+  "s7": "Loading a pickle can run any code it contains, and attackers are using that in model hubs and packaged apps. <b>Analysis:</b> in a homelab, load downloaded models from safetensors where possible, and inspect any pickle with pickletools before loading it.",
+  "s8": "This attack needs no custom code and no training, and benchmark accuracy stays close to the original model, so ordinary testing won't catch it. <b>Analysis:</b> third-party fine-tunes and quantised models are a supply-chain risk. Give local agents as few tools as possible and restrict their outbound network access.",
+  "s9": "Remembering an approval by tool name makes a later change to what the tool accepts a silent permission increase. <b>Analysis:</b> if your MCP client offers it, turn on re-approval when a tool's schema or description changes.",
+  "s10": "It's rare for a national agency to use malware's own features to warn victims, and BSI published the banner code. <b>Analysis:</b> cheap tablets and TV boxes may come with malware in their firmware. Keep them on an isolated network segment.",
+  "s11": "A practical, low-cost way to detect zero-days on Linux servers managed by code. <b>Analysis:</b> it works well in a homelab: build a list of each service's normal child processes from a week of auditd or Auditbeat logs, then alert on anything new.",
+  "s12": "Giving an agent an OAuth token gives it a standing permission, and a prompt injection can use that permission. <b>Analysis:</b> require a second confirmation before any purchase or other change of state, even when the token's scopes allow it.",
+  "s13": "This combines a pig-butchering-style scam with rooting exploits and wallet theft, so victims can lose more than the money they 'invested'. <b>Analysis:</b> the defense is the same as always: never sideload an app because an investment 'support agent' asked you to.",
+  "s14": "The fine itself is small, but the regulator's list of failures is a checklist of basics. <b>Analysis:</b> a VPN account without MFA, short passwords and a warning nobody acted on is all it took."
+ },
+ "connections": [
+  "<b>Sourced:</b> CISA's Dec 16 KEV batch links S2, S3 and S4 (IIS2Bleed, Cisco ASA/FTD, FortiWeb), all due Dec 19; Microsoft (S2), Lava (S4) and Huntress (S1) each warn that patching doesn't remove stolen keys or planted access.",
+  "<b>Sourced:</b> ARTEX appears in both the DOJ breach (S1) and the Swiss NCSC's list of agentic frameworks (S6); Elastic (S11) says its process baselines flag agentic red-team frameworks.",
+  "<b>Analysis:</b> S7 and S8 are the same supply-chain risk at two levels. A malicious pickle runs code when the file is loaded; S8's payload is in the weights themselves, which a switch to safetensors would not stop.",
+  "<b>Analysis:</b> S9 (MCP approvals remembered by name) and S12 (OAuth scopes without intent) both trust an agent based on an earlier, broad approval.",
+  "<b>Analysis:</b> S10 and S13 both involve Android devices their owners can't easily clean: malware in firmware for Keenadu, a rooted phone for GhostBroker."
+ ],
+ "markets": [
+  {
+   "label": "S&P 500",
+   "figure": "6,974.08 (+80.62, +1.17%)",
+   "as_of": "close Wed Dec 16",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  },
+  {
+   "label": "Dow / Nasdaq Composite / Russell 2000",
+   "figure": "47,916.42 (+0.43%) / 23,448.50 (+1.48%) / 2,606.77 (+0.82%)",
+   "as_of": "close Wed Dec 16",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  },
+  {
+   "label": "Chips lead: Micron / AMD",
+   "figure": "MU 801.79 (+7.87%), AMD 454.45 (+9.30%); Yahoo cites hopes of wider US chip access for China after a Trump-Xi dinner, and Micron-Apple deals including an $8.5B US chipmaking agreement",
+   "as_of": "close Wed Dec 16",
+   "source_name": "Yahoo Finance live",
+   "source_url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sinks-sp-500-and-nasdaq-drift-higher-as-nvidia-stock-rebounds-144013819.html"
+  },
+  {
+   "label": "Cybersecurity stocks",
+   "figure": "PANW 455.27 (+3.56%), CRWD 235.13 (+1.46%), FTNT 174.13 (+1.47%), ZS 262.15 (+1.42%), NET 348.51 (+1.45%), CSCO 120.15 (+1.44%)",
+   "as_of": "close Wed Dec 16",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/PANW/"
+  },
+  {
+   "label": "Rates and Fed",
+   "figure": "10-year Treasury yield 4.895% (+5.6 bp); Yahoo notes the Fed raised rates 25 bp last week and its dot plot points to at least two more hikes next year",
+   "as_of": "Wed Dec 16, 2:59 pm ET",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  },
+  {
+   "label": "Overnight",
+   "figure": "S&P 500 futures 7,124.75 (+1.31%); Nikkei 225 59,765.96 (+2.99%); Bitcoin $45,561 (+4.16%)",
+   "as_of": "Thu Dec 17 (Nikkei close; futures and Bitcoin ~8:00-8:10 am ET)",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/"
+  }
+ ]
+}
