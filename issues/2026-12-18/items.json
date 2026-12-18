@@ -1,0 +1,62 @@
+[
+ {
+  "title": "Citizen Lab: spyware maker Candiru built 'BADFRIEND', a zero-click exploit chain for Android WeChat triggered by a friend request",
+  "url": "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat"
+ },
+ {
+  "title": "Iru: suspected Iranian operators fake Atlantic Council and CBS News sites with ClickFix lures to plant backdoors on Macs and Windows PCs",
+  "url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html"
+ },
+ {
+  "title": "Kaspersky: a new Rekoobe Linux backdoor variant hides its config, fakes its process name, runs from a hidden tmpfs and only answers a secret first message",
+  "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/"
+ },
+ {
+  "title": "1Password: its November breach began when a developer ran a fake recruiter's coding test; the attacker shipped an unreviewed release and copied user-table rows",
+  "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html"
+ },
+ {
+  "title": "Exploited now: Barracuda ESG command injection, a PingAM reserved-username flaw and a Drupal JSON:API bypass join KEV; ServiceNow confirms 'limited exploitation' of an AI Platform sandbox escape",
+  "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+ },
+ {
+  "title": "Alberta tells more than five million residents that personal data was accessed in a government cyberattack; group 'Azur' claims 523 GB (unverified)",
+  "url": "https://therecord.media/canada-alberta-cyberattack-data"
+ },
+ {
+  "title": "US State Department takes multiple systems offline over a suspected cyber incident, Reuters reports",
+  "url": "https://darkwebinformer.com/us-state-department-takes-systems-offline-over-cyber-incident/"
+ },
+ {
+  "title": "Russian hacker Artem Revenskii, of the Russia-linked group Sector16, gets 100 months for attacks on US and European energy SCADA systems",
+  "url": "https://therecord.media/russian-hacker-artem-revenskii-sentenced"
+ },
+ {
+  "title": "Microsoft's AI code scanner 'Project Hyenas' finds a use-after-free in the Linux kernel SMB server ksmbd (CVE-2026-89788)",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/"
+ },
+ {
+  "title": "Bloom Security: AI agent skills point at 2,692 unclaimed package names; placeholders it registered got 200,000+ downloads in 48 hours, including from Fortune 500 firms",
+  "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
+ },
+ {
+  "title": "An AI-written classical attack on elliptic-curve keys goes public but needs about 2^151 operations, worse than today's best; Ethereum Foundation separately says treat BN254 as insecure",
+  "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html"
+ },
+ {
+  "title": "Elastic: detections for AI agents are only as good as the telemetry, with new fields like process.ai_agent.is_descendant and rules scoped to agent callers",
+  "url": "https://www.elastic.co/security-labs/threat-command/agentic-telemetry-security-detections"
+ },
+ {
+  "title": "Cyberattack on Poland's Orlen halts its natural-gas trading on the Polish power exchange and disrupts card payments at petrol stations in three countries",
+  "url": "https://darkwebinformer.com/orlen-cyberattack-halts-gas-trading-and-disrupts-operations/"
+ },
+ {
+  "title": "Chainalysis: a record $10 billion+ in crypto was stolen in 2026, with suspected North Korean hackers linked to nearly $8 billion across 41 attacks",
+  "url": "https://therecord.media/crypto-thefts-hit-record-ten-billion"
+ },
+ {
+  "title": "Update: at least 22 brands in Britain report cyber incidents in 10 days, including investment platforms Hargreaves Lansdown and AJ Bell, many via shared suppliers",
+  "url": "https://therecord.media/british-brands-report-wave-of-christmas-breaches"
+ }
+]

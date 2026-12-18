@@ -1,0 +1,958 @@
+{
+ "date": "2026-12-18",
+ "stories": [
+  {
+   "id": "s1",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Citizen Lab: spyware maker Candiru built 'BADFRIEND', a zero-click exploit chain for Android WeChat triggered by a friend request",
+   "short": "Candiru zero-click WeChat chain",
+   "summary": "Citizen Lab researchers found the six-step chain in publicly accessible logs on a server they believe Candiru operates, The Record reports. It abuses weaknesses in WeChat's servers and Android app, including one in a third-party library, through the friend-request feature, so a victim only had to open the app: no link, attachment or accepting the request. The logs show use against a small number of phone numbers in Israel, Finland, China and Yemen, but the researchers believe the server was for development and testing rather than government surveillance. Citizen Lab told WeChat in early October and fixes followed; a Tencent spokesperson said the \"impact was limited, and a full fix has been implemented.\" Candiru, a Tel Aviv-based supplier of espionage tools to governments, was sanctioned by the US in 2021; its investment-firm owner did not respond to The Record.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat"
+    },
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Iru: suspected Iranian operators fake Atlantic Council and CBS News sites with ClickFix lures to plant backdoors on Macs and Windows PCs",
+   "short": "Suspected Iranian ClickFix lures",
+   "summary": "Researcher Cristian Molina of Iru describes lookalike domains meet.atlanticcouncil[.]co (used from Aug 13) and cbsnews[.]date (from July 5, 2026) that mimic meeting and guest-booking requests, aimed, by The Hacker News' reading, at think-tank fellows, former officials and outside experts. A fake Cloudflare check tells the visitor to paste a command. On macOS it fetches 'RandApp', which installs DotNetAgent, a .NET Native AOT backdoor that persists as the LaunchAgent com.updatechecker.myrandapp. On Windows a PowerShell stager pulls a separate C++ backdoor, umpdc.dll, run every 5 minutes by a scheduled task named 'Check System Updates' beside DataExchangeHost.exe. Attribution is only 'suspected Iranian', based mainly on when the infrastructure was registered, and it is unclear whether any compromises followed. The article notes Check Point tied .NET Native AOT tooling to the Iranian cluster Cavern Manticore in July but does not link this activity to it.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html"
+    },
+    {
+     "name": "Iru (primary, as cited)",
+     "url": "https://www.iru.com/blog/randapp-iranian-espionage-campaign"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Kaspersky: a new Rekoobe Linux backdoor variant hides its config, fakes its process name, runs from a hidden tmpfs and only answers a secret first message",
+   "short": "New Rekoobe Linux backdoor",
+   "summary": "Kaspersky's GERT found the ELF variant during an incident response. Rekoobe is built on the open-source Tiny SHell; this version XOR-encodes its configuration with the single-byte key 0xAA, re-executes itself under the fake name iscsistatd and clears its arguments from memory, disables core dumps, tries to move into an unconfined SELinux context, runs from a hidden tmpfs mounted over a random /usr/share directory, and uses an abstract-namespace AF_UNIX socket as a single-instance lock. It listens on a port and 'never sends data first', answering only a first message that carries the secret. Capabilities include a pseudo-terminal shell, file transfer, traffic relay for pivoting and raw AF_PACKET sockets. Kaspersky writes that 'Rekoobe is known to be used by APT31' but, since the code is open source, other actors may use it too. The sample has no persistence of its own; Kaspersky publishes a YARA rule for scanning running processes and a config-extraction script, and maps techniques including T1059.004, T1036.011 and T1571.",
+   "sources": [
+    {
+     "name": "Kaspersky Securelist",
+     "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "category": "threat-intel",
+   "update": false,
+   "title": "1Password: its November breach began when a developer ran a fake recruiter's coding test; the attacker shipped an unreviewed release and copied user-table rows",
+   "short": "1Password breach: fake job test",
+   "summary": "Per 1Password's technical analysis, reported by The Hacker News: on Nov 14 a fake LinkedIn recruiter sent a developer a coding exercise, which they ran on a personal computer. On Nov 17 the attacker moved over an existing SSH connection to the developer's corporate Linux device, which ran only part of the required security tooling, took a GitHub token and copied private repositories. On Nov 19 the attacker tagged an unreviewed commit as a release; five pushes produced three live deployments of one backend service in 21 minutes, and it was rolled back 24 minutes after going live. Stolen were rows from the users and file_references tables in the US hosting environment only, including names, emails, account identifiers, public keys, SRP parameters, the non-secret prefix and identifier of the Secret Key and email-verification tokens; 1Password says 'encrypted vaults were not taken.' Revoking the token did not end the intrusion: rewritten workflows on unprotected branches logged secrets, and three GitHub App private keys were used after revocation. 1Password has not attributed the attack or said how many users are affected; it calls AI assistance 'plausible rather than proven', and CrowdStrike is validating the investigation. The article notes North Korea-linked actors have used fake coding tests before, without linking them to this breach.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html"
+    },
+    {
+     "name": "1Password technical analysis",
+     "url": "https://1password.com/blog/security-incident-technical-analysis-nov-2026"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Exploited now: Barracuda ESG command injection, a PingAM reserved-username flaw and a Drupal JSON:API bypass join KEV; ServiceNow confirms 'limited exploitation' of an AI Platform sandbox escape",
+   "short": "Barracuda, PingAM, Drupal, ServiceNow exploited",
+   "summary": "CISA added CVE-2026-151754 (Barracuda Email Security Gateway), CVE-2026-133146 (Ping Identity PingAM) and CVE-2026-154269 (Drupal core) to the Known Exploited Vulnerabilities catalog on Dec 17; The Hacker News gives agencies a Dec 20 deadline. Barracuda says attackers used the unauthenticated command injection to gain root, install persistent files and delete log entries on a 'limited number' of appliances; SecurityWeek says it is the third exploited ESG flaw since November, and Censys counts about 3,440 ESG appliances with internet-facing mail services. The PingAM flaw (CVSS 9.5) affects default, unhardened self-hosted deployments with self-service registration exposed in the top-level realm, where registering a username that matches a reserved identity grants temporary elevated access; CISA also removed PingIDM flaws CVE-2026-80325 and CVE-2026-80326 from KEV for insufficient evidence. The Drupal flaw lets unauthenticated attackers read restricted data through the JSON:API module; SecurityWeek calls it the second Anthropic-found Drupal flaw to come under attack, and Drupal advises also updating other web-services modules such as GraphQL. Separately, ServiceNow says it 'detected limited exploitation' of CVE-2026-138442 (CVSS 9.3), an unauthenticated sandbox escape in its AI Platform (Zurich, Australia and Brazil releases); hosted instances are patched and self-hosted customers should upgrade.",
+   "sources": [
+    {
+     "name": "CISA KEV catalog",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "The Hacker News (KEV)",
+     "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html"
+    },
+    {
+     "name": "SecurityWeek (Barracuda)",
+     "url": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/"
+    },
+    {
+     "name": "The Hacker News (ServiceNow)",
+     "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Alberta tells more than five million residents that personal data was accessed in a government cyberattack; group 'Azur' claims 523 GB (unverified)",
+   "short": "Alberta government breach",
+   "summary": "Canada's Alberta province warned residents on Wednesday evening that it is 'investigating and responding to a cybersecurity incident involving… information technology systems' and that 'some personal information of Albertans was accessed', The Record reports; officials did not say what data or how many people were affected. Technology minister Nate Glubish had denied there was an incident when asked by local reporters on Monday. A hacking group called Azur claims to have stolen 523 GB from the provincial government, including employee data and information on wildfire responses, and has threatened officials in dark-web messages; the government has not confirmed those claims. The Record notes New Brunswick recently took dozens of government websites offline over security concerns.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/canada-alberta-cyberattack-data"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "category": "threat-intel",
+   "update": false,
+   "title": "US State Department takes multiple systems offline over a suspected cyber incident, Reuters reports",
+   "short": "State Dept systems offline",
+   "summary": "An internal State Department memo seen by Reuters says its Cyber Incident Response Team is investigating a 'suspected cybersecurity incident' and multiple systems were taken offline, according to Dark Web Informer's summary of the Reuters exclusive. The department has not identified the systems or confirmed unauthorized access, and did not respond to Reuters. Separately, NBC News reported on Dec 7 that SHIFTS, a platform for embassy payments such as payroll and housing, was breached; the department suspended it, patched the exploited flaw and set up another way to pay. Dark Web Informer says no public evidence links either incident to the NemesIIS exploitation wave, and no actor has been named.",
+   "sources": [
+    {
+     "name": "Dark Web Informer",
+     "url": "https://darkwebinformer.com/us-state-department-takes-systems-offline-over-cyber-incident/"
+    },
+    {
+     "name": "Reuters (as cited)",
+     "url": "https://www.reuters.com/world/us/us-state-department-takes-some-systems-offline-following-potential-security-2026-12-17/"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "category": "threat-intel",
+   "update": false,
+   "title": "Russian hacker Artem Revenskii, of the Russia-linked group Sector16, gets 100 months for attacks on US and European energy SCADA systems",
+   "short": "Sector16 hacker sentenced",
+   "summary": "Artem Vladimirovich Revenskii, 31, was sentenced to 100 months after pleading guilty in May to wire fraud, hacking and identity theft charges, The Record reports. Prosecutors called him a key member of Sector16, which the Justice Department says 'has ties to the Russian government'; the FBI's Patrick Grandy called him 'a cybercriminal proxy of the Russian government.' From February to October 2025 he targeted oil and gas infrastructure in the US, Ukraine, Latvia, France, Germany and elsewhere, repeatedly attacking ICS and SCADA systems; took part in an attack on a Texas company that manages oil pumps alongside members of Cyber Army of Russia Reborn (CARR); compromised at least seven other US SCADA systems; tried to disable Ukraine's grid for three days; and offered another hacker up to $10,000 to attack SCADA systems. He also ran a European hotel refund fraud that earned more than $150,000. Bloomberg reported he was arrested in the Dominican Republic on Nov 2, 2025.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/russian-hacker-artem-revenskii-sentenced"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "category": "research",
+   "update": false,
+   "title": "Microsoft's AI code scanner 'Project Hyenas' finds a use-after-free in the Linux kernel SMB server ksmbd (CVE-2026-89788)",
+   "short": "AI scanner finds ksmbd UAF",
+   "summary": "Project Hyenas is a Microsoft research prototype behind MDASH, which Microsoft says 'coordinates more than 100 specialized AI agents' to find, validate and help fix vulnerabilities, now in preview as an agentic code scanner in Microsoft Defender. Auditing ksmbd, it flagged that a tree-connect request inserted a new entry into the session table under a write lock, then unlocked and kept using it, so a concurrent logoff could free it first: 'the request lacked its own reference to the entry after unlocking, leading to a use-after-free.' Triggering it needs an authenticated, non-guest SMB3 client with two channels bound to its own session; KASAN reported a four-byte read in smb2_tree_connect() in a controlled test. Microsoft does not claim code execution or in-the-wild exploitation. The mainline fix, reported by Xiang Mei and authored by Cen Zhang, takes a second reference while the table lock is still held, and a stable backport exists.",
+   "sources": [
+    {
+     "name": "Microsoft Security Blog",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "category": "research",
+   "update": false,
+   "title": "Bloom Security: AI agent skills point at 2,692 unclaimed package names; placeholders it registered got 200,000+ downloads in 48 hours, including from Fortune 500 firms",
+   "short": "Skill 'rotsquatting'",
+   "summary": "Bloom Security calls it 'skill rotsquatting': an AI agent skill tells the agent to install a package or fetch a repository whose name nobody owns any more. Across five public skill marketplaces and aggregators, including LobeHub, skills.sh and agentskill.sh, it found 3,749 dangling references in 3,526 skills; 2,692 referenced names were free to register and were used by 5,183 skills, and 337 skills pointed at a single deleted GitHub account. Across marketplaces and GitHub, 10,185 skills had a rotted reference to 5,377 distinct names, including in 11 repositories with more than 10,000 stars. Bloom registered some of the names with harmless placeholders and recorded 'over 200,000 downloads' in the first 48 hours, from agents at 'multiple enterprises, including Fortune 500 companies.' It recommends pinning exact versions, repositories or commits, testing every skill command on a clean machine, and keeping internal package names out of public skills.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
+    },
+    {
+     "name": "Bloom Security (primary, as cited)",
+     "url": "https://bloom.security/blog/skill-rotsquatting"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "category": "research",
+   "update": false,
+   "title": "An AI-written classical attack on elliptic-curve keys goes public but needs about 2^151 operations, worse than today's best; Ethereum Foundation separately says treat BN254 as insecure",
+   "short": "AI-written ECDLP attack impractical",
+   "summary": "Kaiyi Zhang, a Tsinghua University postdoc, published a claimed classical algorithm for the elliptic-curve discrete logarithm problem, which protects Bitcoin and Ethereum signing keys, that he says is mostly AI-generated (the paper credits OpenAI Codex), The Hacker News reports. His own rough estimate is about 2^151 operations on a 256-bit curve, worse than the roughly 2^128 of the best existing attack; no key recovery is demonstrated, and only a weaker claim is machine-checked. Separately, the Ethereum Foundation warned on Dec 6 that the BN254 curve should be treated as insecure even against ordinary computers and told Tornado Cash users to withdraw; on Wednesday Justin Drake said users should withdraw within days, with more than $362 million still in the protocol, and said a seven-person team has an unpublished attack that is 'much more devastating.' The article says ordinary wallets and Ethereum itself need no action, and NIST says it remains confident in its post-quantum standards.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "category": "defense",
+   "update": false,
+   "title": "Elastic: detections for AI agents are only as good as the telemetry, with new fields like process.ai_agent.is_descendant and rules scoped to agent callers",
+   "short": "Agent-aware telemetry and rules",
+   "summary": "Elastic Security Labs groups the new AI telemetry vendors are adding into nine classes (attribution, identity, intent, entities, content, policy, inventory, usage and delegation) and warns that a rule can look enabled while missing events if a stream is absent, partly mapped or lacks optional logging such as prompt content. Examples include Elastic Defend's process.ai_agent.name and process.ai_agent.is_descendant (Defend 9.6+), CloudTrail user_identity.invoked_by, Entra's agent_type and gen_ai.tool.name. It rewrites a rule matching agent parent-process names into one keyed on process.ai_agent.is_descendant == true paired with credential-file access, and scopes a broad CloudTrail GetSecretValue rule to calls made on a principal's behalf by bedrock-agentcore.amazonaws.com, aws-mcp.amazonaws.com or coding-agent clients such as claude-code and codex_exec. It lists public rules such as 'Anthropic MCP Server Created' and ES|QL hunts, and names gaps including CloudTrail mcpEventDetails and Cursor runtime hooks. 'Host AI security alerts dominate raw volume in our telemetry,' it says; many Bedrock detections showed zero firings where data was thin.",
+   "sources": [
+    {
+     "name": "Elastic Security Labs",
+     "url": "https://www.elastic.co/security-labs/threat-command/agentic-telemetry-security-detections"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "category": "cyber-finance",
+   "update": false,
+   "title": "Cyberattack on Poland's Orlen halts its natural-gas trading on the Polish power exchange and disrupts card payments at petrol stations in three countries",
+   "short": "Orlen attack halts gas trading",
+   "summary": "Polish state-controlled energy group Orlen confirmed a major cyberattack on Dec 17 that disrupted natural-gas trading, corporate IT and petrol-station services, according to Dark Web Informer's report drawing on Reuters, Polish Radio and Euronews. Reuters reported that Orlen disconnected its Płock refinery from central IT, running it in 'island mode', and suspended gas trading on the Polish power exchange. Some Polish stations had card-payment problems, Orlen Unipetrol in the Czech Republic temporarily restricted wholesale fuel order processing and dispatch (station supplies were unaffected), and Lithuanian stations reported disruption; refineries and energy production remain operational. Orlen said the attack 'likely originated from the East' without naming a country or actor, and neither Orlen nor Polish authorities have formally attributed it. Tauron, another state-controlled utility, disclosed a separate incident in its electricity sales units the same day; no connection has been established.",
+   "sources": [
+    {
+     "name": "Dark Web Informer",
+     "url": "https://darkwebinformer.com/orlen-cyberattack-halts-gas-trading-and-disrupts-operations/"
+    },
+    {
+     "name": "Reuters (as cited)",
+     "url": "https://www.reuters.com/business/energy/polands-orlen-confirms-cyberattack-halts-gas-trading-exchange-2026-12-17/"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "category": "cyber-finance",
+   "update": false,
+   "title": "Chainalysis: a record $10 billion+ in crypto was stolen in 2026, with suspected North Korean hackers linked to nearly $8 billion across 41 attacks",
+   "short": "Record $10B crypto stolen",
+   "summary": "Hackers stole more than $10 billion in cryptocurrency from January to early December, the most Chainalysis has recorded, against typical annual losses of $3-4 billion, The Record reports. Suspected North Korean hackers are linked to nearly $8 billion across 41 attacks. October's Binance theft, valued by Chainalysis at $6.4 billion and blamed by the FBI and other US agencies on North Korea's TraderTraitor, made up about 65% of the year's losses; a fake job offer had tricked an employee into installing malware months earlier. North Korea's Kim Yo Jong called the allegations 'absurd.' Other big losses were Bitget (reportedly $387 million, with proceeds mixed with Binance funds within hours) and Drift Protocol ($280 million). The average holding time of stolen stablecoins fell to 29 minutes from 1.14 days, and cross-chain services handled 22.3% of North Korea-linked laundering, 80% of it via THORChain. The DOJ said in November more than $2.7 billion in Binance-linked funds had been frozen. Chainalysis's Eric Jardine suggested AI tools are raising the baseline rate of attacks.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/crypto-thefts-hit-record-ten-billion"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "category": "cyber-finance",
+   "update": true,
+   "title": "Update: at least 22 brands in Britain report cyber incidents in 10 days, including investment platforms Hargreaves Lansdown and AJ Bell, many via shared suppliers",
+   "short": "UK Christmas breach wave",
+   "summary": "The Record counts at least 22 brands that warned UK customers of cyber incidents in the 10 days to Dec 18, with possible exposure from home addresses to medical prescriptions. Several cluster around shared suppliers: marketing software firm Yotpo (TM Lewin, Liverpool FC, the Wimbledon shop, Ann Summers), payment platform Apexx (about 575,000 Ryanair, Jet2 and Virgin Atlantic passengers) and gift-card provider Runa (balances wiped for Sainsbury's, John Lewis and M&S customers). Boots' Online Doctor exposed prescriptions and consultation outcomes; finance names on the list include Hargreaves Lansdown, AJ Bell and HyperJar. Yotpo's CEO did not confirm the nature of its breach but said attackers contacted some clients. No group has been publicly identified and there is no suggestion of a single campaign beyond the supplier clusters. The ICO is assessing more reports; the NCSC says it has seen a marked rise in AI-assisted attacks since September.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/british-brands-report-wave-of-christmas-breaches"
+    }
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "name": "Candiru",
+   "type": "company"
+  },
+  {
+   "id": "e2",
+   "name": "BADFRIEND exploit chain",
+   "type": "tool"
+  },
+  {
+   "id": "e3",
+   "name": "WeChat / Tencent",
+   "type": "company"
+  },
+  {
+   "id": "e4",
+   "name": "Zero-click exploitation",
+   "type": "technique"
+  },
+  {
+   "id": "e5",
+   "name": "Suspected Iranian actor (unnamed)",
+   "type": "actor"
+  },
+  {
+   "id": "e6",
+   "name": "DotNetAgent",
+   "type": "malware"
+  },
+  {
+   "id": "e7",
+   "name": "umpdc.dll backdoor",
+   "type": "malware"
+  },
+  {
+   "id": "e8",
+   "name": "ClickFix",
+   "type": "technique"
+  },
+  {
+   "id": "e9",
+   "name": "Think tanks and policy experts",
+   "type": "sector"
+  },
+  {
+   "id": "e10",
+   "name": "Rekoobe",
+   "type": "malware"
+  },
+  {
+   "id": "e11",
+   "name": "APT31",
+   "type": "actor"
+  },
+  {
+   "id": "e12",
+   "name": "Linux servers",
+   "type": "sector"
+  },
+  {
+   "id": "e13",
+   "name": "Fake job / recruiter lures",
+   "type": "technique"
+  },
+  {
+   "id": "e14",
+   "name": "1Password",
+   "type": "company"
+  },
+  {
+   "id": "e15",
+   "name": "CI/CD release abuse",
+   "type": "technique"
+  },
+  {
+   "id": "e16",
+   "name": "CVE-2026-151754 (Barracuda ESG)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e17",
+   "name": "CVE-2026-133146 (PingAM)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e18",
+   "name": "CVE-2026-154269 (Drupal)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e19",
+   "name": "CVE-2026-138442 (ServiceNow)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e20",
+   "name": "CISA KEV",
+   "type": "regulator"
+  },
+  {
+   "id": "e21",
+   "name": "Azur",
+   "type": "actor"
+  },
+  {
+   "id": "e22",
+   "name": "Government",
+   "type": "sector"
+  },
+  {
+   "id": "e23",
+   "name": "US State Department",
+   "type": "company"
+  },
+  {
+   "id": "e24",
+   "name": "Sector16",
+   "type": "actor"
+  },
+  {
+   "id": "e25",
+   "name": "Cyber Army of Russia Reborn (CARR)",
+   "type": "actor"
+  },
+  {
+   "id": "e26",
+   "name": "Energy / ICS-SCADA",
+   "type": "sector"
+  },
+  {
+   "id": "e27",
+   "name": "Project Hyenas / MDASH",
+   "type": "tool"
+  },
+  {
+   "id": "e28",
+   "name": "CVE-2026-89788 (ksmbd)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e29",
+   "name": "AI-assisted vulnerability research",
+   "type": "research-topic"
+  },
+  {
+   "id": "e30",
+   "name": "Agent skills (rotsquatting)",
+   "type": "technique"
+  },
+  {
+   "id": "e31",
+   "name": "AI agents",
+   "type": "research-topic"
+  },
+  {
+   "id": "e32",
+   "name": "Elliptic-curve cryptography",
+   "type": "research-topic"
+  },
+  {
+   "id": "e33",
+   "name": "Ethereum / BN254",
+   "type": "crypto-asset"
+  },
+  {
+   "id": "e34",
+   "name": "Tornado Cash",
+   "type": "company"
+  },
+  {
+   "id": "e35",
+   "name": "Agent-aware detections",
+   "type": "defense"
+  },
+  {
+   "id": "e36",
+   "name": "Orlen",
+   "type": "company"
+  },
+  {
+   "id": "e37",
+   "name": "Poland",
+   "type": "region"
+  },
+  {
+   "id": "e38",
+   "name": "Chainalysis",
+   "type": "company"
+  },
+  {
+   "id": "e39",
+   "name": "North Korea / TraderTraitor",
+   "type": "actor"
+  },
+  {
+   "id": "e40",
+   "name": "Binance",
+   "type": "company"
+  },
+  {
+   "id": "e41",
+   "name": "THORChain",
+   "type": "company"
+  },
+  {
+   "id": "e42",
+   "name": "Shared suppliers (Yotpo, Apexx, Runa)",
+   "type": "company"
+  },
+  {
+   "id": "e43",
+   "name": "UK retail and finance",
+   "type": "sector"
+  },
+  {
+   "id": "e44",
+   "name": "ICO / NCSC (UK)",
+   "type": "regulator"
+  },
+  {
+   "id": "e45",
+   "name": "Financial services",
+   "type": "sector"
+  }
+ ],
+ "edges": [
+  {
+   "source": "s1",
+   "target": "e1",
+   "relation": "built by (researchers believe)",
+   "evidence": "s1: Citizen Lab found the chain on a server it believes Candiru operates.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e2",
+   "relation": "details",
+   "evidence": "s1: six-step chain named BADFRIEND.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e3",
+   "relation": "targets",
+   "evidence": "s1: exploits WeChat servers and the Android app; Tencent says it is fixed.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e4",
+   "relation": "uses",
+   "evidence": "s1: triggered by a friend request; victim only opens the app.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e5",
+   "relation": "attributed (suspected)",
+   "evidence": "s2: activity is only \"suspected Iranian\", based on infrastructure timing.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e6",
+   "relation": "delivers",
+   "evidence": "s2: RandApp installs the .NET Native AOT backdoor on macOS.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e7",
+   "relation": "delivers",
+   "evidence": "s2: PowerShell stager pulls the C++ backdoor on Windows.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e8",
+   "relation": "uses",
+   "evidence": "s2: fake Cloudflare check asks the user to paste a command.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e9",
+   "relation": "targets",
+   "evidence": "s2: lures aimed at think-tank fellows, former officials and experts.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e10",
+   "relation": "analyzes",
+   "evidence": "s3: Kaspersky documents a new ELF variant.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e10",
+   "target": "e11",
+   "relation": "known to be used by",
+   "evidence": "s3: Kaspersky: \"Rekoobe is known to be used by APT31\"; others may use it too.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e12",
+   "relation": "targets",
+   "evidence": "s3: Linux backdoor found during incident response.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e13",
+   "relation": "initial access via",
+   "evidence": "s4: developer ran a fake recruiter's coding exercise.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e14",
+   "relation": "victim",
+   "evidence": "s4: 1Password user-table rows copied; vaults not taken.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e15",
+   "relation": "uses",
+   "evidence": "s4: attacker tagged an unreviewed commit as a release; CI logged secrets.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e16",
+   "relation": "exploited",
+   "evidence": "s5: Barracuda confirms root access, persistence and log deletion.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e17",
+   "relation": "exploited",
+   "evidence": "s5: added to KEV Dec 17.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e18",
+   "relation": "exploited",
+   "evidence": "s5: Drupal says it is exploited in the wild.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e19",
+   "relation": "exploited",
+   "evidence": "s5: ServiceNow \"detected limited exploitation\".",
+   "kind": "sourced"
+  },
+  {
+   "source": "e20",
+   "target": "e16",
+   "relation": "lists",
+   "evidence": "s5: KEV addition Dec 17.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e20",
+   "target": "e17",
+   "relation": "lists",
+   "evidence": "s5: KEV addition Dec 17.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e20",
+   "target": "e18",
+   "relation": "lists",
+   "evidence": "s5: KEV addition Dec 17.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e21",
+   "relation": "claimed by (unverified)",
+   "evidence": "s6: Azur claims 523 GB; not confirmed by the government.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e22",
+   "relation": "targets",
+   "evidence": "s6: Alberta provincial government IT systems.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e23",
+   "relation": "victim (suspected)",
+   "evidence": "s7: multiple systems offline over a suspected incident.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e22",
+   "relation": "targets",
+   "evidence": "s7: US federal government department.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e24",
+   "relation": "member of",
+   "evidence": "s8: prosecutors call Revenskii a key member of Sector16.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e25",
+   "relation": "worked with",
+   "evidence": "s8: Texas oil-pump attack involved CARR members.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e26",
+   "relation": "targets",
+   "evidence": "s8: attacked ICS/SCADA at oil and gas facilities.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e27",
+   "relation": "tool used",
+   "evidence": "s9: Project Hyenas audited ksmbd.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e28",
+   "relation": "found",
+   "evidence": "s9: use-after-free in smb2_tree_connect(); fixed upstream.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e29",
+   "relation": "example of",
+   "evidence": "s9: multi-agent AI scanner finds and validates a kernel bug.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e12",
+   "relation": "affects",
+   "evidence": "s9: bug is in the Linux kernel SMB server.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e30",
+   "relation": "discovers",
+   "evidence": "s10: 2,692 unclaimed names referenced by 5,183 skills.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e31",
+   "relation": "targets",
+   "evidence": "s10: agents downloaded placeholder packages 200,000+ times in 48h.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e32",
+   "relation": "attacks (impractically)",
+   "evidence": "s11: classical ECDLP algorithm estimated at ~2^151 operations.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e29",
+   "relation": "example of",
+   "evidence": "s11: author says the paper is mostly AI-generated.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e33",
+   "relation": "related warning",
+   "evidence": "s11: Ethereum Foundation says treat BN254 as insecure.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e34",
+   "relation": "withdraw advised",
+   "evidence": "s11: Justin Drake urges withdrawing $362M+ still in Tornado Cash.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e35",
+   "relation": "publishes",
+   "evidence": "s12: rules keyed on process.ai_agent.is_descendant and agent callers.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e31",
+   "relation": "monitors",
+   "evidence": "s12: telemetry and detections for AI agents.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e36",
+   "relation": "victim",
+   "evidence": "s13: Orlen confirmed the attack Dec 17.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e37",
+   "relation": "region",
+   "evidence": "s13: Polish state-controlled energy group; Polish stations affected.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e26",
+   "relation": "targets",
+   "evidence": "s13: gas trading, refinery IT and petrol stations disrupted.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e38",
+   "relation": "reports",
+   "evidence": "s14: Chainalysis 2026 theft figures.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e39",
+   "relation": "linked to ~$8B",
+   "evidence": "s14: suspected North Korean hackers linked to nearly $8B in 41 attacks.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e40",
+   "relation": "largest theft",
+   "evidence": "s14: Binance theft valued at $6.4B, ~65% of losses.",
+   "kind": "sourced"
+  },
+  {
+   "source": "e39",
+   "target": "e40",
+   "relation": "blamed for theft",
+   "evidence": "s14: FBI and other US agencies blamed TraderTraitor for Binance.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e41",
+   "relation": "laundering via",
+   "evidence": "s14: THORChain handled 80% of NK-linked cross-chain laundering.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e13",
+   "relation": "initial access via",
+   "evidence": "s14: fake job offer tricked a Binance employee into installing malware.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s15",
+   "target": "e42",
+   "relation": "breaches via",
+   "evidence": "s15: Yotpo, Apexx and Runa clusters.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s15",
+   "target": "e43",
+   "relation": "targets",
+   "evidence": "s15: 22 brands incl. Hargreaves Lansdown and AJ Bell.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s15",
+   "target": "e44",
+   "relation": "regulator response",
+   "evidence": "s15: ICO assessing reports; NCSC notes rise in AI-assisted attacks.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s15",
+   "target": "e45",
+   "relation": "affects",
+   "evidence": "s15: investment platforms and HyperJar on the list.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e45",
+   "relation": "affects",
+   "evidence": "s14: crypto exchanges and services were the main victims.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "s14",
+   "relation": "same lure as",
+   "evidence": "Analysis: s4 and s14 both began with fake job offers to staff; no source links the two attackers.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s8",
+   "target": "s13",
+   "relation": "same sector pressure",
+   "evidence": "Analysis: both involve attacks on European energy operations; Orlen has not attributed its attack and no source links it to Sector16.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s6",
+   "target": "s7",
+   "relation": "government incidents same week",
+   "evidence": "Analysis: two government IT incidents in North America disclosed Dec 17; no source links them.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s12",
+   "target": "s10",
+   "relation": "could detect",
+   "evidence": "Analysis: agent-descendant process rules in s12 could surface the unexpected package installs s10 measures.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s9",
+   "target": "s11",
+   "relation": "AI as researcher",
+   "evidence": "Analysis: s9 and s11 show AI-produced security research of very different reliability: one validated kernel bug vs. one unverified, impractical claim.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s3",
+   "target": "s9",
+   "relation": "Linux server hardening",
+   "evidence": "Analysis: both concern Linux server attack surface; s3 is a passive listener, s9 a kernel SMB service.",
+   "kind": "analysis"
+  },
+  {
+   "source": "s1",
+   "target": "s5",
+   "relation": "exploited this week",
+   "evidence": "Analysis: different products, but each moved from bug to confirmed exploitation in this window.",
+   "kind": "analysis"
+  }
+ ],
+ "storylines": [
+  {
+   "id": "t1",
+   "name": "Lures that make you run it",
+   "story_ids": [
+    "s2",
+    "s4",
+    "s14"
+   ],
+   "summary": "ClickFix pages, a fake recruiter coding test and a fake job offer each got a person to run attacker code; the payoff ranged from espionage to a $6.4B theft."
+  },
+  {
+   "id": "t2",
+   "name": "Agents: attack surface and sensor",
+   "story_ids": [
+    "s9",
+    "s10",
+    "s11",
+    "s12"
+   ],
+   "summary": "AI finds a real kernel bug, produces an impractical crypto attack, installs packages nobody owns, and needs new telemetry to be watched."
+  },
+  {
+   "id": "t3",
+   "name": "Exploited this week",
+   "story_ids": [
+    "s1",
+    "s3",
+    "s5"
+   ],
+   "summary": "A zero-click WeChat chain, a stealthier Linux backdoor and four freshly exploited enterprise products."
+  },
+  {
+   "id": "t4",
+   "name": "Energy and government under pressure",
+   "story_ids": [
+    "s13",
+    "s8",
+    "s6",
+    "s7"
+   ],
+   "summary": "Orlen halts gas trading, a Russia-linked SCADA attacker is sentenced, and Alberta and the US State Department report incidents."
+  }
+ ]
+}
