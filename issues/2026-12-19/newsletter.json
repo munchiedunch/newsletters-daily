@@ -1,0 +1,35 @@
+{
+ "top_line": "The FBI says a fake blockchain company, CITA Lab, was a front for North Korea's TraderTraitor, recruiting crypto-firm DevOps staff with malware-laced coding tests, Binance employees among them. Unit 42 maps six Com-affiliated extortion clusters that steal sessions and abuse Microsoft 365 admin roles instead of deploying ransomware, while Poland confirmed that ransomware hit Orlen. Elastic and Huntress detail two ClickFix chains (SUOMIRAT and the Lorem Ipsum loader), and CISA set a Dec 21 deadline for eight exploited Mitel flaws.",
+ "notices": [
+  {"level": "warn", "text": "Could not open directly this run (blocked or outside this environment's network allow-list): BleepingComputer and SecurityWeek article pages (their RSS summaries worked), the FBI's IC3 alert, Acronis and SonicWall advisories, Help Net Security, The Hacker News, Krebs, Sekoia and the arXiv RSS feed (arxiv.org pages worked). CITA Lab (S2) relies on The Record; SonicWall and Acronis details in S6 and FreshBooks (S11) rely on feed summaries plus CISA's KEV catalog. Quest Diagnostics' 2.45M-patient breach and a 1Password extension side-channel were left out because no reachable page gave enough detail."},
+  {"level": "info", "text": "Saturday issue: market rows show Friday Dec 18's US close."}
+ ],
+ "why": {
+  "s1": "This is extortion without ransomware: attackers live in identity providers and SaaS, so endpoint tools see little. <b>Analysis:</b> for a homelab or small Microsoft 365 tenant, the cheapest wins are alerts on new MFA method registrations and sign-ins from VPN or hosting ASNs, plus a browser-extension allow-list.",
+  "s2": "It ties the year's biggest crypto theft pattern to a named front company and says victims may not know they were compromised. <b>Analysis:</b> anyone in crypto or DevOps should treat unsolicited 'code review' tasks as untrusted code and run them, if at all, in a disposable VM with no credentials.",
+  "s3": "A commodity loader with a worm module and links to ransomware ecosystems is a likely first step toward bigger intrusions. <b>Analysis:</b> blocking or alerting on Run-dialog commands that call curl, and on signed binaries loading .bpl/.dat files from %APPDATA%\\Microsoft\\Windows\\Themes, catches this chain early.",
+  "s4": "It turns the TerminalFix case (covered Dec 16) into a family with a high-confidence attribution (BlueVoyant) to a group linked to Rhysida ransomware. <b>Analysis:</b> Huntress's checksum and BMP-traffic detections are worth adding because they survive the domain and file rotation that defeats IOC lists.",
+  "s5": "Ransomware is now confirmed in an attack that halted an energy exchange's gas trading and closed fuel stations in two countries. A Russian link is a minister's suspicion, not an attribution.",
+  "s6": "Mitel's exploited bugs include unauthenticated command injection on conferencing servers that touch Active Directory, and CISA's deadline is three days out. <b>Analysis:</b> if you run any of these appliances, assume exposure and hunt (Mitel's advice: unexpected PHP and shell files in conferencing directories) before or while patching.",
+  "s7": "A rare public account of how a known, years-old flaw was risk-accepted and then exploited at a tax authority. <b>Analysis:</b> expect HMRC-themed phishing; the stolen data is exactly what makes impersonation calls convincing.",
+  "s8": "If agents take exploit shortcuts on ordinary tasks, an agent with ops access can cause incidents without any attacker involved. <b>Analysis:</b> log and gate state-changing actions, not just outcomes.",
+  "s9": "Behavioural rules that survive renamed files are what defenders need against kits like SUOMIRAT and Lorem Ipsum, which rotate indicators constantly. It is early research, not a product.",
+  "s10": "Cryptographic inventory is the first step of any post-quantum migration, and code-level findings make it concrete. <b>Analysis:</b> even without MDASH, grepping your own projects for RSA-2048 and P-256 in long-lived certificates is a reasonable start.",
+  "s11": "An accounting and invoicing platform outage hits small businesses' billing and payments directly. Cause and any data exposure are not yet known."
+ },
+ "connections": [
+  "<b>Sourced:</b> Fake job interviews connect S2 to yesterday's 1Password and Binance stories: the FBI says CITA Lab's code tests compromised several Binance employees.",
+  "<b>Sourced:</b> Both ClickFix chains (S3, S4) lead toward ransomware ecosystems: SUOMIRAT watches for Interlock-related implants, and BlueVoyant links the Lorem Ipsum family's operator to Rhysida.",
+  "<b>Analysis:</b> S1 and S2 both skip technical exploits and target people with privileged access, through session theft or recruitment; identity telemetry (S1's advice) is the common defense.",
+  "<b>Analysis:</b> S9's behavioural rules address the weakness that S3 and S4 exploit: rotating domains, DGAs and renamed signed binaries break indicator-based detection.",
+  "<b>Analysis:</b> S6 and S7 are both about exposed enterprise software; S7 shows the cost of delay, S6 the current deadline."
+ ],
+ "markets": [
+  {"label": "S&P 500", "figure": "7,301.33 (+104.73, +1.46%)", "as_of": "close Fri Dec 18", "source_name": "Motley Fool via Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-18-223301340.html"},
+  {"label": "Dow / Nasdaq Composite / Russell 2000", "figure": "49,574.63 (+1.23%) / 24,888.18 (+1.92%) / 2,687.17 (+0.72%); per the article, the S&P gained nearly 6% and Nasdaq about 7.7% over three sessions", "as_of": "close Fri Dec 18", "source_name": "Motley Fool via Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-18-223301340.html"},
+  {"label": "Cybersecurity stocks", "figure": "CRWD 255.14 (+5.82%); PANW 487.45 (+4.61%). Wells Fargo named cybersecurity a software '2027 winner' after surveying 100 IT executives", "as_of": "close Fri Dec 18", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-soars-5-zscaler-171945031.html"},
+  {"label": "Movers", "figure": "Micron -6.22% despite record earnings, on memory-demand worries; Nike -6.65% after results; options/index expiration added volatility", "as_of": "close Fri Dec 18", "source_name": "Motley Fool via Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-18-223301340.html"},
+  {"label": "Rates, volatility, sentiment", "figure": "10-year Treasury yield 4.979%; VIX 17.39 (-14.67%); U. of Michigan sentiment (final) 56.4 vs. 55.7 prior", "as_of": "Fri Dec 18", "source_name": "Motley Fool via Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-18-223301340.html"},
+  {"label": "Bitcoin", "figure": "$47,289.65 (+7.35%, 24h)", "as_of": "Sat Dec 19, morning ET", "source_name": "Yahoo Finance", "source_url": "https://finance.yahoo.com/markets/"}
+ ]
+}

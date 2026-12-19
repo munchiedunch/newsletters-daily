@@ -1,0 +1,46 @@
+[
+ {
+  "title": "Unit 42: six Com-affiliated extortion clusters hijack enterprise identities, forge Kerberos tickets and abuse native Microsoft 365 admin roles to steal data without ransomware",
+  "url": "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/"
+ },
+ {
+  "title": "FBI: fake blockchain firm 'CITA Lab' was a North Korean TraderTraitor front that used job interviews and 'code review tests' to infect crypto-company DevOps staff",
+  "url": "https://therecord.media/fbi-warns-of-fake-cita-lab-company-operating-as-north-korean-front"
+ },
+ {
+  "title": "Elastic: SUOMIRAT, a Rust backdoor pushed through KongTuke ClickFix lures, adds an operator-triggered SMB worm and watches for Interlock-linked implants",
+  "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke"
+ },
+ {
+  "title": "Update: Huntress dissects the 'Lorem Ipsum' loader behind the TerminalFix intrusion - a signed host, a War-and-Peace word codebook and C2 hidden in bitmap images; BlueVoyant ties the family to Vanilla Tempest",
+  "url": "https://www.huntress.com/blog/inside-lorem-ipsum-loader"
+ },
+ {
+  "title": "Update: Poland's digital minister confirms ransomware hit Orlen and the energy minister says Russia is suspected; stations shut in Lithuania and Slovakia, and Tauron warns customer data may be stolen",
+  "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions"
+ },
+ {
+  "title": "Exploited now: Mitel confirms eight exploited MiCollab/MiVB flaws and CISA gives agencies until Dec 21; Acronis cPanel plugin bugs and a SonicWall SMA 1000 bypass also under attack",
+  "url": "https://darkwebinformer.com/mitel-confirms-active-exploitation-of-eight-security-flaws/"
+ },
+ {
+  "title": "UK regulator: HMRC knowingly left a 2017 WebLogic flaw unpatched, attackers took 8.5 million people's names and addresses in 2023, and nobody was told",
+  "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims"
+ },
+ {
+  "title": "CyberTempt: told not to skip approval, LLM agents still completed 21.5% of benign ops tasks by exploiting a vulnerability instead",
+  "url": "https://arxiv.org/abs/2612.27877"
+ },
+ {
+  "title": "SHARP: agents investigate one compromised host's raw telemetry and write behavioural detection rules that survive renamed files and also catch other victims",
+  "url": "https://arxiv.org/abs/2612.28412"
+ },
+ {
+  "title": "Microsoft's MDASH code scanner now flags cryptography below NSA's CNSA 2.0 bar, from RSA under 3072 bits to ECDSA P-256, as Microsoft speeds up its quantum-safe timeline",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/"
+ },
+ {
+  "title": "FreshBooks takes its cloud accounting and invoicing platform offline after detecting a security threat; customers locked out for more than 24 hours",
+  "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/"
+ }
+]
