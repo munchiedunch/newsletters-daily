@@ -1,0 +1,65 @@
+{
+ "top_line": "A quiet weekend, and the lead is a lure aimed at developers: fake 'fixes' posted under GitHub bug reports for OpenAI Codex, Claude Code and 40-plus other projects tell users to paste a PowerShell one-liner that installs a loader. Five fake Meta Muse apps got through App Store review and then stole Facebook sessions in a way 2FA does not stop. Konami and Quest Diagnostics confirmed breaches covering up to 2.24 million store accounts and about 2.45 million patients.",
+ "notices": [
+  {
+   "level": "warn",
+   "text": "Slow weekend: six items, no padding. Not reachable this run (blocked or outside the network allow-list): SecurityWeek article pages, The Block, Kitco, Krebs, Project Zero, SpecterOps, Sekoia, Help Net Security and the arXiv RSS feed (the arXiv API worked but had no submissions since Dec 17, already covered). Weekend DeFi exploits reported by The Block (Panoptic, EVAA) and a reported Bank of Maharashtra fraud incident were left out because no reachable source confirmed the details. Google Project Zero's analysis of Linux kernel flaw CVE-2026-98432 was left out under the exploited-only rule (no in-the-wild use reported), but homelab Linux hosts should get the patched kernel and reboot."
+  },
+  {
+   "level": "info",
+   "text": "Sunday issue: Friday Dec 18's US close was in yesterday's issue, so the market rows below give the year-to-date picture, the week ahead and weekend crypto prices."
+  }
+ ],
+ "why": {
+  "s1": "It goes after developers and AI-tool users where they look for help, and at least one victim ran the command. <b>Analysis:</b> treat any issue reply that says 'paste this into PowerShell' as hostile. Defenders can alert on powershell.exe spawning from a terminal with iex/irm and a web fetch, and on unsigned binaries named after Sysinternals tools running from user directories.",
+  "s2": "Session theft gets around 2FA, and hijacked ad accounts come with budgets attached. <b>Analysis:</b> if you run Facebook Pages or ads, review active sessions and Business Manager admins; log in to Meta only through its own app or site, never through a third-party app's login screen.",
+  "s3": "Two decades of names, addresses and phone numbers is the raw material for convincing impersonation. <b>Analysis:</b> it is another Japanese games-company breach after Capcom and SEGA, but nothing links them.",
+  "s4": "The filing confirms what October's disclosure left open: SSNs and test results for about 2.45 million people. Quest says it does not expect a material financial impact and filed under Item 8.01, not 1.05. <b>Analysis:</b> lab and health-insurance identifiers are well suited to medical-identity fraud; affected people should watch insurer explanation-of-benefits statements.",
+  "s5": "It shows that a password manager's convenience features can leak data to any page you visit, without touching the vault itself. <b>Analysis:</b> 1Password users can close the remaining email leak with the new setting that turns off email/username matching in suggestions; the broader lesson is to update password-manager extensions promptly.",
+  "s6": "A practitioner's year in review: what actually got hit is RMM tooling, edge devices, identities and vendors. <b>Analysis:</b> for a homelab or small business, that maps to a short checklist: lock down remote-management tools, patch edge devices and keep hunting after patching, and audit app credentials and third-party integrations."
+ },
+ "connections": [
+  "<b>Sourced:</b> S1 and S2 both get the victim to do the work: paste a command (S1) or complete a real login (S2). In S2, that is why 2FA did not help: the session is captured after a genuine sign-in.",
+  "<b>Analysis:</b> S1 continues the paste-a-command pattern from this week's ClickFix stories (SUOMIRAT, Lorem Ipsum loader), moved from fake CAPTCHA pages into GitHub issue threads.",
+  "<b>Analysis:</b> S3 and S4 both leave customers exposed to follow-on phishing. Konami warns about it directly; Quest's exposed SSNs and insurance IDs raise the stakes.",
+  "<b>Analysis:</b> S6's warning about identity attacks through legacy flows and trusted apps is the same class of attack as S2's session theft.",
+  "<b>Analysis:</b> S5 and S2 both target the user's logged-in browser: S5 reads autofill data, S2 captures a live session."
+ ],
+ "markets": [
+  {
+   "label": "S&P 500 context",
+   "figure": "Up 6.7% year to date; more than 6% below its Oct 6 record; on pace for a fourth straight monthly decline (first such year-end streak since 1941, per Reuters); +3%+ Thursday and +1.5% Friday",
+   "as_of": "Fri Dec 18, 4:43 PM ET",
+   "source_name": "Reuters via Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/inflation-data-headlines-holiday-shortened-100314929.html"
+  },
+  {
+   "label": "Fed",
+   "figure": "This month's quarter-point hike was the second of 2026; markets price about two more hikes in 2027 (LSEG data)",
+   "as_of": "Fri Dec 18",
+   "source_name": "Reuters via Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/economy/policy/articles/inflation-data-headlines-holiday-shortened-100314929.html"
+  },
+  {
+   "label": "Week ahead",
+   "figure": "Wed Dec 23: November PCE (Reuters poll: core +3.3% y/y), final Q3 GDP and durable goods at 8:30 a.m. ET; consumer confidence earlier in the week; NYSE closed Fri Dec 25",
+   "as_of": "published Dec 18",
+   "source_name": "CNBC",
+   "source_url": "https://www.cnbc.com/2026/12/18/stock-market-week-ahead-santa-claus-rally-christmas-2026.html"
+  },
+  {
+   "label": "Rates and volatility",
+   "figure": "10-year Treasury yield 4.979%; VIX back below 20 after topping 30 in recent weeks",
+   "as_of": "published Dec 18",
+   "source_name": "CNBC",
+   "source_url": "https://www.cnbc.com/2026/12/18/stock-market-week-ahead-santa-claus-rally-christmas-2026.html"
+  },
+  {
+   "label": "Crypto (weekend)",
+   "figure": "Bitcoin $47,090.03 (-0.37%); Ether $1,568.14 (+0.39%)",
+   "as_of": "Sun Dec 20, ~13:00 UTC (page change %; window not stated)",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/crypto/all/"
+  }
+ ]
+}

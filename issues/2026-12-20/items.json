@@ -1,0 +1,26 @@
+[
+ {
+  "title": "Fake 'fixes' posted under GitHub bug reports for OpenAI Codex, Claude Code and other projects tell users to paste a PowerShell one-liner that installs a loader",
+  "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/"
+ },
+ {
+  "title": "Five fake 'Meta Muse' AI apps passed App Store review, then switched to a Facebook login that hands the live session to operators, bypassing 2FA",
+  "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html"
+ },
+ {
+  "title": "Konami says hackers reached its Japanese web store's data back to 2003: up to 2.24 million registration records and 6 million shipping records",
+  "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/"
+ },
+ {
+  "title": "Quest Diagnostics tells the SEC it is notifying about 2.45 million people whose data, possibly including Social Security numbers and test results, was taken from its Quanum LSM system",
+  "url": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/ss7181133_8k.htm"
+ },
+ {
+  "title": "Research: a web page can read names, card digits and email addresses from 1Password's autofill menu by watching it shrink as it types guesses; email leakage remains on default settings",
+  "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/"
+ },
+ {
+  "title": "Huntress's 2026 Rapid Response recap: RMM/MSP toolchains, edge bugs, identity attacks and vendor breaches, and why a vendor patch does not end an investigation",
+  "url": "https://www.huntress.com/blog/2026-rapid-response-rewind"
+ }
+]

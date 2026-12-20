@@ -1,0 +1,455 @@
+{
+ "date": "2026-12-20",
+ "stories": [
+  {
+   "id": "s1",
+   "category": "threat-intel",
+   "update": false,
+   "short": "Fake fixes in GitHub issues",
+   "title": "Fake 'fixes' posted under GitHub bug reports for OpenAI Codex, Claude Code and other projects tell users to paste a PowerShell one-liner that installs a loader",
+   "summary": "BleepingComputer reports that threat actors are replying to GitHub bug reports with fake fixes tailored to each issue: the reply claims to have hit the same bug, invents a root cause that reuses the report's error strings and version numbers, says the fix worked and tells the user to paste a one-line PowerShell command. A researcher who asked not to be named counted 50 malicious comments from 36 accounts across 45 repositories; BleepingComputer reviewed comments on Codex, Claude Code, Bambu Studio and v2rayN (123,000+ stars), all pointing to the same domain, and a fifth on Audacity that maintainers deleted. Replies sometimes arrive within minutes; on v2rayN an English reply correctly referenced a Chinese-language report. The researcher says the personalisation suggests AI-generated comments, which is unconfirmed. The command assembles the domain syslog[.]sbs from fragments (split differently in each comment, likely to evade filters) and runs its content in memory; per ThreatFox the domain answers only PowerShell user agents and serves a base64/XOR-encoded loader that pulls a ZIP from 135.126.63[.]96 containing runtime.exe, posing as Sysinternals WinObj. ThreatFox classes it as an 'Unknown Loader'; the final payload is not yet known. On the Claude Code issue the reporter appears to have run it; the comments there were hidden as abuse and the thread locked, while comments on Codex, v2rayN and Bambu Studio remained visible at writing. Seven VirusTotal vendors flagged the domain. Advice: anyone who ran such a command should treat the device as compromised and rotate credentials and tokens from a clean machine.",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "category": "threat-intel",
+   "update": false,
+   "short": "Fake Meta Muse apps on App Store",
+   "title": "Five fake 'Meta Muse' AI apps passed App Store review, then switched to a Facebook login that hands the live session to operators, bypassing 2FA",
+   "summary": "The Hacker News reports that researcher Hussein Saleh (findings published Dec 17) documented five iOS apps posing as Meta's Muse AI agent or ad tools: Muse Agent - Advertisers (com.elinorfairmont.museagentchatads), Agen AI – Profit Tracker (com.dragon.agenprofit), Business Manager Pilot AI (com.businesspopup.pilot), Muse: AI Agent - AI Assistant (com.muse.companion) and Muse Ai Prompt Helper: Agent (com.nine.mice.assistant). After approval, a remote server switched each app to show a Meta login screen, loading a Facebook login kit from support-url.fly.dev in an in-app browser; when the victim signed in, the app captured the session and sent it to the operator. Because the session follows a genuine login, the attacker needs neither password nor 2FA, so a password change alone may not be enough. Access reaches Pages, ad accounts and their budgets, and linked Instagram and WhatsApp accounts through Accounts Center. The apps share a backend Saleh describes as an industrial phishing service where operators register an app by bundle ID and activate a hosted screen from a dashboard; its admin interface is in Vietnamese and Vietnamese seller names appear across related apps, which Saleh suggests points to Vietnamese origins (not a confirmed attribution). The apps have been removed. Advice: uninstall them, sign out of other sessions from a trusted device and change the password.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "category": "threat-intel",
+   "update": false,
+   "short": "Konami Style breach",
+   "title": "Konami says hackers reached its Japanese web store's data back to 2003: up to 2.24 million registration records and 6 million shipping records",
+   "summary": "Konami disclosed unauthorized access to systems behind Konami Style, its Japan-only online store, BleepingComputer reports. Up to 2.24 million customer registration records and up to 6 million shipping transaction records (names, phone numbers, addresses) from July 24, 2003 to December 16, 2026 may have leaked, along with purchase history; the attacker may also have obtained already-sold digital game codes for some games and DLC. Konami says passwords were not in the exposed registration data and no credit card data leaked. It blocked the attackers, suspended the service, reported to Japan's Personal Information Protection Commission and will email affected customers; it warns against unsolicited messages impersonating the company. No attacker is identified and no ransomware group had claimed the attack at writing. BleepingComputer notes Capcom (11.7 million CAPCOM ID accounts, October) and SEGA (2.2 million newsletter emails via a third party, November) breaches. Automaton cites Konami's notice dated Dec 17 and says the cause and method are under investigation.",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/"
+    },
+    {
+     "name": "Automaton",
+     "url": "https://automaton-media.com/en/news/konami-reports-security-breach-at-japan-online-store-with-2-24-million-accounts-potentially-affected-alongside-digital-game-codes/"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "category": "cyber-finance",
+   "update": false,
+   "short": "Quest 8-K: 2.45M patients",
+   "title": "Quest Diagnostics tells the SEC it is notifying about 2.45 million people whose data, possibly including Social Security numbers and test results, was taken from its Quanum LSM system",
+   "summary": "In a Form 8-K (Item 8.01, signed Dec 18), Quest Diagnostics says that on October 21, 2026 it learned of unauthorized access to its Quanum Lab Services Manager (LSM) system, which some clients use to order tests and look up results, and has now determined the party responsible obtained patient information. Depending on the person this may include name, contact details, gender, date of birth and/or Social Security number, test information (tests ordered, diagnosis codes, results) and health-plan name or group/member IDs. Quest is notifying approximately 2.45 million individuals by mail, posting substitute notice, notifying regulators and offering Kroll identity monitoring. It says it has insurance for certain liabilities and costs, that the incident has not materially disrupted operations, and that it does not currently believe it will have a material impact on its business, results or financial condition. It filed under Item 8.01 (other events), not Item 1.05 (material cybersecurity incidents). BleepingComputer reports Quest serves one in three U.S. adults a year and earns more than $11 billion in annual revenue.",
+   "sources": [
+    {
+     "name": "SEC Form 8-K (Quest Diagnostics)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/ss7181133_8k.htm"
+    },
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "category": "research",
+   "update": false,
+   "short": "1Password autofill side-channel",
+   "title": "Research: a web page can read names, card digits and email addresses from 1Password's autofill menu by watching it shrink as it types guesses; email leakage remains on default settings",
+   "summary": "Oren Yomtov of offensive-security platform Terra reported to 1Password via HackerOne in October that the Chromium extension leaked users' names, email addresses and the first and last four digits of saved cards, BleepingComputer reports. Web pages cannot read the autofill menu (it sits in a closed shadow DOM) but can measure its height as it filters suggestions: the page types a guess and checks whether the menu is still shown, rebuilding a value one character at a time, in 15-30 seconds per the researcher. The work builds on Marek Tóth's DEF CON 33 techniques. 1Password fixed the card-digit leak in 8.12.48.25 and the name leak in 8.12.50.20 (Dec 15), which also adds an optional setting to stop matching emails and usernames in suggestions; Yomtov says email addresses still leak by default. BleepingComputer could not reproduce a leak in its own tests on Chrome and Edge. 1Password had not commented. Mitigation from the researcher: turn off showing emails and usernames in autofill suggestions.",
+   "sources": [
+    {
+     "name": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "category": "defense",
+   "update": false,
+   "short": "Huntress 2026 rapid-response recap",
+   "title": "Huntress's 2026 Rapid Response recap: RMM/MSP toolchains, edge bugs, identity attacks and vendor breaches, and why a vendor patch does not end an investigation",
+   "summary": "Huntress's year-end 'Rapid Response Rewind' (Dec 18) names 17 incidents it responded to in four groups: RMM and MSP toolchains (Bomgar, N-central, a ScreenConnect VBS worm, Able2Shell, SCKit); edge and server bugs (SolarWinds Web Help Desk, SonicWall SMA, PaperCut, AhsayCBS, and php2shell, where it saw no exploitation); identity at scale (a Railway device-code phishing campaign, FortiBleed, LSHIY password spraying, a SkyKick/ConnectWise application credential); and supply chain and vendors (Axios npm compromise, Canvas/Instructure and Klue breaches). It says it also launched a NemesIIS response the day after recording. Lessons it draws: a vendor patch does not necessarily end an investigation, incidents often land on holidays and weekends, and smaller events get a lighter 'RR-lite' process. Its 2027 predictions: more visible, high-volume AI-assisted intrusions, continued MSP-toolchain targeting, and more identity attacks through legacy flows and trusted applications.",
+   "sources": [
+    {
+     "name": "Huntress",
+     "url": "https://www.huntress.com/blog/2026-rapid-response-rewind"
+    }
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "name": "GitHub issue comments",
+   "type": "tool"
+  },
+  {
+   "id": "e2",
+   "name": "Claude Code / OpenAI Codex repos",
+   "type": "tool"
+  },
+  {
+   "id": "e3",
+   "name": "Pasted PowerShell one-liner",
+   "type": "technique"
+  },
+  {
+   "id": "e4",
+   "name": "'Unknown Loader' (runtime.exe posing as WinObj)",
+   "type": "malware"
+  },
+  {
+   "id": "e5",
+   "name": "Developers / open-source users",
+   "type": "sector"
+  },
+  {
+   "id": "e6",
+   "name": "Apple App Store",
+   "type": "company"
+  },
+  {
+   "id": "e7",
+   "name": "Meta (Facebook, Instagram, WhatsApp)",
+   "type": "company"
+  },
+  {
+   "id": "e8",
+   "name": "Session theft (2FA bypass)",
+   "type": "technique"
+  },
+  {
+   "id": "e9",
+   "name": "Phishing-as-a-service backend",
+   "type": "tool"
+  },
+  {
+   "id": "e10",
+   "name": "Konami",
+   "type": "company"
+  },
+  {
+   "id": "e11",
+   "name": "Japan",
+   "type": "region"
+  },
+  {
+   "id": "e12",
+   "name": "Japan PPC",
+   "type": "regulator"
+  },
+  {
+   "id": "e13",
+   "name": "Customer data leak / follow-on phishing",
+   "type": "technique"
+  },
+  {
+   "id": "e14",
+   "name": "Quest Diagnostics",
+   "type": "company"
+  },
+  {
+   "id": "e15",
+   "name": "SEC Form 8-K",
+   "type": "regulator"
+  },
+  {
+   "id": "e16",
+   "name": "Healthcare",
+   "type": "sector"
+  },
+  {
+   "id": "e17",
+   "name": "1Password",
+   "type": "company"
+  },
+  {
+   "id": "e18",
+   "name": "Autofill-menu side-channel",
+   "type": "research-topic"
+  },
+  {
+   "id": "e19",
+   "name": "Huntress",
+   "type": "company"
+  },
+  {
+   "id": "e20",
+   "name": "RMM / MSP toolchains",
+   "type": "sector"
+  },
+  {
+   "id": "e21",
+   "name": "Identity attacks (legacy flows, trusted apps)",
+   "type": "technique"
+  },
+  {
+   "id": "e22",
+   "name": "AI-generated lures",
+   "type": "research-topic"
+  },
+  {
+   "id": "e23",
+   "name": "Advertisers (Pages, ad accounts, budgets)",
+   "type": "sector"
+  }
+ ],
+ "edges": [
+  {
+   "source": "s1",
+   "target": "e1",
+   "relation": "abuses",
+   "evidence": "s1: malicious replies posted under GitHub bug reports",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e2",
+   "relation": "targets issues in",
+   "evidence": "s1: comments reviewed on Codex and Claude Code issues, among 45 repos",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e3",
+   "relation": "lures users into",
+   "evidence": "s1: each comment says to open PowerShell and paste a one-line command",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e4",
+   "relation": "delivers",
+   "evidence": "s1: ThreatFox: loader fetches a ZIP with runtime.exe posing as WinObj",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e5",
+   "relation": "targets",
+   "evidence": "s1: also Bambu Studio, v2rayN, Audacity - not only AI coding tools",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e22",
+   "relation": "may use",
+   "evidence": "s1: researcher says personalisation suggests AI-generated comments (unconfirmed)",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e6",
+   "relation": "slipped past review on",
+   "evidence": "s2: five apps passed Apple review, then switched behaviour remotely",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e7",
+   "relation": "impersonates",
+   "evidence": "s2: apps posed as Meta's Muse agent and showed a Meta login",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e8",
+   "relation": "steals sessions to bypass 2FA",
+   "evidence": "s2: session captured after a genuine login, no password or 2FA needed",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e9",
+   "relation": "runs on",
+   "evidence": "s2: shared backend described by Saleh as an industrial phishing service",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e23",
+   "relation": "gives access to",
+   "evidence": "s2: Pages, ad accounts and their budgets",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e10",
+   "relation": "victim",
+   "evidence": "s3: Konami Style store breach",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e11",
+   "relation": "region",
+   "evidence": "s3: Japan-only store",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e12",
+   "relation": "reported to",
+   "evidence": "s3: Konami reported to Japan's Personal Information Protection Commission",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e13",
+   "relation": "warns of",
+   "evidence": "s3: Konami warns customers about impersonating messages",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e14",
+   "relation": "victim",
+   "evidence": "s4: Quanum LSM breach",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e15",
+   "relation": "disclosed in",
+   "evidence": "s4: Form 8-K Item 8.01, signed Dec 18",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e16",
+   "relation": "sector",
+   "evidence": "s4: clinical laboratory patient data",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e13",
+   "relation": "creates risk of",
+   "evidence": "s4: SSNs, test results and insurance IDs among exposed data; Kroll monitoring offered",
+   "kind": "analysis"
+  },
+  {
+   "source": "s5",
+   "target": "e17",
+   "relation": "finds flaw in",
+   "evidence": "s5: 1Password Chromium extension autofill menu",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e18",
+   "relation": "demonstrates",
+   "evidence": "s5: menu height reveals whether a guessed prefix matches saved data",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e19",
+   "relation": "published by",
+   "evidence": "s6: Huntress year-end recap",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e20",
+   "relation": "highlights",
+   "evidence": "s6: five RMM/MSP toolchain incidents",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e21",
+   "relation": "highlights",
+   "evidence": "s6: four identity-at-scale incidents; prediction of more legacy-flow attacks",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "s2",
+   "relation": "both abuse trusted distribution venues",
+   "evidence": "s1/s2: GitHub issues and the App Store lend credibility to the lure",
+   "kind": "analysis"
+  },
+  {
+   "source": "e3",
+   "target": "e8",
+   "relation": "both defeat controls by getting the user to act",
+   "evidence": "s1/s2: user runs the command or completes the login themselves",
+   "kind": "analysis"
+  },
+  {
+   "source": "s3",
+   "target": "s4",
+   "relation": "large customer-data breaches disclosed this week",
+   "evidence": "s3/s4: 2.24M (Konami) and 2.45M (Quest) records",
+   "kind": "analysis"
+  },
+  {
+   "source": "s5",
+   "target": "e8",
+   "relation": "another route to user data from a logged-in browser",
+   "evidence": "s5/s2: both turn the user's own authenticated session or vault against them",
+   "kind": "analysis"
+  },
+  {
+   "source": "s6",
+   "target": "s1",
+   "relation": "recap's lesson applies: patching/removal is not the end",
+   "evidence": "s6/s1: removed comments still leave compromised machines needing credential rotation",
+   "kind": "analysis"
+  },
+  {
+   "source": "s2",
+   "target": "e21",
+   "relation": "is an example of the identity trend in",
+   "evidence": "s2 vs s6: session theft via a trusted-looking app fits the identity attacks Huntress predicts",
+   "kind": "analysis"
+  }
+ ],
+ "storylines": [
+  {
+   "id": "t1",
+   "name": "Lures in trusted places",
+   "story_ids": [
+    "s1",
+    "s2"
+   ],
+   "summary": "Fake fixes under GitHub bug reports and fake Meta apps in the App Store: attackers borrow the credibility of the venue and get the victim to run the command or complete the login."
+  },
+  {
+   "id": "t2",
+   "name": "Customer data at scale",
+   "story_ids": [
+    "s3",
+    "s4"
+   ],
+   "summary": "Konami (up to 2.24M registration records back to 2003) and Quest (about 2.45M patients) confirm the scope of breaches; expect follow-on phishing."
+  },
+  {
+   "id": "t3",
+   "name": "Defenders' year-end checks",
+   "story_ids": [
+    "s5",
+    "s6"
+   ],
+   "summary": "A password-manager side-channel with a one-setting mitigation, and Huntress's lessons from a year of rapid response."
+  }
+ ]
+}
