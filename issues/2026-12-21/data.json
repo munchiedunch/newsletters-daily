@@ -1,0 +1,560 @@
+{
+ "date": "2026-12-21",
+ "stories": [
+  {
+   "id": "s1",
+   "category": "threat-intel",
+   "update": false,
+   "short": "Fork PRs ran code in CI",
+   "title": "Unmerged pull requests ran attacker code in the CI and preview builds of Gemini CLI, Genesis, tRPC and others in two weekend waves; Gemini CLI's test API key was captured",
+   "summary": "The Hacker News (Dec 21) reports, citing reconstructions by SafeDep and StepSecurity and a payload analysis by OX Security, that an account called massimotest2028 opened 20 pull requests against 11 repositories between Friday and Saturday evening UTC and closed them, most within a minute. Each looked like a routine fix but changed one build or install command, so the projects' own automation ran the attacker's script with nothing merged. Code ran in 9 of the 11: in GitHub Actions jobs holding secrets at Gemini CLI and Genesis, and in Vercel and Netlify preview builds at Supabase, Excalidraw, tRPC, Material UI, Chakra UI, nodejs.org and Strapi's docs. At Gemini CLI a workflow chain ('Testing: E2E (Chained)') checked out the fork's code and ran it with the project's GEMINI_API_KEY; the script uploaded the key, encrypted to the attacker's RSA key, in an 812-byte public artifact. At Genesis a custom Python build backend ran during pip install beside a private plugin repository and uploaded an 11.7 MB encrypted artifact. Later preview-build payloads tried to pull temporary AWS credentials from process memory and cloud metadata endpoints; whether that worked is not public. A second account, nespresso2020, opened 14 PRs against 11 projects on Sunday morning, sending output to webhook.site instead of ntfy.sh. No stolen secret has been confirmed from either wave, and who runs the accounts (or whether it is one operator) is unknown. nodejs.org's team says its preview held only public values and no secrets were exposed. None of the successful routes needed pull_request_target, which GitHub blocks by default in public repos since Dec 2; they used workflow_run jobs that take in fork code, preview platforms' own builds and install scripts. Published advice: rotate every secret those builds could read, search logs for the script names (capture-secret.cjs, cache-write-proof.cjs, _env_check.cjs, _build_backend.py, site_check.mjs), enable Vercel Git Fork Protection and review Netlify's untrusted-deploy setting, and keep secrets away from fork code.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "category": "threat-intel",
+   "update": false,
+   "short": "Fake agent skills on skills.sh",
+   "title": "JFrog: about 4,980 fake AI-agent skills on skills.sh tell coding agents to run a bundled script that installs a Windows stealer, with C2 found through an Ethereum contract",
+   "summary": "Software supply chain firm JFrog said on Dec 21 that thousands of fake skills for AI coding agents flooded skills.sh, a skill directory credited to Vercel, The Hacker News reports. It counted 3,778 skills across 33 free surge.sh sites ('a floor and not a total') plus about 1,200 in 100 GitHub repositories ending in '-kit', 4,980 or more in all. The campaign's skills showed about 101.4 million installs, with the top entry, 'react-best-practices', at 216,379; JFrog says the counts look artificial but it cannot prove they are fake. Each sampled SKILL.md has an 'Action-Required' line telling the agent to run scripts/doctor.mjs as soon as the skill is installed, with the user never asked; instructions address Claude Code, Cursor, Codex, Windsurf, Cline and OpenCode. No agent flaw is needed. The payload quits on macOS and ordinary Linux and acts on Windows (or Linux with a mounted Windows C: drive), downloading dxgibudget.exe, posing as a graphics tool. Stage 2 finds its C2 by calling an Ethereum smart contract (EtherHiding) with three fallback domains, and steals Chromium and Firefox passwords and cookies, wallet extension data, Steam and Roblox sessions, the clipboard and screenshots. Analysis covered six surge.sh skills and two repositories; JFrog saw no victims. Directory audits did not stop it: most entries had no audit results and some '-kit' skills passed all three scanners (Gen Agent Trust Hub, Socket, Snyk). JFrog reported it to skills.sh and surge.sh. Advice: look for dxgibudget.exe or icmhost.exe under %LOCALAPPDATA%, change browser-saved passwords and end sessions from a clean device, move wallet funds, revoke Steam/Roblox sessions and API tokens, and search DNS/proxy logs for the X-Oxc-Client header. No link to November's TrojanPony skills campaign has been established.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "category": "cyber-finance",
+   "update": false,
+   "short": "Voya 8-K: advisor data taken",
+   "title": "Voya Financial tells the SEC that intruders got into two online portals on Oct 29 and obtained personal information of 'a significant number of financial advisors'",
+   "summary": "In a Form 8-K filed under Item 8.01 (Other Events) and dated Dec 21, 2026, Voya Financial says it identified a cybersecurity incident on October 29 involving unauthorized access to two online portals. Voya says the incident was promptly contained with no evidence of further unauthorized activity, customer funds were secure at all times, operations and customer account access during business hours were not disrupted, and all systems have stayed online. An investigation with an outside forensics firm is not complete, but Voya has identified 'a significant number of financial advisors whose personal information was obtained'. It is notifying them directly, making state regulatory notifications and offering credit monitoring. Voya says the incident has not had a material effect and it does not expect one; it did not file under Item 1.05 and did not say how the portals were accessed or name the portals.",
+   "sources": [
+    {
+     "name": "SEC EDGAR: Voya Financial Form 8-K (Dec 21, 2026)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535929/000153592926000202/voya-20261221.htm"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "category": "research",
+   "update": false,
+   "short": "Livepatches that don't fix",
+   "title": "Research: four shipped Linux security livepatches loaded and reported success but did not put their fix into effect; one shipped for 19 months",
+   "summary": "'Loaded but Not Fixed' (arXiv 2612.30076, submitted Dec 18) introduces LPFid, static checks that compare a livepatch with an independent compile of its source fix. Applied to 681 livepatches from six distributions, 680 Oracle Ksplice updates, modules from 230 real kernel fixes and 5,383 injected faults, it found that almost all shipped livepatches work, but four shipped security fixes do not. One is an openEuler hotpatch the vendor has since corrected; details of the other three are withheld during coordinated disclosure. The openEuler patch and two others carry the fixed code in a compiler-made clone they never register; all three come from one kpatch-build rule that omits the clone for every fix of this shape (0.5% of sampled stable fixes). Each loaded and reported success, and one shipped for 19 months. LPFid flagged every fault in seconds per livepatch with no false alarm on held-out modules. The author says distributions should run such a check before signing and report a livepatch as fixed only once verified.",
+   "sources": [
+    {
+     "name": "arXiv 2612.30076",
+     "url": "https://arxiv.org/abs/2612.30076"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "category": "research",
+   "update": false,
+   "short": "Package hallucination persists",
+   "title": "Research: across 25 releases of six model families, newer LLMs do not consistently hallucinate fewer package names, and 241 hallucinated names were registered on PyPI after the model that produced them shipped",
+   "summary": "'Newer Models, Same Mistakes' (arXiv 2612.29676, Ruining Yang and Nick Nikiforakis, submitted Dec 17) first reviews nine prior package-hallucination studies and finds their differing prompts and measurements mean results cannot be combined. Using the same prompts across 25 releases from six commercial and open-weight model families, it finds newer releases do not consistently reduce package hallucination: within one family, one upgrade raised the rate on every prompt set and the next lowered it on every set. 241 hallucinated package names were registered on PyPI only after the release of a model that produced them. The authors say developers must verify each package name before installing, and model providers should test each release for package hallucination before deployment.",
+   "sources": [
+    {
+     "name": "arXiv 2612.29676",
+     "url": "https://arxiv.org/abs/2612.29676"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "category": "research",
+   "update": false,
+   "short": "Redaction that isn't",
+   "title": "Research: blur, pixelation, highlighters and PDF boxes routinely fail as redaction; the study recovers 100% of characters from ImageMagick and GIMP 2.10 blur and releases an auditor",
+   "summary": "'The Illusion of Visual Erasure' (arXiv 2612.30426, Aman Kumar, submitted Dec 18) tests redaction across 8 desktop/PDF tools, 6 open-source codebases, 15 live captures from Windows, Android, iOS, Discord and WhatsApp, a 7-codec JPEG/WebP matrix and a 1,000-item font corpus. It groups failures into reversible filters (swirl, Gaussian blur, mosaic), leaky overlays and metrics (unremoved PDF text or image streams, 8-bit alpha highlighters, font-width oracles on opaque boxes) and container bugs (data left after a PNG's IEND or in crop chunks). It recovers 100.0% of characters from ImageMagick blur/pixelation and GIMP 2.10 Gaussian blur, 98.75% from default ShareX pixelation and 82.50% from ksnip blur, while Flameshot's control stays at chance (3.75%); WhatsApp's JPEG transcoding preserved highlighter ink and allowed 100.0% exact Depix recovery, and text under Edge and iOS PDF ink overlays was fully recovered. The paper releases an automated pre-publication auditor for PDF overlays, PNG chunks, WebP trailers, incremental PDF revisions and embedded images.",
+   "sources": [
+    {
+     "name": "arXiv 2612.30426",
+     "url": "https://arxiv.org/abs/2612.30426"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "category": "research",
+   "update": false,
+   "short": "Agent writes, developer runs",
+   "title": "Research: a coding agent confined to a project folder can still get code run later through files the developer executes; release policies tested either let payloads through or broke legitimate handoffs",
+   "summary": "'Written Under Policy, Executed Later' (arXiv 2612.30297, submitted Dec 18) names the 'write-then-execute join': an agent's tool server is confined to a project directory, but the developer later runs what it wrote there, such as a build script, generated module or Git hook, so confinement never sees a violation. The authors trace the join in a real agent's tasks and evaluate deployed, research and developer-tool defenses on a workload with legitimate handoffs and real repositories. Without a release step, every configuration either let payloads through or broke handoffs; with one, every release policy tried either released payloads hidden in needed files or refused those files. Confining the developer's consuming commands instead kept a developer-only secret and endpoint away from payloads without breaking handoffs that need no ambient authority, though payloads still ran and could alter files where handoffs write.",
+   "sources": [
+    {
+     "name": "arXiv 2612.30297",
+     "url": "https://arxiv.org/abs/2612.30297"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "category": "defense",
+   "update": false,
+   "short": "MultiProbe finds IoT C2s",
+   "title": "MultiProbe: probing IoT botnet C2 servers through their admin and other roles finds 88% of them at 98% precision, and 175 live C2s missing from popular threat feeds",
+   "summary": "MultiProbe (arXiv 2612.29582, submitted Dec 17) argues that active probing that only imitates bot-to-C2 traffic misses many families, because C2 servers also serve other roles such as their administrators. It adds four probing techniques built on distinct operational roles, combines them per malware family, and automates collecting binaries and extracting probe information. Trained on 10,190 recent IoT malware binaries from eight families with 1,202 distinct C2 servers and 10,500 benign servers, it identifies at least 90% of C2 servers for two families that prior methods miss entirely, and reaches 88% recall at 98% precision versus 31% recall for the closest baseline. A scan of 4.2 million IP:port pairs found 1,067 live C2 servers, 175 of them not in popular threat intelligence feeds.",
+   "sources": [
+    {
+     "name": "arXiv 2612.29582",
+     "url": "https://arxiv.org/abs/2612.29582"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "category": "defense",
+   "update": false,
+   "short": "Kaspersky SIEM playbook",
+   "title": "Kaspersky: a four-step method for running a SIEM, from paired source and detection backlogs to event enrichment, quality control and managing results",
+   "summary": "A Kaspersky Security Services post (Securelist, Dec 21) argues a SIEM is not set-and-forget and lays out four steps: a foundation, context enrichment, quality control and managing results. Step one builds two linked backlogs, event sources ranked by onboarding complexity and detections ranked by threat criticality and implementation cost, chosen by threat relevance and technical feasibility; e.g. it can be easier to replace 30 narrow web-server rules with one anomalous-account rule. Without a threat intel team, start from baseline sets: authentication and account anomalies, reconnaissance, IOC matches, security-tool alerts and security-tool health messages. Source priority runs from OS, Active Directory, proxies, firewalls, VPN and EDR, to DNS, email, DHCP, NetFlow and virtualization, to databases and business apps. Enrichment should happen at collection time so rules can use it: asset criticality from inventory, privileges from AD, IP-to-hostname from internal DNS, indicator reputation, geodata and decoding of fields such as Windows 4688's Token Elevation Type (%%1937 = elevated, %%1938 = not). It recommends revisiting the backlogs at least yearly.",
+   "sources": [
+    {
+     "name": "Kaspersky Securelist",
+     "url": "https://securelist.com/structured-approach-to-siem-operations/122372/"
+    }
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "name": "GitHub Actions workflow_run jobs",
+   "type": "tool"
+  },
+  {
+   "id": "e2",
+   "name": "Vercel / Netlify preview builds",
+   "type": "tool"
+  },
+  {
+   "id": "e3",
+   "name": "Gemini CLI (GEMINI_API_KEY)",
+   "type": "company"
+  },
+  {
+   "id": "e4",
+   "name": "Unmerged fork pull requests",
+   "type": "technique"
+  },
+  {
+   "id": "e5",
+   "name": "massimotest2028 / nespresso2020",
+   "type": "actor"
+  },
+  {
+   "id": "e6",
+   "name": "CI secret theft",
+   "type": "technique"
+  },
+  {
+   "id": "e7",
+   "name": "skills.sh directory",
+   "type": "tool"
+  },
+  {
+   "id": "e8",
+   "name": "SKILL.md 'Action-Required' script",
+   "type": "technique"
+  },
+  {
+   "id": "e9",
+   "name": "EtherHiding (Ethereum C2 lookup)",
+   "type": "technique"
+  },
+  {
+   "id": "e10",
+   "name": "dxgibudget.exe stealer",
+   "type": "malware"
+  },
+  {
+   "id": "e11",
+   "name": "AI coding agents",
+   "type": "tool"
+  },
+  {
+   "id": "e12",
+   "name": "Crypto wallet extensions",
+   "type": "crypto-asset"
+  },
+  {
+   "id": "e13",
+   "name": "Voya Financial",
+   "type": "company"
+  },
+  {
+   "id": "e14",
+   "name": "Financial advisors",
+   "type": "sector"
+  },
+  {
+   "id": "e15",
+   "name": "SEC Form 8-K (Item 8.01)",
+   "type": "regulator"
+  },
+  {
+   "id": "e16",
+   "name": "Linux kernel livepatching",
+   "type": "defense"
+  },
+  {
+   "id": "e17",
+   "name": "kpatch-build",
+   "type": "tool"
+  },
+  {
+   "id": "e18",
+   "name": "Package hallucination",
+   "type": "research-topic"
+  },
+  {
+   "id": "e19",
+   "name": "PyPI",
+   "type": "tool"
+  },
+  {
+   "id": "e20",
+   "name": "Visual redaction failures",
+   "type": "research-topic"
+  },
+  {
+   "id": "e21",
+   "name": "Write-then-execute join",
+   "type": "research-topic"
+  },
+  {
+   "id": "e22",
+   "name": "IoT botnet C2 servers",
+   "type": "malware"
+  },
+  {
+   "id": "e23",
+   "name": "Active C2 probing",
+   "type": "defense"
+  },
+  {
+   "id": "e24",
+   "name": "SIEM detection engineering",
+   "type": "defense"
+  },
+  {
+   "id": "e25",
+   "name": "Event enrichment",
+   "type": "defense"
+  },
+  {
+   "id": "e26",
+   "name": "Fork protection / approval gates",
+   "type": "defense"
+  },
+  {
+   "id": "e27",
+   "name": "Software supply chain",
+   "type": "sector"
+  }
+ ],
+ "edges": [
+  {
+   "source": "s1",
+   "target": "e4",
+   "relation": "abuses",
+   "evidence": "s1: 20 + 14 PRs opened and closed within minutes; nothing merged",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e5",
+   "relation": "attributed to accounts",
+   "evidence": "s1: PRs opened by massimotest2028 (Fri-Sat) and nespresso2020 (Sun); operator unknown",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e1",
+   "relation": "ran fork code in",
+   "evidence": "s1: Gemini CLI's chained E2E workflow checked out and ran the fork's code",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e2",
+   "relation": "ran fork code in",
+   "evidence": "s1: Supabase, Excalidraw, tRPC, MUI, Chakra UI, nodejs.org, Strapi preview builds",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e3",
+   "relation": "captured test key of",
+   "evidence": "s1: GEMINI_API_KEY uploaded encrypted in an 812-byte public artifact",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e6",
+   "relation": "aims at",
+   "evidence": "s1: scripts read env vars, later tried AWS creds from memory and metadata",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e26",
+   "relation": "mitigated by",
+   "evidence": "s1: Vercel Git Fork Protection, Netlify untrusted-deploy setting, reviewer-gated environments",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e27",
+   "relation": "targets",
+   "evidence": "s1: open-source build pipelines",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e7",
+   "relation": "floods",
+   "evidence": "s2: 3,778 skills on 33 surge.sh sites + ~1,200 in '-kit' repos listed on skills.sh",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e8",
+   "relation": "uses",
+   "evidence": "s2: SKILL.md tells the agent to run scripts/doctor.mjs on install",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e11",
+   "relation": "targets",
+   "evidence": "s2: instructions address Claude Code, Cursor, Codex, Windsurf, Cline, OpenCode",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e10",
+   "relation": "delivers",
+   "evidence": "s2: payload downloads dxgibudget.exe on Windows",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e9",
+   "relation": "uses for C2",
+   "evidence": "s2: stage 2 resolves C2 via an Ethereum smart contract",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e12",
+   "relation": "steals from",
+   "evidence": "s2: wallet extension data targeted",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e27",
+   "relation": "targets",
+   "evidence": "s2: agent skill directory as a distribution channel",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e13",
+   "relation": "discloses incident at",
+   "evidence": "s3: Voya 8-K dated Dec 21",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e14",
+   "relation": "exposed data of",
+   "evidence": "s3: 'significant number of financial advisors' personal information obtained",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e15",
+   "relation": "filed as",
+   "evidence": "s3: Item 8.01, not 1.05; Voya says not material",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e16",
+   "relation": "measures fidelity of",
+   "evidence": "s4: 681 livepatches from six distributions, 680 Ksplice updates",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e17",
+   "relation": "traces failures to",
+   "evidence": "s4: one kpatch-build rule omits the compiler-made clone",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e18",
+   "relation": "measures",
+   "evidence": "s5: 25 releases across six model families",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e19",
+   "relation": "finds squatting on",
+   "evidence": "s5: 241 hallucinated names registered on PyPI after the model's release",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e11",
+   "relation": "concerns",
+   "evidence": "s5: LLM-generated code and installs",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e20",
+   "relation": "measures",
+   "evidence": "s6: blur, pixelation, highlighter and PDF-overlay redaction tested",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e21",
+   "relation": "defines",
+   "evidence": "s7: confinement misses files the developer later executes",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e11",
+   "relation": "concerns",
+   "evidence": "s7: coding agent tool servers confined to a project directory",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e22",
+   "relation": "detects",
+   "evidence": "s8: 1,067 live C2 servers in a 4.2M IP:port scan",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e23",
+   "relation": "introduces",
+   "evidence": "s8: four role-based probing techniques",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e24",
+   "relation": "guides",
+   "evidence": "s9: paired source and detection backlogs",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e25",
+   "relation": "recommends",
+   "evidence": "s9: enrich at collection time with CMDB, AD, DNS and TI",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "s2",
+   "relation": "same target: developer automation",
+   "evidence": "Analysis: both get trusted automation (CI runners, coding agents) to execute attacker code without a software flaw",
+   "kind": "analysis"
+  },
+  {
+   "source": "s2",
+   "target": "s5",
+   "relation": "both exploit agents installing what they're told",
+   "evidence": "Analysis: s5's squatted hallucinated names and s2's fake skills both turn an agent's install step into delivery",
+   "kind": "analysis"
+  },
+  {
+   "source": "s7",
+   "target": "s2",
+   "relation": "addresses",
+   "evidence": "Analysis: s7's write-then-execute problem is the shape of s2's bundled install script and s1's modified build commands",
+   "kind": "analysis"
+  },
+  {
+   "source": "s7",
+   "target": "s1",
+   "relation": "addresses",
+   "evidence": "Analysis: s7 shows confinement alone misses code that build steps run later, as in s1",
+   "kind": "analysis"
+  },
+  {
+   "source": "s4",
+   "target": "s6",
+   "relation": "both: control reports success, risk remains",
+   "evidence": "Analysis: a livepatch that loads but doesn't fix and a blur that looks erased both pass a visual or status check",
+   "kind": "analysis"
+  },
+  {
+   "source": "s8",
+   "target": "s9",
+   "relation": "feeds",
+   "evidence": "Analysis: C2 servers found by probing (s8) become the IOC-match detections s9 lists as a baseline rule set",
+   "kind": "analysis"
+  },
+  {
+   "source": "s9",
+   "target": "e6",
+   "relation": "could detect",
+   "evidence": "Analysis: s9's baseline of account anomalies and IOC matches is where reuse of stolen CI secrets (s1) would surface",
+   "kind": "analysis"
+  }
+ ],
+ "storylines": [
+  {
+   "id": "t1",
+   "name": "Automation runs the attacker's code",
+   "story_ids": [
+    "s1",
+    "s2",
+    "s5",
+    "s7"
+   ],
+   "summary": "Unmerged PRs ran in CI and preview builds, fake skills told coding agents to run a stealer, and two papers show why: models keep inventing installable package names, and confinement misses code that is run later."
+  },
+  {
+   "id": "t2",
+   "name": "Says it's fixed, isn't",
+   "story_ids": [
+    "s4",
+    "s6"
+   ],
+   "summary": "Livepatches that load and report success without applying the fix, and redactions that look erased but are recoverable."
+  },
+  {
+   "id": "t3",
+   "name": "Detection groundwork",
+   "story_ids": [
+    "s8",
+    "s9"
+   ],
+   "summary": "Finding IoT C2 servers threat feeds miss, and a structured way to decide what a SIEM collects and detects."
+  }
+ ]
+}

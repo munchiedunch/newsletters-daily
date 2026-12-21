@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Unmerged pull requests ran attacker code in the CI and preview builds of Gemini CLI, Genesis, tRPC and others in two weekend waves; Gemini CLI's test API key was captured",
+  "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html"
+ },
+ {
+  "title": "JFrog: about 4,980 fake AI-agent skills on skills.sh tell coding agents to run a bundled script that installs a Windows stealer, with C2 found through an Ethereum contract",
+  "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+ },
+ {
+  "title": "Voya Financial tells the SEC that intruders got into two online portals on Oct 29 and obtained personal information of 'a significant number of financial advisors'",
+  "url": "https://www.sec.gov/Archives/edgar/data/1535929/000153592926000202/voya-20261221.htm"
+ },
+ {
+  "title": "Research: four shipped Linux security livepatches loaded and reported success but did not put their fix into effect; one shipped for 19 months",
+  "url": "https://arxiv.org/abs/2612.30076"
+ },
+ {
+  "title": "Research: across 25 releases of six model families, newer LLMs do not consistently hallucinate fewer package names, and 241 hallucinated names were registered on PyPI after the model that produced them shipped",
+  "url": "https://arxiv.org/abs/2612.29676"
+ },
+ {
+  "title": "Research: blur, pixelation, highlighters and PDF boxes routinely fail as redaction; the study recovers 100% of characters from ImageMagick and GIMP 2.10 blur and releases an auditor",
+  "url": "https://arxiv.org/abs/2612.30426"
+ },
+ {
+  "title": "Research: a coding agent confined to a project folder can still get code run later through files the developer executes; release policies tested either let payloads through or broke legitimate handoffs",
+  "url": "https://arxiv.org/abs/2612.30297"
+ },
+ {
+  "title": "MultiProbe: probing IoT botnet C2 servers through their admin and other roles finds 88% of them at 98% precision, and 175 live C2s missing from popular threat feeds",
+  "url": "https://arxiv.org/abs/2612.29582"
+ },
+ {
+  "title": "Kaspersky: a four-step method for running a SIEM, from paired source and detection backlogs to event enrichment, quality control and managing results",
+  "url": "https://securelist.com/structured-approach-to-siem-operations/122372/"
+ }
+]
