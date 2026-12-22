@@ -1,0 +1,46 @@
+[
+ {
+  "title": "Attackers took integration credentials from Ivanti's cloud ITSM and used them to sign in to customers' Microsoft 365 as applications; Microsoft tracks the activity as Storm-3429",
+  "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html"
+ },
+ {
+  "title": "Huntress sees ClickDimensions customers' Entra app secrets abused across 18 tenants; the marketing platform takes itself offline",
+  "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html"
+ },
+ {
+  "title": "Hunt.io: four exposed servers show AI agents (Hermes and ARTEX, on DeepSeek and Grok models) automating attacks on 130+ US and European aerospace and defense suppliers",
+  "url": "https://therecord.media/ai-agents-in-hacking-campaign-targeting-defense-companies"
+ },
+ {
+  "title": "Microsoft: 12,551 hosts tied to ARTEX in 71 countries, a financially motivated cluster (Storm-3358) uses it on the financial sector, and a CyberStrikeAI-linked ISP intrusion moved from first command to web shells on three servers in 13 minutes",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
+ },
+ {
+  "title": "Unit 42 tracks 38 agentic offensive frameworks and gives concrete detection thresholds for the AD attacks they automate",
+  "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/"
+ },
+ {
+  "title": "Research: a longitudinal study of 71 LLM-powered offensive campaigns (Jan 2023-Oct 2026) finds defenders' two-year head start on agentic workflows is closing",
+  "url": "https://arxiv.org/abs/2612.31460"
+ },
+ {
+  "title": "Research: decoys built from an attack's own path cut LLM-agent success from 81% to 68% and were recognized as fake in only 13% of runs",
+  "url": "https://arxiv.org/abs/2612.32096"
+ },
+ {
+  "title": "Research: 'claim laundering' gets valid OAuth Transaction Token signatures on attacker-steered values through prompt-injected AI agents; steering worked on five of seven LLMs",
+  "url": "https://arxiv.org/abs/2612.33442"
+ },
+ {
+  "title": "US unseals indictment of two alleged ShinyHunters members and BreachForums founders: $30M+ in extortion demands, $6.9M received; in Rotterdam, a suspect is accused of plotting two murders",
+  "url": "https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed"
+ },
+ {
+  "title": "Apple patches CVE-2026-145459, a MobileBackup flaw it says 'may have been exploited in an extremely sophisticated attack against specific targeted individuals'; Citizen Lab co-credited",
+  "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
+ },
+ {
+  "title": "Orlando Health reports a cyber incident disrupting electronic systems and phone lines; an earlier Vortex extortion-group data claim remains unverified and unlinked",
+  "url": "https://darkwebinformer.com/orlando-health-cyber-incident-disrupts-systems-and-phones/"
+ }
+]

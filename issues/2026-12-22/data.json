@@ -1,0 +1,716 @@
+{
+ "date": "2026-12-22",
+ "stories": [
+  {
+   "id": "s1",
+   "category": "threat-intel",
+   "short": "Ivanti ITSM secrets → Storm-3429",
+   "title": "Attackers took integration credentials from Ivanti's cloud ITSM and used them to sign in to customers' Microsoft 365 as applications; Microsoft tracks the activity as Storm-3429",
+   "summary": "Ivanti suspended its cloud-hosted ITSM service on Dec 20 after attackers reached a database of integration credentials that customers had shared with the platform, The Hacker News reports. Integrations sign in as applications with their own secrets, so no user password or MFA was needed. Ivanti's revised advisory puts the earliest suspicious activity at Dec 17; SOC provider Nomios saw the credentials used against Entra applications tied to ITSM integrations, followed by Microsoft Graph requests within each app's existing permissions. Ivanti says only 'a handful of customers' may be affected, has not established whether data was taken, lists roughly 30 exposed credential categories (Exchange OAuth, Entra ID and Graph secrets, SAP, Salesforce, GitHub keys), says it does not believe a zero-day was involved, and attributes the activity to automated, AI-driven tools including one called ARTEX (THN notes it published no evidence for this). Microsoft named the campaign Storm-3429 on Dec 21 and says the credentials were used for reconnaissance, mailbox searches and persistence with no interactive sign-ins. Suspicious sign-ins came from Hong Kong, China and Singapore; the advisory lists 23 suspect IPs. A separate CVSS 10.0 Ivanti flaw patched Dec 8 is not linked to this incident.",
+   "sources": [
+    {
+     "name": "The Hacker News: Ivanti takes cloud ITSM offline",
+     "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html"
+    },
+    {
+     "name": "The Hacker News: Microsoft links Ivanti credential abuse to Storm-3429",
+     "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s2",
+   "category": "threat-intel",
+   "short": "ClickDimensions app-secret abuse",
+   "title": "Huntress sees ClickDimensions customers' Entra app secrets abused across 18 tenants; the marketing platform takes itself offline",
+   "summary": "Marketing-automation platform Click (formerly ClickDimensions) took its service offline after reports of 'unauthorized abuse' of customer application secrets, The Hacker News reports (Dec 22). Huntress detected an unidentified actor abusing ClickDimensions app secrets across 18 Microsoft 365 or Google Workspace tenants it monitors: a stolen secret lets the attacker authenticate as the app's service principal and get tokens for Dataverse, Azure Resource Manager and Microsoft Graph. In one tenant the attacker took over the app owner's password-only identity and added six new secrets across three apps. Click asks online customers to remove the client secret for the Click app registration in Entra ID and not enter a new one until further notice; on-premises customers should change the Click service-account password. Huntress revoked secrets where it saw activity and published IOCs: IP ranges 38.179.74.0/24, 149.126.93.0/24 and 154.64.155.0/24 and User-Agents Python-urllib/3.12 and python-requests/2.34.2. The article does not link this to Ivanti or any named actor.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s3",
+   "category": "threat-intel",
+   "short": "AI agents vs 130+ defense suppliers",
+   "title": "Hunt.io: four exposed servers show AI agents (Hermes and ARTEX, on DeepSeek and Grok models) automating attacks on 130+ US and European aerospace and defense suppliers",
+   "summary": "Hunt.io found four publicly accessible servers holding nearly 30,000 files, including hacking tools, reconnaissance records, target intelligence and backups of two frameworks still in development, The Record reports (Dec 22). Targets included more than 130 US and European aerospace and defense suppliers, a recording of the login screen of a major US defense contractor's internal AI assistant, and information on AI use at three US national laboratories; activity ran from mid-October to late November. AI agents automated nearly every stage, from target selection and vulnerability search to exploit development, execution and result review; one framework monitored security publications for new vulnerabilities. Humans set targets and scope, but agents could attack without approval, and in at least one case an operator overrode a model's refusal. Hunt.io has not attributed the operation to an actor or country; materials were in Simplified Chinese, models came from DeepSeek and xAI, and it found no direct evidence linking the four servers.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/ai-agents-in-hacking-campaign-targeting-defense-companies"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s4",
+   "category": "threat-intel",
+   "short": "Microsoft: ARTEX & CyberStrikeAI in the wild",
+   "title": "Microsoft: 12,551 hosts tied to ARTEX in 71 countries, a financially motivated cluster (Storm-3358) uses it on the financial sector, and a CyberStrikeAI-linked ISP intrusion moved from first command to web shells on three servers in 13 minutes",
+   "summary": "Two Microsoft Threat Intelligence posts (Dec 21) describe agentic offensive frameworks (AOFs) in use by nation-state actors and cybercriminals. Microsoft observed 12,551 publicly accessible hosts potentially associated with ARTEX and its variants across 71 countries between Oct 1 and Dec 21 (hosting geography, not attack counts or actor origin). Storm-3358, a financially motivated cluster, uses ARTEX against financial-sector organizations for reconnaissance, exploitation of internet-facing apps, credential attacks and potential exfiltration, with persistence through compromised service principals, role assignments and malicious app registrations. Microsoft 'assesses that an AOF may have been used' in an early-December supply chain attack. In an ISP intrusion associated with infrastructure hosting an actor-controlled CyberStrikeAI console, the actor exploited a custom PHP app, reached credentials and subscriber records in about seven minutes and planted web shells on three peer servers within 13 minutes; Microsoft says evidence does not show which actions ran through the framework. The operator later swapped the console for 'Hounded', a rebranded ARTEX. Detection advice: alert on web/app processes spawning shells or scanners, bursts of distinct commands after failures, writes to web roots, cron and authorized_keys, and one server relaying for another. The posts do not mention Storm-3429 or Ivanti.",
+   "sources": [
+    {
+     "name": "Microsoft Security: agentic defenses against ARTEX",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
+    },
+    {
+     "name": "Microsoft Security: Beyond ARTEX (CyberStrikeAI)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s5",
+   "category": "defense",
+   "short": "Unit 42: detecting agentic attacks",
+   "title": "Unit 42 tracks 38 agentic offensive frameworks and gives concrete detection thresholds for the AD attacks they automate",
+   "summary": "Unit 42 (Dec 21) says detectable AOF platforms rose 113% from October to December 2026, with average detections climbing from about 4,000 a day (Oct 1-16) to about 8,300 (Dec 1-16), and that AOFs are increasingly displacing Sliver and Cobalt Strike. It profiles ARTEX (published July 2026), CyberStrikeAI, PentAGI, HexStrike AI, CAIRN and Pojun; in roughly 1 in 10 tracked campaigns AOFs gained initial access through vulnerable web apps. Its advice: detect behavior, not framework names or IPs (burst rates, retry loops, rapid stage changes, rapid User-Agent switching, 40 to 100+ single-use encoded payloads per session, LLM-style comments). Specific thresholds: one host requesting RC4 tickets for four or more service accounts in 12 hours (Event 4769); Event 4625 Logon Type 3 across more than 10 accounts from one IP in an hour; 5145 access to srvsvc, lsarpc and samr within one minute; 5140 access to more than 30 destinations in five minutes; AD CS events 4887/4899. It also advises virtual patches within 24 hours and full patches within 72 for internet-facing flaws, pre-approved reversible containment, and noting that cloud tokens can persist 60-90 minutes after an account is disabled.",
+   "sources": [
+    {
+     "name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s6",
+   "category": "research",
+   "short": "71 LLM-powered campaigns, 2023-2026",
+   "title": "Research: a longitudinal study of 71 LLM-powered offensive campaigns (Jan 2023-Oct 2026) finds defenders' two-year head start on agentic workflows is closing",
+   "summary": "'From Prompts to Payloads' (arXiv 2612.31460, Gabriel Hortea and Juan Tapiador, listed Dec 22) separates real-world attacks from controlled proofs of concept across 71 documented campaigns and classifies them by threat category, infrastructure and six capabilities. Association-rule mining finds autonomous agents, exploitation and infostealers as a dominant combination. Simple capabilities appeared in demos and real attacks at about the same time, while complex agentic workflows gave defenders roughly a two-year head start that is now closing. Attackers are moving to multi-provider chains and 'Living-off-the-Land' models to evade cloud monitoring, and the median time from disclosure to weaponization has shortened to 5-6 months. The authors also find regulation lags adversary adoption.",
+   "sources": [
+    {
+     "name": "arXiv 2612.31460",
+     "url": "https://arxiv.org/abs/2612.31460"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s7",
+   "category": "research",
+   "short": "Decoys vs LLM attack agents",
+   "title": "Research: decoys built from an attack's own path cut LLM-agent success from 81% to 68% and were recognized as fake in only 13% of runs",
+   "summary": "'Delay, Detect, or Mislead?' (arXiv 2612.32096, Alasiri, Zhao, Ahmad and Hasan, listed Dec 22) ran three open-weight models through 15 attack tasks in 675 runs, comparing a static decoy placed where an attacker looks first with a dynamic decoy built from the attack's own objects along its path. Success fell from 81% without deception to 73% with the static decoy and 68% with the dynamic one, and only the dynamic decoy's drop held across tasks. Agents found the dynamic decoy less often (71% vs 85%) but identified it as fake far less (13% vs 39%), so they used it unknowingly in almost twice as many runs. Warning agents about deception raised detection but not avoidance. The authors recommend decoys placed where the agent looks, standing in for a step it must take, and hard to verify against the target.",
+   "sources": [
+    {
+     "name": "arXiv 2612.32096",
+     "url": "https://arxiv.org/abs/2612.32096"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s8",
+   "category": "research",
+   "short": "OAuth claim laundering via agents",
+   "title": "Research: 'claim laundering' gets valid OAuth Transaction Token signatures on attacker-steered values through prompt-injected AI agents; steering worked on five of seven LLMs",
+   "summary": "'Signed but Never Verified' (arXiv 2612.33442, Karanjai et al., listed Dec 22) examines AI agents acting as OAuth clients under the IETF Transaction Tokens draft. Issuers can sign request values without checking where they came from, so an attacker who steers an agent's inputs gets valid signatures on malicious claims, even when every party follows the protocol and no keys are compromised. Across 88 Tamarin model variants (19 also in ProVerif), context provenance and robust authorization can be violated, while scope attenuation and actor-chain integrity hold. Both open-source implementations examined sign request values without verification, and steering attacks succeeded against five of seven LLMs. The authors propose 'origin marks' separating verified claims from requester assertions, so assertions can only narrow privileges, with conditions proved in Lean 4.",
+   "sources": [
+    {
+     "name": "arXiv 2612.33442",
+     "url": "https://arxiv.org/abs/2612.33442"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s9",
+   "category": "cyber-finance",
+   "short": "ShinyHunters: indictment + Dutch case",
+   "title": "US unseals indictment of two alleged ShinyHunters members and BreachForums founders: $30M+ in extortion demands, $6.9M received; in Rotterdam, a suspect is accused of plotting two murders",
+   "summary": "Federal prosecutors in the Western District of Washington unsealed an indictment (returned December 2025) on Dec 21 against Adel Zohair El Mainy, 23, of Bolbec, France, and Rafael Lenoir, 27, of Valdalliere, France, both arrested in France in 2025, The Record and The Hacker News report. They allegedly hacked and stole data from more than 60 companies in 2020-2021 and ran BreachForums from 2023 to 2025. El Mainy allegedly used 'ShinyHunters' as his own moniker, extorted at least 30 victims from 2023 to 2025, demanded more than $30 million and received $6.9 million, sold a database of 70 million telecom customer records, and shortchanged fellow hackers on ransom shares. Separately, at a Dec 21 hearing in Rotterdam, Dutch prosecutors alleged that Pepijn van der Stap, 24, tried to have two people killed: former Google threat-intelligence specialist Austin Larsen and 'Adel E.', a former ShinyHunters member detained in France. He denies it and calls the messages 'not seriously intended'. Prosecutors say he has played an important role in ShinyHunters since March 2025; police seized €2 million in cryptocurrency from him.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed"
+    },
+    {
+     "name": "The Hacker News: indictment",
+     "url": "https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html"
+    },
+    {
+     "name": "The Hacker News: Dutch murder-plot hearing",
+     "url": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s10",
+   "category": "threat-intel",
+   "short": "Apple iOS zero-day CVE-2026-145459",
+   "title": "Apple patches CVE-2026-145459, a MobileBackup flaw it says 'may have been exploited in an extremely sophisticated attack against specific targeted individuals'; Citizen Lab co-credited",
+   "summary": "Apple fixed CVE-2026-145459 (CVSS 7.0) in MobileBackup: a maliciously crafted SQLite database processed during backup could lead to arbitrary code execution, The Hacker News reports (Dec 22). Apple is aware of a report that it may have been exploited against specific targeted individuals on iOS versions before iOS 27.3. Fixes ship in iOS and iPadOS 27.3.1, with older branches also patched (iPadOS 26.7.5, iOS 18.7.13, iPadOS 17.7.12, plus macOS and other platforms). Bill Marczak of Citizen Lab and Maddie Stone of OpenAI are credited; THN notes this suggests possible mercenary-spyware use, which Apple has not confirmed.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
+    },
+    {
+     "name": "Apple security releases",
+     "url": "https://support.apple.com/en-us/100100"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s11",
+   "category": "threat-intel",
+   "short": "Orlando Health outage",
+   "title": "Orlando Health reports a cyber incident disrupting electronic systems and phone lines; an earlier Vortex extortion-group data claim remains unverified and unlinked",
+   "summary": "Orlando Health, which runs hospitals and clinics across Florida, Alabama and Puerto Rico, disclosed on Dec 21 a cybersecurity incident disrupting multiple electronic systems and telephone lines, Dark Web Informer reports citing FOX 35 Orlando; its website outage notice says 'recovery efforts are underway'. It has not said whether health records, patient portals, emergency departments or surgeries are affected, and ransomware is unconfirmed. Separately, the Vortex extortion group posted an unverified claim on Nov 19 to have taken 10.91 GB (21,927 files) of Microsoft 365 data plus 99,762 directory entries, marking it leaked on Dec 10. Orlando Health has not confirmed that claim, and no evidence links Vortex to the current disruption.",
+   "sources": [
+    {
+     "name": "Dark Web Informer",
+     "url": "https://darkwebinformer.com/orlando-health-cyber-incident-disrupts-systems-and-phones/"
+    }
+   ],
+   "update": false
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "name": "ARTEX",
+   "type": "tool"
+  },
+  {
+   "id": "e2",
+   "name": "Storm-3429",
+   "type": "actor"
+  },
+  {
+   "id": "e3",
+   "name": "Ivanti cloud ITSM",
+   "type": "company"
+  },
+  {
+   "id": "e4",
+   "name": "App-secret / service-principal abuse",
+   "type": "technique"
+  },
+  {
+   "id": "e5",
+   "name": "Click (ClickDimensions)",
+   "type": "company"
+  },
+  {
+   "id": "e6",
+   "name": "Microsoft Graph / Entra ID",
+   "type": "tool"
+  },
+  {
+   "id": "e7",
+   "name": "Hermes agent framework",
+   "type": "tool"
+  },
+  {
+   "id": "e8",
+   "name": "Aerospace & defense",
+   "type": "sector"
+  },
+  {
+   "id": "e9",
+   "name": "CyberStrikeAI",
+   "type": "tool"
+  },
+  {
+   "id": "e10",
+   "name": "Storm-3358",
+   "type": "actor"
+  },
+  {
+   "id": "e11",
+   "name": "Financial sector",
+   "type": "sector"
+  },
+  {
+   "id": "e12",
+   "name": "ISP / telecom",
+   "type": "sector"
+  },
+  {
+   "id": "e13",
+   "name": "Agentic offensive frameworks",
+   "type": "research-topic"
+  },
+  {
+   "id": "e14",
+   "name": "Cyber deception / decoys",
+   "type": "defense"
+  },
+  {
+   "id": "e15",
+   "name": "OAuth delegation to AI agents",
+   "type": "research-topic"
+  },
+  {
+   "id": "e16",
+   "name": "ShinyHunters",
+   "type": "actor"
+  },
+  {
+   "id": "e17",
+   "name": "BreachForums",
+   "type": "tool"
+  },
+  {
+   "id": "e18",
+   "name": "Cryptocurrency (€2M seized)",
+   "type": "crypto-asset"
+  },
+  {
+   "id": "e19",
+   "name": "CVE-2026-145459",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e20",
+   "name": "Apple iOS / iPadOS",
+   "type": "company"
+  },
+  {
+   "id": "e21",
+   "name": "Orlando Health",
+   "type": "company"
+  },
+  {
+   "id": "e22",
+   "name": "Vortex extortion group",
+   "type": "actor"
+  },
+  {
+   "id": "e23",
+   "name": "Healthcare",
+   "type": "sector"
+  },
+  {
+   "id": "e24",
+   "name": "Behavioral detection of automation",
+   "type": "defense"
+  },
+  {
+   "id": "e25",
+   "name": "PentAGI",
+   "type": "tool"
+  },
+  {
+   "id": "e26",
+   "name": "US DOJ (W.D. Washington)",
+   "type": "regulator"
+  },
+  {
+   "id": "e27",
+   "name": "US & Europe",
+   "type": "region"
+  },
+  {
+   "id": "e28",
+   "name": "Hong Kong / China / Singapore sign-ins",
+   "type": "region"
+  },
+  {
+   "id": "e29",
+   "name": "Data extortion",
+   "type": "technique"
+  },
+  {
+   "id": "e30",
+   "name": "Active Directory / AD CS attacks",
+   "type": "technique"
+  }
+ ],
+ "edges": [
+  {
+   "source": "s1",
+   "target": "e3",
+   "relation": "credentials stolen from",
+   "evidence": "s1: attackers reached Ivanti's database of customer integration credentials",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e2",
+   "relation": "tracked by Microsoft as",
+   "evidence": "s1: Microsoft named the campaign Storm-3429 on Dec 21",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e4",
+   "relation": "abuses",
+   "evidence": "s1: integrations sign in as apps with their own secrets, no password or MFA",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e6",
+   "relation": "used to query",
+   "evidence": "s1: Graph requests for recon, mailbox searches and persistence",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e1",
+   "relation": "Ivanti attributes tooling to",
+   "evidence": "s1: Ivanti names ARTEX; THN notes no evidence published",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e28",
+   "relation": "sign-ins from",
+   "evidence": "s1: Ivanti says suspicious sign-ins came from Hong Kong, China and Singapore",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e5",
+   "relation": "app secrets abused at",
+   "evidence": "s2: ClickDimensions customer app secrets abused; platform taken offline",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e4",
+   "relation": "abuses",
+   "evidence": "s2: stolen secret lets attacker authenticate as the service principal",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e6",
+   "relation": "tokens obtained for",
+   "evidence": "s2: tokens for Dataverse, Azure Resource Manager and Microsoft Graph",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e7",
+   "relation": "uses",
+   "evidence": "s3: Hunt.io names Hermes as one of two frameworks",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e1",
+   "relation": "uses",
+   "evidence": "s3: Hunt.io names ARTEX as one of two frameworks",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e8",
+   "relation": "targets",
+   "evidence": "s3: 130+ US and European aerospace and defense suppliers",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e27",
+   "relation": "targets in",
+   "evidence": "s3: US and European suppliers, three US national labs",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e1",
+   "relation": "measures spread of",
+   "evidence": "s4: 12,551 hosts potentially tied to ARTEX in 71 countries",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e10",
+   "relation": "describes",
+   "evidence": "s4: Storm-3358, financially motivated, uses ARTEX",
+   "kind": "sourced"
+  },
+  {
+   "source": "e10",
+   "target": "e11",
+   "relation": "targets",
+   "evidence": "s4: Storm-3358 targets financial-sector organizations",
+   "kind": "sourced"
+  },
+  {
+   "source": "e10",
+   "target": "e1",
+   "relation": "uses",
+   "evidence": "s4: Storm-3358 uses ARTEX",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e9",
+   "relation": "links ISP intrusion to",
+   "evidence": "s4: activity associated with a CyberStrikeAI console's infrastructure",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e12",
+   "relation": "victim sector",
+   "evidence": "s4: intrusion at an internet service provider",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e4",
+   "relation": "persistence via",
+   "evidence": "s4: Storm-3358 persists with compromised service principals and app registrations",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e24",
+   "relation": "recommends",
+   "evidence": "s4: alert on app processes spawning shells, command bursts after failures",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e30",
+   "relation": "linked activity includes",
+   "evidence": "s4: NTLM relay tooling against AD CS in the ISP intrusion",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e13",
+   "relation": "tracks 38",
+   "evidence": "s5: Unit 42 tracks 38 unique AOF platforms",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e1",
+   "relation": "profiles",
+   "evidence": "s5: ARTEX described as the most prominent AOF",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e9",
+   "relation": "profiles",
+   "evidence": "s5: CyberStrikeAI with built-in C2 and web shell management",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e25",
+   "relation": "profiles",
+   "evidence": "s5: PentAGI listed among top frameworks",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e24",
+   "relation": "recommends",
+   "evidence": "s5: detect burst rates, retry loops, rapid stage changes",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e30",
+   "relation": "gives thresholds for",
+   "evidence": "s5: Kerberoasting, spraying, recon and AD CS event thresholds",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e25",
+   "relation": "names among AOFs",
+   "evidence": "s4: Microsoft cites ARTEX, CyberStrikeAI, HexStrike AI and PentAGI",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e13",
+   "relation": "studies",
+   "evidence": "s6: 71 LLM-powered offensive campaigns, 2023-2026",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e14",
+   "relation": "measures",
+   "evidence": "s7: static vs dynamic decoys against LLM attack agents",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e13",
+   "relation": "tests defenses against",
+   "evidence": "s7: LLM agents running 15 attack tasks",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e15",
+   "relation": "analyzes",
+   "evidence": "s8: AI agents as OAuth clients under Transaction Tokens",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e16",
+   "relation": "charges alleged members of",
+   "evidence": "s9: indictment of two alleged ShinyHunters members",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e17",
+   "relation": "alleged founders of",
+   "evidence": "s9: they allegedly ran BreachForums 2023-2025",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e26",
+   "relation": "brought by",
+   "evidence": "s9: acting US Attorney for the W.D. of Washington quoted",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e29",
+   "relation": "alleges",
+   "evidence": "s9: 30+ victims extorted, $30M+ demanded, $6.9M received",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e18",
+   "relation": "seized",
+   "evidence": "s9: Dutch police seized €2M in crypto from the Rotterdam suspect",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e19",
+   "relation": "patches",
+   "evidence": "s10: Apple fixes CVE-2026-145459 in MobileBackup",
+   "kind": "sourced"
+  },
+  {
+   "source": "e19",
+   "target": "e20",
+   "relation": "affects",
+   "evidence": "s10: iOS and iPadOS before 27.3.1, older branches patched",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e21",
+   "relation": "victim",
+   "evidence": "s11: Orlando Health discloses systems and phone disruption",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e23",
+   "relation": "sector",
+   "evidence": "s11: hospital network across FL, AL and Puerto Rico",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e22",
+   "relation": "unverified prior claim by",
+   "evidence": "s11: Vortex claimed M365 data Nov 19; unconfirmed, not linked to outage",
+   "kind": "sourced"
+  },
+  {
+   "source": "e22",
+   "target": "e29",
+   "relation": "practices",
+   "evidence": "s11: Vortex is described as an extortion group",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "s2",
+   "relation": "same pattern as",
+   "evidence": "s1+s2: both abuse SaaS integration app secrets to act as service principals; no source links the two",
+   "kind": "analysis"
+  },
+  {
+   "source": "s8",
+   "target": "e4",
+   "relation": "addresses the trust gap in",
+   "evidence": "s8: shows delegated credentials can sign attacker-steered values, the same trust placed in app credentials in s1/s2",
+   "kind": "analysis"
+  },
+  {
+   "source": "s7",
+   "target": "s3",
+   "relation": "suggests a countermeasure to",
+   "evidence": "s7: path-built decoys slowed LLM agents; s3/s4 describe agents attacking with little human input",
+   "kind": "analysis"
+  },
+  {
+   "source": "s6",
+   "target": "s3",
+   "relation": "puts in long-run context",
+   "evidence": "s6's trend of agentic workflows reaching real attacks matches s3/s4's observations",
+   "kind": "analysis"
+  },
+  {
+   "source": "s5",
+   "target": "s4",
+   "relation": "complements",
+   "evidence": "s5's thresholds and s4's detection advice both target the same frameworks' behavior",
+   "kind": "analysis"
+  },
+  {
+   "source": "s9",
+   "target": "s11",
+   "relation": "same extortion economy",
+   "evidence": "s9 and s11: data-theft extortion; no link between ShinyHunters and Vortex is reported",
+   "kind": "analysis"
+  }
+ ],
+ "storylines": [
+  {
+   "id": "t1",
+   "name": "Agentic attack frameworks go operational",
+   "story_ids": [
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
+   ],
+   "summary": "Exposed servers show AI agents attacking defense suppliers, Microsoft and Unit 42 measure ARTEX and its peers in the wild and give behavioral detections, and two papers chart the trend and test decoys against agents."
+  },
+  {
+   "id": "t2",
+   "name": "Stolen app secrets, no MFA needed",
+   "story_ids": [
+    "s1",
+    "s2",
+    "s8"
+   ],
+   "summary": "Integration secrets from Ivanti's ITSM and ClickDimensions let attackers act as applications inside Microsoft 365, and new research shows delegated credentials can be laundered through agents."
+  },
+  {
+   "id": "t3",
+   "name": "Extortion and its fallout",
+   "story_ids": [
+    "s9",
+    "s11"
+   ],
+   "summary": "US charges against alleged ShinyHunters/BreachForums figures and a Dutch murder-plot case, plus a hospital outage alongside an unverified extortion claim."
+  }
+ ]
+}
