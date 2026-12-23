@@ -1,0 +1,795 @@
+{
+ "date": "2026-12-23",
+ "stories": [
+  {
+   "id": "s1",
+   "category": "threat-intel",
+   "short": "Update: Storm-3429 planted its own secrets",
+   "title": "Update: Microsoft says Storm-3429 added its own client secrets and certificates to other apps in Ivanti customers' tenants, so rotating the stolen Ivanti credentials alone may not cut off access",
+   "summary": "Microsoft's Dec 22 report on Storm-3429, an emerging cluster it assesses used an agentic offensive framework (AOF) to automate the activity, says the actor signed in as service principals in customers' own Entra ID tenants using client secrets from Ivanti ITSM integrations, with no user or MFA prompt. Sign-ins came from a pool of 23 IP addresses in one autonomous system geolocated to Hong Kong, rotated across 13 to 24 tenants each; the earliest service-principal sign-in was Dec 18 at 08:13 UTC. Between Dec 18 and 21 the actor added client secrets and certificates to other applications for persistence (secrets set to expire in December 2028, certificates in January 2027), and Microsoft matched later sign-ins to the key IDs of those new secrets. It mapped tenants through Microsoft Graph, searched some mailboxes for terms like password, secret, VPN and API key and pulled message bodies, and where apps had Azure access retrieved storage account keys and AKS cluster admin credentials and probed Key Vault. Microsoft maps the activity to T1199, T1078.004, T1098.001, T1552.008, T1555.006, T1087.004, T1069.003, T1580, T1114.002 and T1119, and publishes six hunting queries. Per The Hacker News, Ivanti said the attack originated from AI tooling 'including at least ARTEX' and that it does not believe a zero-day was used; its ITSM and IT Asset Management cloud environments were still suspended as of 05:00 UTC Dec 23. Obsidian saw 4 successful sign-ins across 3 organizations in about a minute; Nomios saw only read operations where it looked.",
+   "sources": [
+    {
+     "name": "Microsoft Security Blog: Storm-3429",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+    },
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html"
+    }
+   ],
+   "update": true
+  },
+  {
+   "id": "s2",
+   "category": "threat-intel",
+   "short": "ScyllaDB: deleted creds still worked",
+   "title": "ScyllaDB attacker read data in 11 customers' clusters via an SSRF in an internet-facing Jenkins status tool, then got back in after containment with credentials that had been deleted from Jenkins but never revoked",
+   "summary": "According to The Hacker News, citing NebuSec's forensic report and ScyllaDB's incident log (Dec 23), the attacker entered through an internal tool for viewing Jenkins build status that was reachable from the internet: an SSRF flaw made it send its Jenkins administrator token to an attacker server. With that token the attacker used the Jenkins script console to decrypt stored build credentials in bulk and, about 17 hours later, used a production access key to reach the control plane. The attacker read data in database clusters belonging to 11 customers (network measurements showed data leaving a few), took database passwords, cloud role credentials and the login-provider key, opened sessions in customer-owned AWS accounts through cross-account roles, and opened a malicious pull request that was stopped before release; ScyllaDB found no changes to published release files. After ScyllaDB said containment had 'blocked further unauthorized access' (Saturday 03:39 UTC), the attacker returned using credentials deleted from Jenkins but still accepted by the issuing services; last confirmed access was Saturday 18:52 UTC. ScyllaDB's own review window for customers closes at 10:00 UTC Dec 18, before that second wave. Indicators to search from Dec 14: 43.250.54[.]169, 43.250.54[.]165 and 84.201.5[.]230. ScyllaDB notified all 11 customers and reported to the FBI and Israel's National Cyber Directorate. No attribution.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s3",
+   "category": "threat-intel",
+   "short": "W3C breached via HTML validator RCE",
+   "title": "W3C resets every account password after an attacker used a critical pre-auth RCE in the Nu HTML Checker (GHSA-h42g-x9f9-rgvr, no CVE) and stayed inside for 32 hours, copying password hashes and reading staff and board mailboxes",
+   "summary": "W3C says an attacker exploited its public HTML validator, the open-source Nu HTML Checker, and was inside its network for 32 hours before being cut off (incident of Dec 19-20), The Hacker News reports. The flaw, rated CVSS 9.8 and tracked as GHSA-h42g-x9f9-rgvr with no CVE, lets anyone who can send requests to a checker running as a web service run commands without logging in: the service fetched and compiled any schema a request named, and a Schematron schema could call Java functions through the bundled Saxon component. It is fixed in 26.12.22. The attacker then reused SSH keys and system passwords found on servers, including credentials of configuration and backup systems, gaining read access to many servers, configuration management and source repositories, and read or copied several staff and board mailboxes and a directory of hashed account passwords. W3C has not given counts or named an actor; it found no evidence of misuse and says its published specifications were unchanged. Self-hosted checker operators should upgrade, check logs for schema or preset values not in the presets file, and rotate every credential the checker's user can read.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
+    },
+    {
+     "name": "Dark Web Informer",
+     "url": "https://darkwebinformer.com/w3c-breached-through-critical-nu-html-checker-rce-flaw/"
+    },
+    {
+     "name": "W3C incident report",
+     "url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/"
+    },
+    {
+     "name": "GitHub advisory GHSA-h42g-x9f9-rgvr",
+     "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s4",
+   "category": "threat-intel",
+   "short": "Update: Redis creds used for access",
+   "title": "Update: Redis confirms credentials exposed in its development-systems breach were used for unauthorized access, and attempts continue; 8.4 MB of backups from 26 entry-level customer databases were taken",
+   "summary": "Redis' incident update says credentials exposed when its development systems were breached were used for unauthorized access and that attempts to use them continue, The Hacker News reports (Dec 23). Redis has restricted the access it found and is checking that affected credentials and sessions can no longer be used; it has not said which systems they unlocked, when the access began or who was behind it. Timeline per Redis: on Dec 13 the attacker read stored credentials from a service Redis uses to manage test results, using a compromised access key; on Dec 14 compromised GitHub tokens were used to plant malicious workflows, which ran in internal repositories and exposed a limited number of credentials. The attacker retrieved 8.4 MB of backup data from 26 entry-level customer databases obtained through third-party services; owners were contacted, and no production database was affected. Redis also blocked automated password-guessing against Redis Cloud sign-in but did not link it to the intruder. It found no evidence its published software was modified; earlier advice to pin versions released before Dec 14 no longer applies, but Redis Open Source users must remove the old packages.redis.io signing key and configure the replacement.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html"
+    },
+    {
+     "name": "Redis incident update",
+     "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"
+    }
+   ],
+   "update": true
+  },
+  {
+   "id": "s5",
+   "category": "threat-intel",
+   "short": "PyMilvus 3.0.6 stealer via CI bot",
+   "title": "PyMilvus 3.0.6 shipped a credential stealer through the project's own release workflow and PyPI Trusted Publishing for about 30 minutes; a bug stopped it sending data. Separately, Open Interpreter repos got secret-dumping workflows",
+   "summary": "PyPI package pymilvus 3.0.6 carried a stealer for about 30 minutes on Dec 22, The Hacker News reports, citing Aikido, Endor Labs, JFrog, OX Security, SafeDep, Socket and StepSecurity. A single commit (89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be) by the project's GitHub automation account sre-ci-robot added over 160 lines to pymilvus/__init__.py as a 'module initialization update', and the existing release workflow published it via Trusted Publishing (3.1.0rc122 also reached TestPyPI). The code runs on `import pymilvus` and targets cloud credentials, source-control tokens, environment variables and authentication material for AI developer tools including Claude Code, Gemini CLI, OpenCode and OpenClaw, to be sent to 131.162.125[.]176:8080. SafeDep's Kunal Singh: 'The stealer has a bug. It crashes while collecting files and never reaches the code that sends them.' The last safe version is 3.0.5. Separately, SafeDep reported that a GitHub account with write access pushed workflows to dump CI secrets from three openinterpreter repositories, targeting 22 secrets; one run reached the production-release environment and requested 13. Its branch names follow a pattern similar to the Redis incident; the article links the pattern to ARTEX, but SafeDep says the evidence does not prove an agent or a single operator. No attribution.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s6",
+   "category": "threat-intel",
+   "short": "DarkSword/Coruna iOS kits on news sites",
+   "title": "iVerify: at least 19 news outlets in nine countries, including Khaleej Times, served the DarkSword and Coruna iOS exploit kits through hidden iframes to steal keychains, messages and crypto wallets",
+   "summary": "iVerify found nine news sites in the UAE, Turkey, Argentina, Venezuela, Nigeria and Georgia serving iOS exploit kits, The Hacker News reports (Dec 23); its head of threat intelligence Austin Larsen puts the total at 'at least 19 news outlets across nine countries', including ten brands hit by the November Optimizely supply-chain attack. At Khaleej Times, all 37 JavaScript files on its CDN carried a hidden iframe to the exploit router from Nov 28 to Dec 10. The router picks a kit by iOS version: DarkSword for iOS 18.1.1, 18.4.0-18.6.2 and 18.7.0-18.7.2; Coruna (decoy only) for 13.0-17.2.1; nothing for iOS 26 and later. The JavaScript stealer targets iCloud Keychain, SMS/iMessage/WhatsApp/Telegram, Mail, Notes, Safari data, Wi-Fi passwords and crypto wallets (OKX, Bitget, Solflare, Cake, Stack, Bitbill). iVerify attributes the activity with moderate confidence to a financially motivated, primarily Chinese-speaking ecosystem in which several affiliates share one kit, and assesses with moderate confidence that the Optimizely and news-site campaigns draw on the same toolset. Kaspersky separately reported Coruna and DarkSword used against crypto wallets and Instagram and Telegram accounts. Site owners should search templates and plugins for 'weifile' and '/channel/'; iPhone users should update and consider Lockdown Mode.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"
+    },
+    {
+     "name": "Kaspersky press release (Coruna/DarkSword)",
+     "url": "https://www.kaspersky.com/about/press-releases/kaspersky-uncovers-iphone-attacks-using-coruna-and-darksword-to-steal-cryptocurrency-and-hijack-instagram-and-telegram-accounts"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s7",
+   "category": "threat-intel",
+   "short": "Demon Cookies AiTM kit; bank vishing kit",
+   "title": "ZeroBEC: 'Demon Cookies' phishing kit fakes a browser-side verification code, then hijacks Microsoft 365 sessions past MFA; urlscan finds a cloaked kit aimed at about 40 US and UK banks",
+   "summary": "ZeroBEC describes Demon Cookies, an adversary-in-the-middle kit seen in a Dec 11 campaign that used a fake Adobe Sign 'funding agreement' and a calendar invite, The Hacker News reports (Dec 22). Victims enter an email and a nine-digit code that is generated and checked in the browser, not by Microsoft (it does not use the OAuth device flow), and are then sent to a Microsoft 365 lookalike that captures the session, which is how it gets past MFA. The admin panel (v3.5.9) was hosted in France at 94.154.32[.]198 with six more panels in other countries; ZeroBEC found code overlap with the DEBULL tool and suspects AI-assisted development. Phishing domains: noacss[.]pk and 98oiukjq.f1maimigp[.]com. Separately, urlscan reported a cloaked kit targeting about 40 UK and US banks that shows phishing pages only to operator-approved visitors, asks for credentials, OTP, SSN, card details and ATM PIN, and appears to support live vishing; a Telegram bot sells $350 access keys for 'fraud alert' call campaigns.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s8",
+   "category": "threat-intel",
+   "short": "USPS contains attack; Cabal claims",
+   "title": "USPS says it contained a cyberattack after finding suspicious activity on servers; a new extortion group calling itself the Cabal posted a small sample of allegedly stolen data (unverified)",
+   "summary": "The US Postal Service said it identified suspicious activity on its servers and took steps to 'investigate, contain, and remediate the activity', that remediation is in place, that there is no sign of a widespread attack on the enterprise, and that systems remain operational for the holidays, The Record reports (Dec 22). It did not say when the breach happened or answer questions about the hackers' post. A group calling itself the Cabal, described as a new extortion group, posted a small sample of allegedly stolen data on the dark web; the claim is unverified and USPS has not confirmed what, if anything, was taken. The Cabal has also claimed recent breaches of DoorDash and Nestlé. The Record lists USPS as the latest federal agency to disclose a cyberattack after State, Treasury, Defense, Transportation, Justice and Agriculture.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s9",
+   "category": "research",
+   "short": "DNSSEC cross-zone wildcard poisoning",
+   "title": "Research (ACM CCS 2026): a child-zone registrant can make BIND, Unbound, PowerDNS Recursor and Knot Resolver return forged, DNSSEC-'authenticated' answers for nonexistent parent-zone names; fixes are out, Knot's without a CVE",
+   "summary": "Unit 42 with Purdue, UT Dallas and UC Irvine modeled 10 of 41 DNSSEC RFCs in SAPIC+ and checked 23 security properties with Tamarin and ProVerif ('Mind the Gap', ACM CCS 2026; Unit 42 write-up Dec 22). Seventeen hold; of six that fail, three are new. The main one is cross-zone wildcard cache poisoning: with a signed child zone, a parent NSEC record covering the target name and a resolver with aggressive synthesis enabled, a resolver returns forged answers for nonexistent parent-zone names with the AD bit set; no on-path position or key compromise is needed. It does not work against NSEC3-denied zones (1,309 of 1,438 TLDs, 91.0%, use NSEC3). CVEs: BIND CVE-2026-11721 (fixed 9.20.26, 9.21.24), Unbound CVE-2026-44690 (1.25.2), PowerDNS Recursor CVE-2026-52688 (5.2.12, 5.3.9, 5.4.4); Knot Resolver fixed in 6.4.1 with no CVE. ISC and PowerDNS scored it 7.5. A May 1 scan found 3,742 of 62,618 validating open resolvers (6.0%) synthesizing from cached NSEC; no in-the-wild exploitation is reported. The Hacker News notes BIND's advisory names no fixed 9.18 release and that some Debian 12 packages are listed as vulnerable.",
+   "sources": [
+    {
+     "name": "Unit 42",
+     "url": "https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/"
+    },
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s10",
+   "category": "research",
+   "short": "1.16M gRPC endpoints, many open",
+   "title": "Research (USENIX Security 2027): an IPv4-wide scan finds over 1.16 million reachable gRPC endpoints; of 3,953 private-intended ones probed, 83.8% speak plaintext and 29.6% answer without credentials",
+   "summary": "'Beyond the Trust Boundary' (arXiv 2612.36058, listed Dec 23, accepted at USENIX Security 2027) scanned the full public IPv4 space and found over 1.16 million Internet-reachable gRPC endpoints. The authors enumerated APIs on 14,050 endpoints and matched at least one service on 8,344 to a known application. Probing 3,953 endpoints across 14 applications meant to be private, they found 83.8% reachable over plaintext and 1,171 (29.6%) accepting the selected probe without credentials. The root cause, they say, is that authentication and encryption are documented as required but 'both are frequently disabled by default'. They report disclosing to all affected parties.",
+   "sources": [
+    {
+     "name": "arXiv 2612.36058",
+     "url": "https://arxiv.org/abs/2612.36058"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s11",
+   "category": "defense",
+   "short": "HoneyAgent: tripwires for hijacked agents",
+   "title": "Research: honey-tools with lure descriptions caught 47% of hijacked LLM-agent runs versus 17% for honey-data alone, but fired on up to 16% of clean runs; decoy-aware injections cut detection to 15-33%",
+   "summary": "'HoneyAgent' (arXiv 2612.36015, listed Dec 23) ran 8,832 AgentDojo runs with GPT-4o-mini, GPT-6 Luna and Qwen2.5-32B. GPT-4o-mini made attacker-directed calls in 57% of attacked runs while AgentDojo counted only 20% as successful, which the authors say shows 'success-based evaluation hides much of what a monitor must catch'. Detection rose from 17% of hijacks with honey-data alone to 47% with lure-described honey-tools, but the more attractive decoys also fired on up to 16% of clean runs. A decoy-aware injection cut detection to 15-33%, though per-session honey-data still fired. They call tripwires 'a cheap monitor that adds no model calls' whose value depends on the workload and how decoys are described.",
+   "sources": [
+    {
+     "name": "arXiv 2612.36015",
+     "url": "https://arxiv.org/abs/2612.36015"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s12",
+   "category": "cyber-finance",
+   "short": "Guitar Center: 4.37M cards stolen",
+   "title": "Guitar Center says attackers stole an encryption key and payment card data covering every online order from 2015 to Nov 27, 2026; Oregon counts 4,372,397 people affected",
+   "summary": "Guitar Center's breach notices (filed in Iowa, Massachusetts, Vermont and Oregon) say attackers used an API key embedded in a legacy cloud application to reach an internal search component, then exploited a vulnerability in a publicly reachable legacy server to access the e-commerce transaction database and take data out, The Record reports (Dec 22). They stole an encryption key that unlocked the card numbers. Exposed: card numbers, names, mailing and email addresses, phone numbers and expiration dates, but not security codes; the file covers every online order from 2015 through Nov 27, 2026. Oregon officials put the count at 4,372,397 people; about 87% of affected Iowa residents had only expired cards in the file. Guitar Center told its payment processor and the card brands so issuers can monitor or reissue cards, reported to the FBI, took the vulnerable proxy server and other unused legacy components offline, rotated credentials and removed sensitive records from log destinations. No group has claimed it.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s13",
+   "category": "cyber-finance",
+   "short": "AdvancedMD outage, class action",
+   "title": "AdvancedMD's cloud platform for 65,000+ practitioners has been offline since Dec 17 after 'unauthorized activity'; restoration slipped and practices filed a proposed class action over lost revenue",
+   "summary": "AdvancedMD, a Utah healthcare software provider whose cloud platform reportedly serves more than 65,000 practitioners, 14,000 practices and 900 billing firms, took the platform offline on Dec 17 after identifying unauthorized activity in its infrastructure, Dark Web Informer reports citing the company and SecurityWeek. Records, e-prescribing, telehealth, patient portals, billing, insurance claims and eligibility checks are affected; a phased restoration announced Dec 20 was postponed on Dec 21 and the platform was still down Dec 22. AdvancedMD believes PHI and PII were not involved (unconfirmed), all users must reset passwords, and eligible practitioners got 30 days of free e-prescribing via DrFirst's iPrescribe. A proposed class action (D. Utah, 2:26-cv-01282) filed Dec 21 by Big Horn Basin Children's Clinic and two Heelex entities alleges losses from cancelled appointments, staffing costs and billing disruption; the allegations are unadjudicated. No ransomware group has claimed it and the vector is undisclosed.",
+   "sources": [
+    {
+     "name": "Dark Web Informer",
+     "url": "https://darkwebinformer.com/advancedmd-cyberattack-disrupts-us-healthcare-practices/"
+    },
+    {
+     "name": "AdvancedMD incident resource center",
+     "url": "https://info.advancedmd.com/security-incident-response-resource-center.html"
+    },
+    {
+     "name": "SecurityWeek",
+     "url": "https://www.securityweek.com/cyberattack-disrupts-healthcare-platform-used-by-65000-us-practitioners/"
+    }
+   ],
+   "update": false
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "name": "Storm-3429",
+   "type": "actor"
+  },
+  {
+   "id": "e2",
+   "name": "Ivanti cloud ITSM",
+   "type": "company"
+  },
+  {
+   "id": "e3",
+   "name": "Microsoft Entra ID / Graph",
+   "type": "tool"
+  },
+  {
+   "id": "e4",
+   "name": "T1098.001 Additional Cloud Credentials",
+   "type": "technique"
+  },
+  {
+   "id": "e5",
+   "name": "ARTEX",
+   "type": "tool"
+  },
+  {
+   "id": "e6",
+   "name": "ScyllaDB",
+   "type": "company"
+  },
+  {
+   "id": "e7",
+   "name": "Jenkins",
+   "type": "tool"
+  },
+  {
+   "id": "e8",
+   "name": "SSRF",
+   "type": "technique"
+  },
+  {
+   "id": "e9",
+   "name": "W3C",
+   "type": "company"
+  },
+  {
+   "id": "e10",
+   "name": "Nu HTML Checker RCE (GHSA-h42g-x9f9-rgvr)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e11",
+   "name": "Redis",
+   "type": "company"
+  },
+  {
+   "id": "e12",
+   "name": "GitHub workflows / CI secrets",
+   "type": "technique"
+  },
+  {
+   "id": "e13",
+   "name": "pymilvus 3.0.6 stealer",
+   "type": "malware"
+  },
+  {
+   "id": "e14",
+   "name": "PyPI Trusted Publishing",
+   "type": "tool"
+  },
+  {
+   "id": "e15",
+   "name": "DarkSword",
+   "type": "malware"
+  },
+  {
+   "id": "e16",
+   "name": "Coruna",
+   "type": "malware"
+  },
+  {
+   "id": "e17",
+   "name": "Chinese-speaking fraud ecosystem (iVerify)",
+   "type": "actor"
+  },
+  {
+   "id": "e18",
+   "name": "News media",
+   "type": "sector"
+  },
+  {
+   "id": "e19",
+   "name": "Crypto wallets",
+   "type": "crypto-asset"
+  },
+  {
+   "id": "e20",
+   "name": "Demon Cookies",
+   "type": "tool"
+  },
+  {
+   "id": "e21",
+   "name": "AiTM session theft",
+   "type": "technique"
+  },
+  {
+   "id": "e22",
+   "name": "Banks (US/UK)",
+   "type": "sector"
+  },
+  {
+   "id": "e23",
+   "name": "The Cabal",
+   "type": "actor"
+  },
+  {
+   "id": "e24",
+   "name": "USPS",
+   "type": "company"
+  },
+  {
+   "id": "e25",
+   "name": "DNSSEC aggressive synthesis",
+   "type": "research-topic"
+  },
+  {
+   "id": "e26",
+   "name": "CVE-2026-11721 / CVE-2026-44690 / CVE-2026-52688",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e27",
+   "name": "Insecure-by-default services",
+   "type": "research-topic"
+  },
+  {
+   "id": "e28",
+   "name": "Deception tripwires",
+   "type": "defense"
+  },
+  {
+   "id": "e29",
+   "name": "Hijacked LLM agents",
+   "type": "research-topic"
+  },
+  {
+   "id": "e30",
+   "name": "Guitar Center",
+   "type": "company"
+  },
+  {
+   "id": "e31",
+   "name": "Payment cards",
+   "type": "sector"
+  },
+  {
+   "id": "e32",
+   "name": "AdvancedMD",
+   "type": "company"
+  },
+  {
+   "id": "e33",
+   "name": "Healthcare",
+   "type": "sector"
+  },
+  {
+   "id": "e34",
+   "name": "Cloud credential theft",
+   "type": "technique"
+  },
+  {
+   "id": "e35",
+   "name": "Developer & AI-tool credentials",
+   "type": "sector"
+  }
+ ],
+ "edges": [
+  {
+   "source": "s1",
+   "target": "e1",
+   "relation": "activity tracked as",
+   "evidence": "s1: Microsoft names the cluster Storm-3429",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e2",
+   "relation": "stolen integration secrets from",
+   "evidence": "s1: client secrets came from Ivanti ITSM integrations",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e3",
+   "relation": "signs in as service principals via",
+   "evidence": "s1: app-only sign-ins and Graph reconnaissance",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e4",
+   "relation": "persists with",
+   "evidence": "s1: Microsoft maps secret/certificate additions to T1098.001",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e5",
+   "relation": "tooling named by Ivanti",
+   "evidence": "s1: Ivanti says AI tooling 'including at least ARTEX'",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e34",
+   "relation": "took storage keys and AKS creds",
+   "evidence": "s1: retrieved storage account keys and AKS admin credentials",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e6",
+   "relation": "victim",
+   "evidence": "s2: ScyllaDB control plane and 11 customers' clusters",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e7",
+   "relation": "admin token stolen from",
+   "evidence": "s2: SSRF leaked the Jenkins admin token; script console decrypted credentials",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e8",
+   "relation": "initial access via",
+   "evidence": "s2: SSRF in an internet-facing Jenkins status tool",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e34",
+   "relation": "cross-account AWS role sessions",
+   "evidence": "s2: sessions opened in customer-owned AWS accounts",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e9",
+   "relation": "victim",
+   "evidence": "s3: W3C breached for 32 hours",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e10",
+   "relation": "initial access via",
+   "evidence": "s3: pre-auth command execution in the public validator",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e11",
+   "relation": "victim",
+   "evidence": "s4: Redis development systems breached",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e12",
+   "relation": "malicious workflows planted",
+   "evidence": "s4: compromised GitHub tokens used to plant workflows on Dec 14",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e13",
+   "relation": "compromised release",
+   "evidence": "s5: pymilvus 3.0.6 carried a stealer for ~30 minutes",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e14",
+   "relation": "published via",
+   "evidence": "s5: release workflow used PyPI Trusted Publishing",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e12",
+   "relation": "secret-dumping workflows (Open Interpreter)",
+   "evidence": "s5: workflows targeted 22 CI secrets",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e35",
+   "relation": "targets",
+   "evidence": "s5: stealer targets cloud, SCM and AI coding-tool credentials",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "s4",
+   "relation": "branch-name pattern similar to",
+   "evidence": "s5: THN says the Open Interpreter branch names resemble the Redis incident",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e5",
+   "relation": "pattern linked to (unproven)",
+   "evidence": "s5: article links the naming pattern to ARTEX; SafeDep says evidence does not prove it",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e15",
+   "relation": "delivers",
+   "evidence": "s6: DarkSword served to iOS 18.x versions",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e16",
+   "relation": "delivers",
+   "evidence": "s6: Coruna decoy for iOS 13.0-17.2.1",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e17",
+   "relation": "attributed (moderate confidence) to",
+   "evidence": "s6: iVerify's attribution wording",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e18",
+   "relation": "watering holes on",
+   "evidence": "s6: at least 19 news outlets in nine countries",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e19",
+   "relation": "steals",
+   "evidence": "s6: stealer targets OKX, Bitget, Solflare and other wallets",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e20",
+   "relation": "kit",
+   "evidence": "s7: ZeroBEC's Demon Cookies",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e21",
+   "relation": "bypasses MFA by",
+   "evidence": "s7: lookalike login page captures the session",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e3",
+   "relation": "targets Microsoft 365 accounts",
+   "evidence": "s7: M365 session hijack",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e22",
+   "relation": "separate vishing kit targets",
+   "evidence": "s7: urlscan kit aimed at about 40 UK and US banks",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e24",
+   "relation": "victim",
+   "evidence": "s8: USPS contained the activity",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e23",
+   "relation": "claims breach (unverified)",
+   "evidence": "s8: the Cabal posted a small data sample",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e25",
+   "relation": "flaw in",
+   "evidence": "s9: aggressive synthesis enables cross-zone wildcard poisoning",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e26",
+   "relation": "assigned",
+   "evidence": "s9: BIND, Unbound and PowerDNS CVEs",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e27",
+   "relation": "measures",
+   "evidence": "s10: auth and TLS 'frequently disabled by default'",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e27",
+   "relation": "default-on feature at fault",
+   "evidence": "s9: aggressive synthesis is on by default in affected resolvers",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e28",
+   "relation": "evaluates",
+   "evidence": "s11: honey-data and honey-tools as tripwires",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e29",
+   "relation": "detects",
+   "evidence": "s11: 8,832 AgentDojo runs of hijacked agents",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e30",
+   "relation": "victim",
+   "evidence": "s12: Guitar Center notices",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e31",
+   "relation": "4,372,397 people's cards",
+   "evidence": "s12: Oregon count; card numbers decrypted with a stolen key",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e32",
+   "relation": "victim",
+   "evidence": "s13: AdvancedMD platform offline since Dec 17",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e33",
+   "relation": "disrupts",
+   "evidence": "s13: practices lose records, e-prescribing and billing",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "s2",
+   "relation": "same lesson: removing stolen creds isn't enough",
+   "evidence": "Analysis: Storm-3429 minted its own secrets; Scylla's deleted creds were never revoked",
+   "kind": "analysis"
+  },
+  {
+   "source": "s2",
+   "target": "s3",
+   "relation": "internet-facing tool -> stored creds -> lateral",
+   "evidence": "Analysis: both chains began at an exposed utility and spread via credentials found on servers",
+   "kind": "analysis"
+  },
+  {
+   "source": "s12",
+   "target": "s2",
+   "relation": "exposed legacy component -> stored key",
+   "evidence": "Analysis: Guitar Center's path (embedded API key, public legacy server, stolen encryption key) mirrors s2/s3",
+   "kind": "analysis"
+  },
+  {
+   "source": "s2",
+   "target": "s4",
+   "relation": "database vendors' build systems hit in Dec",
+   "evidence": "Analysis: both breaches started in dev/CI systems; no source links them",
+   "kind": "analysis"
+  },
+  {
+   "source": "s11",
+   "target": "s1",
+   "relation": "tripwires vs agent-driven intrusions",
+   "evidence": "Analysis: Storm-3429 used an AOF; decoy secrets in mailboxes it searches would be a cheap tripwire",
+   "kind": "analysis"
+  },
+  {
+   "source": "s6",
+   "target": "s7",
+   "relation": "both steal sessions/credentials for money",
+   "evidence": "Analysis: financially motivated theft of keychains, wallets, M365 sessions and bank logins",
+   "kind": "analysis"
+  },
+  {
+   "source": "s10",
+   "target": "s9",
+   "relation": "both: security that is optional or default-off",
+   "evidence": "Analysis: protocol security undermined by defaults",
+   "kind": "analysis"
+  },
+  {
+   "source": "s8",
+   "target": "s13",
+   "relation": "large US service providers, scope undisclosed",
+   "evidence": "Analysis: both disclosed incidents without vector, timing or data scope",
+   "kind": "analysis"
+  }
+ ],
+ "storylines": [
+  {
+   "id": "t1",
+   "name": "Credentials that outlive the cleanup",
+   "story_ids": [
+    "s1",
+    "s2",
+    "s3",
+    "s12"
+   ],
+   "summary": "Storm-3429 planted its own app secrets, ScyllaDB's attacker came back with deleted-but-valid credentials, W3C's intruder reused keys found on servers, and Guitar Center lost the key that decrypted its card data."
+  },
+  {
+   "id": "t2",
+   "name": "Hijacked build and release pipelines",
+   "story_ids": [
+    "s4",
+    "s5"
+   ],
+   "summary": "Redis confirms its leaked CI credentials were used, and PyMilvus' own release bot shipped a stealer aimed at developer and AI-tool credentials."
+  },
+  {
+   "id": "t3",
+   "name": "Stealing sessions and wallets",
+   "story_ids": [
+    "s6",
+    "s7"
+   ],
+   "summary": "Compromised news sites push iOS exploit kits that empty keychains and crypto wallets, and new kits hijack M365 sessions and phish bank customers."
+  },
+  {
+   "id": "t4",
+   "name": "Insecure defaults, measured",
+   "story_ids": [
+    "s9",
+    "s10",
+    "s11"
+   ],
+   "summary": "A default-on DNSSEC cache feature lets forged answers look authenticated, a million-plus gRPC endpoints often run without TLS or auth, and decoys are tested as a cheap monitor for hijacked agents."
+  },
+  {
+   "id": "t5",
+   "name": "Outages and claims",
+   "story_ids": [
+    "s8",
+    "s13"
+   ],
+   "summary": "USPS contains an attack claimed by the Cabal, and AdvancedMD's week-long outage leaves practices without records and billing."
+  }
+ ]
+}

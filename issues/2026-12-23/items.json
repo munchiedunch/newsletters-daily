@@ -1,0 +1,54 @@
+[
+ {
+  "title": "Update: Microsoft says Storm-3429 added its own client secrets and certificates to other apps in Ivanti customers' tenants, so rotating the stolen Ivanti credentials alone may not cut off access",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+ },
+ {
+  "title": "ScyllaDB attacker read data in 11 customers' clusters via an SSRF in an internet-facing Jenkins status tool, then got back in after containment with credentials that had been deleted from Jenkins but never revoked",
+  "url": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html"
+ },
+ {
+  "title": "W3C resets every account password after an attacker used a critical pre-auth RCE in the Nu HTML Checker (GHSA-h42g-x9f9-rgvr, no CVE) and stayed inside for 32 hours, copying password hashes and reading staff and board mailboxes",
+  "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
+ },
+ {
+  "title": "Update: Redis confirms credentials exposed in its development-systems breach were used for unauthorized access, and attempts continue; 8.4 MB of backups from 26 entry-level customer databases were taken",
+  "url": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html"
+ },
+ {
+  "title": "PyMilvus 3.0.6 shipped a credential stealer through the project's own release workflow and PyPI Trusted Publishing for about 30 minutes; a bug stopped it sending data. Separately, Open Interpreter repos got secret-dumping workflows",
+  "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+ },
+ {
+  "title": "iVerify: at least 19 news outlets in nine countries, including Khaleej Times, served the DarkSword and Coruna iOS exploit kits through hidden iframes to steal keychains, messages and crypto wallets",
+  "url": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"
+ },
+ {
+  "title": "ZeroBEC: 'Demon Cookies' phishing kit fakes a browser-side verification code, then hijacks Microsoft 365 sessions past MFA; urlscan finds a cloaked kit aimed at about 40 US and UK banks",
+  "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html"
+ },
+ {
+  "title": "USPS says it contained a cyberattack after finding suspicious activity on servers; a new extortion group calling itself the Cabal posted a small sample of allegedly stolen data (unverified)",
+  "url": "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity"
+ },
+ {
+  "title": "Research (ACM CCS 2026): a child-zone registrant can make BIND, Unbound, PowerDNS Recursor and Knot Resolver return forged, DNSSEC-'authenticated' answers for nonexistent parent-zone names; fixes are out, Knot's without a CVE",
+  "url": "https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/"
+ },
+ {
+  "title": "Research (USENIX Security 2027): an IPv4-wide scan finds over 1.16 million reachable gRPC endpoints; of 3,953 private-intended ones probed, 83.8% speak plaintext and 29.6% answer without credentials",
+  "url": "https://arxiv.org/abs/2612.36058"
+ },
+ {
+  "title": "Research: honey-tools with lure descriptions caught 47% of hijacked LLM-agent runs versus 17% for honey-data alone, but fired on up to 16% of clean runs; decoy-aware injections cut detection to 15-33%",
+  "url": "https://arxiv.org/abs/2612.36015"
+ },
+ {
+  "title": "Guitar Center says attackers stole an encryption key and payment card data covering every online order from 2015 to Nov 27, 2026; Oregon counts 4,372,397 people affected",
+  "url": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach"
+ },
+ {
+  "title": "AdvancedMD's cloud platform for 65,000+ practitioners has been offline since Dec 17 after 'unauthorized activity'; restoration slipped and practices filed a proposed class action over lost revenue",
+  "url": "https://darkwebinformer.com/advancedmd-cyberattack-disrupts-us-healthcare-practices/"
+ }
+]
