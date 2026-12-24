@@ -1,0 +1,85 @@
+{
+ "top_line": "Censys found an operator letting the PentestCode AI framework break into five download sites and swap their installers for a remote-access bot. The agent's own logs were left on the attacker's server. Omaha confirms INC ransomware extortion as Kansas becomes the third state to declare an emergency over AI-powered attacks, and Trellix HX, CatDV and Movable Type join the exploited list. On the money side, MoneyGram pays New York $5 million over a help-desk breach and Fidelity UK reports customer data taken.",
+ "notices": [
+  {
+   "level": "warn",
+   "text": "Not reachable this run: bleepingcomputer.com, vercel.com, papercut.com, cnbc.com and thestreet.com (blocked or outside the network allow-list), plus arXiv's RSS feed (the arXiv listing page worked). So these leads seen only in search results are <b>not</b> covered as stories: a PaperCut NG/MF advisory reportedly dated Dec 24 about exploited flaws with patches due Dec 28; card skimmers on DigiCert and Barnes &amp; Noble sites; Vercel's cleanup of malicious skills.sh agent skills (follow-up to the Dec 21 JFrog story); and Keycloak CVE-2026-127227, where exploitation reports conflict. Check the vendors' own advisories."
+  },
+  {
+   "level": "info",
+   "text": "Watch, not yet exploited: MongoDB Ops Manager CVE-2026-155101 lets an unauthenticated attacker set another local account's password, including the Global Owner, when self-registration is on (the default). Coverage cites no known exploitation as of Dec 22 (<a href=\"https://darkwebinformer.com/mongodb-ops-manager-flaw-cve-2026-155101-allows-takeover/\">Dark Web Informer</a>). Microsoft also published mitigations for the unpatched Windows SMB signing flaw CVE-2026-126983, which it says is publicly disclosed but not exploited (<a href=\"https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html\">THN</a>)."
+  },
+  {
+   "level": "info",
+   "text": "No new SEC 8-K Item 1.05 cybersecurity disclosures were found in EDGAR full-text search for Dec 21-24."
+  }
+ ],
+ "why": {
+  "s1": "The operator left the agent's own goal records and task logs behind, which shows plainly how an AI framework turns a short instruction into mass download poisoning. <b>Analysis:</b> if you grab games, ROMs or tools from mirror sites, check hashes against the original publisher and scan before running. If you host WordPress, patch WP Rocket and look for database triggers you didn't create.",
+  "s2": "It needs no exploit, only a fake invoice and a user who keeps clicking through UAC prompts, and the stolen browser cookies expose email and banking too. <b>Analysis:</b> alert on any new RMM agent (ManageEngine, MeshCentral) you didn't deploy. After an incident, remove the agent first, then sign out of every session.",
+  "s3": "Model hubs have become a test bed for attacks on the services that automatically fetch and load models. <b>Analysis:</b> if you load models from Hugging Face in a homelab (ComfyUI, LoRA tooling), prefer SafeTensors, never unpickle untrusted files, and block the cloud metadata IP and internal admin ports from the loader.",
+  "s4": "These are internet-facing management consoles with unauthenticated bugs that are already being exploited. A compromised Trellix HX console can push content to every endpoint it manages. <b>Analysis:</b> keep management interfaces on a separate network. If you self-host Movable Type, delete mt-wizard.cgi now.",
+  "s5": "A city government confirms data theft, and three states have declared emergencies over attacks their own orders describe as AI-powered. <b>Analysis:</b> if you filed a Kansas unemployment claim since mid-2018, watch for identity fraud and consider a credit freeze.",
+  "s6": "Malicious agent skills were the biggest supply-chain story this week, and this gives a free scanner with SARIF output that fits CI. <b>Analysis:</b> run it, or at least read the helper scripts, before installing any skill. Treat its LLM findings as hints, as the authors themselves do.",
+  "s7": "It quantifies how much of Monero's default 16-member ring privacy public mining data takes away. <b>Analysis:</b> this matters most to users who receive P2Pool payouts and then spend them.",
+  "s8": "It measures what defenders actually lose when an intruder deletes logs. Which techniques were used survives better than when they happened. <b>Analysis:</b> forward logs off-host (a SIEM or syslog box) so a local deletion can't erase your timeline.",
+  "s9": "A new domain-wide secret is coming to Active Directory, and it can be forged by anyone who holds the KDS root key. <b>Analysis:</b> nothing to do on production DCs yet, since the feature is off and only in previews. Add the krbdsvc account and the feature flag to your Server 2028 lab checklist, and treat KDS root key access like KRBTGT access.",
+  "s10": "Agent sandboxes now produce audit events that standard detections can use, and the post explains the traps: audit mode versus enforce mode, and inherited rules. <b>Analysis:</b> if you run coding agents at home, start in enforce mode for writes to services you only meant them to read.",
+  "s11": "As TLS 1.3 hides handshake fields, detection has to rely on flow behaviour. This approach is reported to survive obfuscation. <b>Analysis:</b> the results come from lab datasets, so treat this as a direction, not a drop-in tool.",
+  "s12": "Regulators are now putting a price on help-desk MFA resets, the same entry point seen at MGM and Clorox. <b>Analysis:</b> require callbacks to a known number or in-person checks before any MFA reset, including at small shops.",
+  "s13": "It is the third big UK investment platform this month, and it again came through an email or communications platform. The leaked data is enough for convincing phishing. <b>Analysis:</b> Fidelity UK customers should expect targeted messages that use their name and date of birth.",
+  "s14": "A signature only proves who signed a message, not what each implementation reads in it. That gap is a pattern any multi-implementation system can repeat. <b>Analysis:</b> differential parsing and checking that payouts are backed are cheap tests compared with a $7 million loss.",
+  "s15": "It is the first time the US has brought a suspected compound leader to trial, part of an FBI effort that claims $17 billion in seizures."
+ },
+ "connections": [
+  "<b>Sourced:</b> The Hacker News places PentestCode (S1) alongside ARTEX as agentic offensive frameworks, and Kansas's emergency order (S5) blames attacks 'powered by artificial intelligence'.",
+  "<b>Analysis:</b> S1's database triggers and S2's leftover RMM agent show the same thing: the obvious fix (clean the page, log out) does not remove the attacker. Remove the persistence first.",
+  "<b>Analysis:</b> S3 (poisoned model repos) and S6 (a scanner for agent skills) sit on the same AI supply-chain surface. S10's sandbox rules are a runtime backstop when pre-publication checks miss something.",
+  "<b>Analysis:</b> S2 and S12 both get around MFA without breaking it, one by stealing sessions and one by talking the help desk into resetting credentials.",
+  "<b>Analysis:</b> S7 and S14 are both crypto cases where public data or a valid signature means less than users assume. S15 and S14 together cover the two big ways crypto money is lost, fraud and protocol flaws."
+ ],
+ "markets": [
+  {
+   "label": "US close",
+   "figure": "S&P 500 7,378.44 (+0.82%); Nasdaq 25,028.96 (+1.14%); Dow 50,106.46 (+0.65%), first close above 50,000 since Dec 9",
+   "as_of": "close Wed Dec 23",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/stocks/articles/dow-closes-above-50-000-231032945.html"
+  },
+  {
+   "label": "Chips",
+   "figure": "Nvidia +4.4%, Broadcom +2.8%, Philadelphia Semiconductor Index +1.7% after -4.6% Tuesday on the House chip-export bill; late in the session Treasury Sec. Bessent said the US-China trade truce is extended to July 10, 2027",
+   "as_of": "close Wed Dec 23",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/stocks/articles/dow-closes-above-50-000-231032945.html"
+  },
+  {
+   "label": "Inflation and the Fed",
+   "figure": "Core PCE 3.4% y/y in November (highest since late 2023), headline 3.8%; Q3 GDP unrevised at 4.3%; Fed range 4.00-4.25% after Dec 9 hike",
+   "as_of": "released Wed Dec 23",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/stocks/articles/dow-closes-above-50-000-231032945.html"
+  },
+  {
+   "label": "Oil and volatility",
+   "figure": "WTI February crude $81.21 (-3.7%); VIX 15.68 (-9.6%), a one-month low; volume about 12.5B shares vs ~19B 20-day average",
+   "as_of": "close Wed Dec 23",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/stocks/articles/dow-closes-above-50-000-231032945.html"
+  },
+  {
+   "label": "Treasuries and dollar",
+   "figure": "10-year Treasury yield 4.86%, up nearly 140 bp in 2026; euro near year lows at $1.1067",
+   "as_of": "Asia session Thu Dec 24 (Reuters)",
+   "source_name": "Reuters via Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/stocks/articles/us-china-trade-truce-lends-033105868.html"
+  },
+  {
+   "label": "Futures",
+   "figure": "S&P 500, Nasdaq 100 and Dow futures each +0.3%; US exchanges close early today and are shut Friday",
+   "as_of": "5:50 a.m. ET Thu Dec 24",
+   "source_name": "Investing.com via Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-steady-wall-014356256.html"
+  }
+ ]
+}

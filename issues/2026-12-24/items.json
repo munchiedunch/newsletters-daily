@@ -1,0 +1,62 @@
+[
+ {
+  "title": "Censys: a Russian-language operator used the PentestCode AI framework to break into five gaming and software download sites and swap their downloads for a Windows remote-access bot",
+  "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html"
+ },
+ {
+  "title": "Acronis: fake business documents install a rogue ManageEngine agent, then WA Extractor and WA Sync copy WhatsApp Web sessions, cookies and saved passwords from Southeast Asian SMBs",
+  "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html"
+ },
+ {
+  "title": "JFrog: 40+ Hugging Face repositories from two linked accounts tested pickle payloads, malformed SafeTensors, SSRF probes and a possible file-swap trick against a model-ingestion backend, with fal.ai the likely target",
+  "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html"
+ },
+ {
+  "title": "Exploited now: NCSC-NL warns of three exploited Trellix HX console flaws including a CVSS 10.0 SSRF; CISA adds Quantum CatDV zero-days and Movable Type flaws to KEV with a Dec 26 deadline",
+  "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html"
+ },
+ {
+  "title": "Update: Omaha confirms it is being extorted by a ransomware gang that stole data, INC claims the attack, and Kansas becomes the third state to declare an emergency over AI-powered attacks on unemployment systems",
+  "url": "https://therecord.media/omaha-cyberattack-ransomware-nebraska"
+ },
+ {
+  "title": "Research: SkillSpector, an open-source pre-publication scanner for AI agent skills, checks instructions, metadata, permissions, dependencies and helper code together and outputs SARIF and a 0-100 risk score",
+  "url": "https://arxiv.org/abs/2612.38115"
+ },
+ {
+  "title": "Research (FC 2027): public mining-reward data halves some Monero rings and links inputs across rings; P2Pool outputs are 4.65% of ring members but appear in 55.92% of regular transactions",
+  "url": "https://arxiv.org/abs/2612.38402"
+ },
+ {
+  "title": "Research: when an APT deletes its own log traces, investigators still recover which techniques were used far better than the timeline; most damage comes from the attacker knowing its own footprint",
+  "url": "https://arxiv.org/abs/2612.38725"
+ },
+ {
+  "title": "Huntress: Windows Server 2028 previews hide a 'Global Kerberos SPN' feature whose krbdsvc account is a KRBTGT-shaped shared secret; a forged ticket opened C$ on a lab DC",
+  "url": "https://www.huntress.com/blog/global-kerberos-spn-krbdsvc"
+ },
+ {
+  "title": "Elastic: 11 detection rules use NVIDIA OpenShell's sandbox audit trail to catch AI agent abuse such as suspicious egress, blocked API writes and policy failures",
+  "url": "https://www.elastic.co/security-labs/threat-command/nvidia-openshell-ai-agent-abuse"
+ },
+ {
+  "title": "Research: ARTS learns benign TLS 1.3 flow behaviour without labels or decryption and flags C2, holding a mean F1 above 0.97 even when traffic is obfuscated",
+  "url": "https://arxiv.org/abs/2612.39344"
+ },
+ {
+  "title": "MoneyGram agrees to a $5 million New York DFS settlement over its 2024 breach, in which attackers talked the IT help desk into resetting employee credentials",
+  "url": "https://therecord.media/moneygram-new-york-state-5-million-settlement"
+ },
+ {
+  "title": "Update: Fidelity International says customers' names, emails, dates of birth and postcodes were taken through a platform it uses to email UK investing customers, the third major UK investment platform breach this month",
+  "url": "https://therecord.media/fidelity-uk-investment-platform-data-breach"
+ },
+ {
+  "title": "Kaspersky: the July Verus-Ethereum bridge theft (about $7.32-7.54 million) used validly signed notarizations that Verus and Ethereum parsed into different state roots, plus a missing check that payouts were backed",
+  "url": "https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/"
+ },
+ {
+  "title": "The US extradites alleged Myanmar scam compound boss Su Yuanmiao from Japan, the first suspected leader of Southeast Asia's scam industry brought to the US",
+  "url": "https://therecord.media/alleged-scam-compound-boss-su-yuanmiao-extradited-to-us"
+ }
+]
