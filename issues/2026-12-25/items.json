@@ -1,0 +1,62 @@
+[
+ {
+  "title": "Microsoft reads agentic attackers' own conversations: one CyberStrikeAI install spent about $30 over five days against 25 financial-institution hostnames, and an ARTEX task summary claims 19.25 million records exported in nine minutes",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"
+ },
+ {
+  "title": "Gen Digital: North Korea-linked Lazarus deployed a from-scratch rewrite of its BLINDINGCAN backdoor on a machine in Japan, now with X25519/ChaCha20 crypto, libcurl transport, indirect syscalls and the ChromElevator browser-password tool",
+  "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html"
+ },
+ {
+  "title": "Google finds a backdoor in Debian's anacron 2.3-46 through 2.3-53 (CVE-2026-159651), also shipped in Ubuntu 26.10; it runs a 4 KB payload matching one SHA-256 hash as root",
+  "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
+ },
+ {
+  "title": "Adoptium's bot accounts printed CI secrets into public GitHub logs; a Temurin 17 marketplace listing was then re-signed with the leaked key and pointed at an outside host for about four minutes, and the download API is offline",
+  "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+ },
+ {
+  "title": "Exploited now: PaperCut warns of 'AI-generated, multi-step' attacks chaining unpatched NG/MF zero-days against internet-facing servers; fixes land Dec 28 at 23:00 UTC, so block internet access now",
+  "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html"
+ },
+ {
+  "title": "Hewa Network: the people who hijacked The Intercept's Signal tip-line username kept mainland China office hours and picked up a GPS-tracked decoy hard drive in London",
+  "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html"
+ },
+ {
+  "title": "AI middleware firm PromptLayer shuts down permanently after an attacker stole customers' stored AI-provider API keys through a provider-integration flaw and an over-permissioned service account",
+  "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html"
+ },
+ {
+  "title": "Research: in about four in ten of 12,646 public GitHub Agentic Workflows runs that proposed changes, the agent ran code it never submitted; such 'ephemeral software' can read job secrets while the shell check, firewall and threat detector see nothing wrong",
+  "url": "https://arxiv.org/abs/2612.41217"
+ },
+ {
+  "title": "Research: two agent add-ons from different 'carriers' (a skill, a memory entry, an MCP tool) can each pass review yet break a security boundary together; CrossCraft's pairs worked in 50.8% of runs and evaded each carrier's best detector",
+  "url": "https://arxiv.org/abs/2612.41397"
+ },
+ {
+  "title": "Research: an iOS certificate-parsing bug (CVE-2026-114015, fixed in iOS 27.3.1) let a nearby attacker pose as the phone's owner over AirDrop and push a PDF that opened without a tap, even on Contacts Only",
+  "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
+ },
+ {
+  "title": "Anthropic: open-source maintainers patched 21,337 issues reported by its opt-in OSS Scanner since October, with a 4.7-day median fix time for high and critical findings",
+  "url": "https://www.anthropic.com/research/oss-scanner-dec-2026"
+ },
+ {
+  "title": "Research: TriageGuard turns a Windows or Linux memory image into a cited risk score, recovers live AES, ChaCha20 and RSA keys, and lets an LLM write the report only from numbered findings; 0 of 90 injection attempts got through its defences",
+  "url": "https://arxiv.org/abs/2612.40402"
+ },
+ {
+  "title": "Card skimmers delivered over WebRTC hit 300+ payment pages (Guardio's 'PartyLine') and DigiCert and Barnes & Noble via vendor scripts (Sansec's 'QuickFetch'); researchers say a checkout page opening WebRTC is an incident",
+  "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html"
+ },
+ {
+  "title": "Coinbase notifies a small group of customers after a breach at identity-verification vendor AU10TIX; a Texas filing counts 17,382 affected Texans",
+  "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html"
+ },
+ {
+  "title": "Research: a dataset of 2,050 blockchain application attacks (over $11 billion reported losses) finds business-logic and access-control flaws have overtaken reentrancy and oracle manipulation, and Tornado Cash is the top funding source and destination",
+  "url": "https://arxiv.org/abs/2612.40408"
+ }
+]

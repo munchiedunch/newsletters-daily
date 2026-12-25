@@ -1,0 +1,82 @@
+{
+ "top_line": "Google found a backdoor hidden for a year in Debian's anacron, shipped as root in Ubuntu 26.10, and Adoptium's leaked CI keys were used to re-sign a Temurin download listing. PaperCut warns that AI-generated attacks are exploiting unpatched NG/MF zero-days, with fixes not due until Dec 28, and Microsoft shows an agent campaign against 25 banks that cost about $30. On the money side, WebRTC card skimmers have spread to 300+ payment pages, and Coinbase data was exposed through KYC vendor AU10TIX.",
+ "notices": [
+  {
+   "level": "warn",
+   "text": "Not reachable this run: bleepingcomputer.com (bot challenge), securityweek.com article pages (403), and gendigital.com, openwall.com, papercut.com, safedep.io, stepsecurity.io, calif.io, guard.io, sansec.io and hewa.is (outside the network allow-list). Stories S2-S6, S10 and S13 therefore rely on The Hacker News' reporting of that primary research; primary links are included for checking. Leads seen only as headlines and <b>not</b> covered: KFC Japan's breach notice (up to 17.45 million customers) and a Singapore healthcare breach affecting 1.1 million people."
+  },
+  {
+   "level": "info",
+   "text": "Policy: the Pentagon's new cyber strategy introduces 'cyber effects as a service', recruiting pre-qualified private firms to carry out offensive operations under department oversight; the 15-page document does not say which firms or which agency oversees them (<a href=\"https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking\">The Record</a>)."
+  },
+  {
+   "level": "info",
+   "text": "Brief follow-up (Dec 12 story): The Hacker News reports the Chaos ransomware operation taken down in November is now confirmed to be run by the group previously known as BlackSuit and Royal, linked by German police to over 670 victims and more than $370 million in damages (<a href=\"https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html\">THN</a>)."
+  },
+  {
+   "level": "info",
+   "text": "No new CISA KEV additions since Dec 23 (federal deadline for Quantum CatDV and Movable Type is Dec 26), and no new SEC 8-K Item 1.05 cybersecurity disclosures in EDGAR full-text search for Dec 22-25."
+  }
+ ],
+ "why": {
+  "s1": "It is rare evidence of what agentic attacks cost and how they go wrong: about $30 of tokens against 25 banks, plus agents that hallucinate and 'decide for themselves'. <b>Analysis:</b> cheap failure means attackers can retry endlessly, so volume-based alerts (an app suddenly reading millions of rows) matter more than catching any single exploit.",
+  "s2": "Lazarus kept the operator-facing commands and swapped all the crypto, transport and evasion, so detections built on old network patterns will miss it. <b>Analysis:</b> hunt for AppVShNotify.exe or wkspbroker.exe running from %LOCALAPPDATA% subfolders and for unexpected LSA security packages.",
+  "s3": "A backdoor sat for a year in a root-run default package in a current Ubuntu release, echoing XZ Utils. <b>Analysis:</b> if you run Ubuntu 26.10 or any Debian system with anacron 2.3-46 to 2.3-53 (check with <code>dpkg -l anacron</code>), update to the reverted build and check /tmp for 4 KB anacron-* files.",
+  "s4": "A widely used JDK's distribution channel was signed with a stolen key, and the only thing that stopped a bad download was the unchanged checksum. <b>Analysis:</b> verify Temurin downloads by SHA-256 and GPG, pin container digests from before Dec 24, and block *.dnslog.cn on build runners as the researchers advise.",
+  "s5": "An exploited print server with no patch for four days, during the holidays, in a product attackers mass-exploited in September. <b>Analysis:</b> if a homelab or small office exposes PaperCut to the internet, take it off now and check lib-ext/ and server.log before patching on Dec 28.",
+  "s6": "It shows state-linked operators running a hijacked newsroom tip line for months to catch sources. <b>Analysis:</b> anyone publishing a Signal username for tips should confirm it still points to their account and publish a safety number or alternate channel.",
+  "s7": "A breach killed the company outright, and customers' keys for paid AI services are now in an attacker's hands. <b>Analysis:</b> if you ever stored provider keys in PromptLayer, revoke them now and check provider billing for unexpected usage.",
+  "s8": "It measures a blind spot in agent CI: the code that touches secrets often never appears in the patch or the detector's view. <b>Analysis:</b> give agent CI jobs no secrets they do not need, and log egress outside the agent's container.",
+  "s9": "Reviewing each skill or MCP tool alone is not enough when two clean-looking add-ons combine into an attack. <b>Analysis:</b> limit how many third-party add-ons an agent loads at once, especially from different sources.",
+  "s10": "A zero-click delivery route on iPhones that the advisory barely described, plus routes that patching does not close. <b>Analysis:</b> update every device on the same Apple Account, and set AirDrop to Receiving Off when you are not using it.",
+  "s11": "It is real data on whether AI-reported bugs get fixed: about a third of high and critical reports are patched, in under five days at the median. <b>Analysis:</b> self-selection means these rates are an upper bound for the wider ecosystem.",
+  "s12": "Memory holds the keys and tokens that decide ransomware recovery, and this pipeline keeps the LLM from inventing or being steered by the evidence. <b>Analysis:</b> the design (LLM writes only from cited findings) is a good pattern for any AI-written incident report.",
+  "s13": "Card theft has moved into channels most web monitoring never sees, including government tax and benefits portals. <b>Analysis:</b> if you run a shop or payment page, alert on any RTCPeerConnection on checkout; as a shopper, virtual or single-use card numbers limit the damage.",
+  "s14": "KYC vendors hold ID documents for many financial firms, so one vendor breach spreads across platforms. <b>Analysis:</b> affected Coinbase users should expect targeted phishing that uses real identity details.",
+  "s15": "It gives a single, linked dataset for DeFi losses, showing where defenders should look now (logic and access control) and how fast incidents surface publicly."
+ },
+ "connections": [
+  "<b>Sourced:</b> PaperCut says Anthropic's security research lab helped reproduce the exploit chains (S5), the same lab whose OSS Scanner results appear in S11.",
+  "<b>Analysis:</b> S1 and S5 show AI agents making exploitation cheap and fast: about $30 for a multi-day bank campaign, and fixes weaponized within 24 to 48 hours.",
+  "<b>Analysis:</b> S3, S4 and S7 are trust failures in delivery channels: a maintainer commit, project bot accounts and an over-permissioned service account. S8 shows AI agents adding a new way for CI secrets to leak unseen.",
+  "<b>Analysis:</b> S6 and S10 both abuse how a messaging tool decides who someone is, while S2's new BLINDINGCAN uses ChaCha20 sessions and in-memory plugins, the kind of evidence S12's pipeline recovers from RAM.",
+  "<b>Analysis:</b> cyber x finance. S13's skimmers and S14's KYC breach both came through a third-party vendor, S1's agents targeted banks and merchants, and S15 shows access-control and logic flaws now drive DeFi losses."
+ ],
+ "markets": [
+  {
+   "label": "US close (abbreviated session)",
+   "figure": "S&P 500 7,430.93 (+0.7%); Dow 50,539.15 (+0.9%); Nasdaq 25,187.15 (+0.6%); Russell 2000 2,701.40 (+0.5%)",
+   "as_of": "close Thu Dec 24",
+   "source_name": "AP via Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-182648531.html"
+  },
+  {
+   "label": "Week and year",
+   "figure": "S&P 500 +1.8% week, +8.6% YTD; Dow +1.9% week, +5.2% YTD; Nasdaq +1.2% week, +8.4% YTD; second straight weekly gain; US markets closed Dec 25",
+   "as_of": "close Thu Dec 24",
+   "source_name": "AP via Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-182648531.html"
+  },
+  {
+   "label": "Yields, oil, bitcoin",
+   "figure": "10-year Treasury yield 5.03%; crude oil $80.93 (-0.44%); bitcoin $49,685 (+2.38%)",
+   "as_of": "Yahoo Finance quote board, Dec 24 (untimed)",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-holiday-shortened-141511313.html"
+  },
+  {
+   "label": "Chips and trade policy",
+   "figure": "Congress passed a broader chip export control bill on Tuesday, hitting chip stocks that day; the President warned it 'could drive these stocks down very substantially' (as reported by CNBC)",
+   "as_of": "Dec 24, 8:15 AM CST",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-holiday-shortened-141511313.html"
+  },
+  {
+   "label": "Cybersecurity M&A",
+   "figure": "Palo Alto Networks to acquire AI pentesting firm Terra Security in a reported $500 million deal, adding it to Cortex",
+   "as_of": "Dec 24",
+   "source_name": "SecurityWeek",
+   "source_url": "https://www.securityweek.com/palo-alto-networks-to-acquire-terra-security-in-reported-500-million-deal/"
+  }
+ ]
+}
