@@ -1,0 +1,50 @@
+[
+ {
+  "title": "Censys: an operator ran an AI-assisted WordPress file-upload campaign from an Indonesian university's hijacked OPNsense firewall, scanning 351,000+ sites for one plugin and planting the 'Alfa Team' web shell",
+  "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+ },
+ {
+  "title": "Acronis: 'Cinnabar Starling', an AI-augmented intrusion campaign against US policy organizations, defense research institutions and cross-strait groups, ran CyberStrike AI and Xalgorix from its staging server",
+  "url": "https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/"
+ },
+ {
+  "title": "Agentic attack frameworks, by the numbers: an ARTEX fork (AntiFox) used for Microsoft 365 and Entra ID persistence, Cloudflare sees AOFs hitting non-production environments and logic flaws, and Unit 42 counts a 113% rise in exposed AOF platforms",
+  "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+ },
+ {
+  "title": "Coinbase says a deposit-processing bug was exploited on Christmas morning to take 'a small amount' of its corporate cash; on-chain trackers put about $85.6 million in withdrawals, which Coinbase has not confirmed",
+  "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html"
+ },
+ {
+  "title": "Italian payments group Nexi says attackers took card data from about 42,000 transactions, in some cases with CVVs and contact details; it detected the intrusion on Dec 10",
+  "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html"
+ },
+ {
+  "title": "Update: WebRTC card skimmers reach named victims: Australian retailer Supré says 32,000+ customers' cards may be stolen (Nov 10 to Dec 24), and Electrolux shuts payments on five Australian stores after a skimmer sat there about four months",
+  "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html"
+ },
+ {
+  "title": "INTERPOL's Operation HAECHI-VII across 48 jurisdictions identifies 5,760 suspects, seizes about $142 million and blocks roughly 163,000 bank accounts tied to cyber-enabled fraud",
+  "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html"
+ },
+ {
+  "title": "Research: LLM judges that guard agent-to-agent commerce approve 'record-anchored claims' (a genuine record wrong in one detail); they approved up to 96% of late refunds framed as on time",
+  "url": "https://arxiv.org/abs/2612.39883"
+ },
+ {
+  "title": "Research: published SynthID-Text output is enough to detect the watermark without the key (AUROC 0.973) and, with a searchable seed, recover an effective key to forge it; wider seeds do not help",
+  "url": "https://arxiv.org/abs/2612.40475"
+ },
+ {
+  "title": "Research: testing system-level AI agents on shipping phones (Huawei Celia, Doubao, Step Amoo, Siri AI, Gemini Screen Automation and others) finds unauthenticated IPC, plaintext shadow logs, UI race windows and weak cloud isolation alongside prompt injection",
+  "url": "https://arxiv.org/abs/2612.40648"
+ },
+ {
+  "title": "Defense research: 'code-site threat obligations' tell a coding agent which input is attacker-controlled before it edits a function, beating a plain security reminder by 13 to 17 points across three models, if the advisor may answer NONE",
+  "url": "https://arxiv.org/abs/2612.40693"
+ },
+ {
+  "title": "Research (accepted, Journal of Network and Computer Applications): NIPoK-SE replaces Open Banking passwords and bearer artifacts with a Schnorr proof of knowledge, so a leaked credential database gives no way to impersonate customers",
+  "url": "https://arxiv.org/abs/2612.41413"
+ }
+]

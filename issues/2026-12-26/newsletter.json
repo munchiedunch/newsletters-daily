@@ -1,0 +1,85 @@
+{
+ "top_line": "Coinbase says a deposit-processing bug was exploited on Christmas morning to take some of its own corporate cash; on-chain trackers estimate about $85.6 million, a figure Coinbase has not confirmed. Payments group Nexi disclosed card data from about 42,000 transactions, and WebRTC skimmers now have named victims in Supré and Electrolux Australia. On the threat side, Censys and Acronis show two separate AI-assisted crews working WordPress, one from a hijacked university firewall.",
+ "notices": [
+  {
+   "level": "warn",
+   "text": "Holiday-slow window: US markets, CISA, the SEC and most vendor blogs were quiet Dec 24-26. Not reachable this run (outside the network allow-list or 403): censys.com, acronis.com, blog.cloudflare.com, nexi.it / nexigroup.com, ohey.ca, interpol.int, abc.net.au, cointelegraph.com, lookonchain.com and other crypto-news sites, securelist.com, welivesecurity.com, sekoia.io, specterops.io, Project Zero, plus bleepingcomputer.com and securityweek.com article pages. S1-S7 therefore rely on The Hacker News' reporting of that primary material; primary links are included for checking."
+  },
+  {
+   "level": "warn",
+   "text": "Watch, not yet exploited (homelab-relevant): <b>Adminer 6.3.4</b> fixes a 9.8-rated pre-auth RCE through the PostgreSQL PDO driver (GHSA-ppcf-545x-q33p, no CVE yet); the advisory includes a working proof of concept, and at THN's check the official Docker image's <code>latest</code> tag still pointed at vulnerable 6.3.2, so check the version inside the container and restrict access to the login page (<a href=\"https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html\">THN</a>, <a href=\"https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p\">advisory</a>). Separately, a researcher reports three <b>wolfSSL</b> client-certificate (mTLS) bypasses fixed in 5.9.4 and 5.9.6 with no dedicated CVEs; stock 5.9.4 still carries one (<a href=\"https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html\">THN</a>)."
+  },
+  {
+   "level": "info",
+   "text": "Catch-up lead from Dec 23, not covered earlier: French accounting-software maker Cegid took two bank-connection platforms offline after a cyberattack, and online bank Qonto says 'low-value testing attempts' were made on a very limited number of business accounts through the Cegid link; about 22,000 Qonto customers cannot sync or pay through it (<a href=\"https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm\">The Record</a>)."
+  },
+  {
+   "level": "info",
+   "text": "No new CISA KEV additions since Dec 23 (catalog version 2026.12.23), and no SEC 8-K Item 1.05 cybersecurity disclosures in EDGAR full-text search for Dec 23-26. arXiv published no new cs.CR listing on Dec 26; today's research items come from the Dec 25 listing, minus the four papers covered yesterday."
+  }
+ ],
+ "why": {
+  "s1": "It shows how cheap mass exploitation has become: one operator, AI-written scanners and a borrowed firewall against hundreds of thousands of sites. <b>Analysis:</b> if you run WordPress, keep upload plugins patched, block PHP execution in upload folders at the web server (not only via .htaccess), and look for unexpected .htaccess files under wp-content/uploads.",
+  "s2": "A state-aligned campaign used off-the-shelf AI pentest platforms plus an automated exploit-writing pipeline against policy and defense targets. <b>Analysis:</b> exposed staging servers keep giving defenders visibility into these operations; the same WordPress and Next.js exposure matters for small orgs, not just big targets.",
+  "s3": "It gives defenders concrete trend data: agent frameworks are spreading fast and favour non-production systems, bulk credentials and logic flaws. <b>Analysis:</b> put dev and staging environments behind the same MFA and logging as production, and review new Entra app consents and SharePoint bulk downloads.",
+  "s4": "A major exchange lost its own money to a logic bug rather than a break-in, on a holiday. <b>Analysis:</b> the loss figure is unconfirmed; watch for Coinbase's own number and any SEC 8-K, and note COIN's first trading session since the exploit is Dec 28.",
+  "s5": "A large European processor leaked card data including some CVVs. <b>Analysis:</b> strong customer authentication limits in-store and app fraud, but card-not-present merchants without 3-D Secure remain exposed, so affected cardholders should watch statements and consider reissue.",
+  "s6": "The WebRTC skimmers covered yesterday now have tens of thousands of confirmed potential victims and months-long dwell times. <b>Analysis:</b> merchants should alert on any RTCPeerConnection or unexpected WebSocket on checkout pages and lock third-party scripts with SRI or a CSP; shoppers can limit damage with virtual cards.",
+  "s7": "It shows the scale of fraud proceeds moving through ordinary bank accounts (163,000 blocked) and how often crypto now features. <b>Analysis:</b> the 'escrow' scam targeting holders of devalued tokens is a pattern worth knowing if you hold illiquid crypto.",
+  "s8": "As companies let agents approve refunds and deals for each other, the judge model becomes a fraud target that single-message tests miss. <b>Analysis:</b> keep hard, rule-based checks (dates, amounts, expiry) outside the LLM judge.",
+  "s9": "Watermarks are a key policy tool for labelling AI text; this shows a widely deployed scheme leaks its key through the text it marks. <b>Analysis:</b> treat a missing or present SynthID-Text watermark as weak evidence on its own.",
+  "s10": "Phone assistants that can tap and type across apps sit next to banking apps and 2FA codes. <b>Analysis:</b> until vendors fix these classes, limit which apps a system agent can act in and keep it away from banking and authenticator apps.",
+  "s11": "It is a cheap, training-free way to stop coding agents dropping security checks, with honest numbers on the cost to legitimate behaviour. <b>Analysis:</b> the 'advisor may say NONE' rule is a useful pattern for any always-on security prompt.",
+  "s12": "Credential-database leaks are behind much account takeover in finance; this design makes a leaked database useless for impersonation, with formal proofs and near-Ed25519 speed."
+ },
+ "connections": [
+  "<b>Sourced:</b> The Hacker News reports S1 and S2 together: both campaigns use AI tooling against WordPress, and S2's operator ran CyberStrike AI, one of the AOF platforms Unit 42 counts in S3.",
+  "<b>Sourced:</b> S6's KghRtc is the same crew Sansec calls QuickFetch, covered Dec 25 for DigiCert and Barnes & Noble skimming.",
+  "<b>Analysis:</b> S3 says agent frameworks now favour business-logic flaws; S4 (a deposit-crediting bug) and S8 (judges approving claims that are wrong in one detail) are both logic failures in money flows. There is no evidence AI was used in S4.",
+  "<b>Analysis:</b> cyber x finance. S5 and S6 expose card data at the processor and the checkout, S7 shows where fraud proceeds go, and S12 offers a design where a leaked credential store cannot be used to impersonate customers."
+ ],
+ "markets": [
+  {
+   "label": "US markets",
+   "figure": "Closed Fri Dec 25 for Christmas; last session (abbreviated) S&P 500 7,430.93, Dow 50,539.15, Nasdaq 25,187.15; next session Mon Dec 28",
+   "as_of": "close Thu Dec 24",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/"
+  },
+  {
+   "label": "Coinbase (COIN)",
+   "figure": "$101.72 (+3.6% from $98.23) at the last close, before the Christmas Day exploit (S4) was disclosed",
+   "as_of": "close Thu Dec 24, 1:00 PM EST",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/COIN/"
+  },
+  {
+   "label": "Bitcoin",
+   "figure": "$49,373.54 (-0.74%); briefly crossed $50,000 overnight into Christmas, per search-result coverage",
+   "as_of": "Dec 26, ~13:12 UTC",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/"
+  },
+  {
+   "label": "Ether",
+   "figure": "$1,578.89 (-0.58%); the S4 withdrawals were reportedly swapped into 42,454 ETH",
+   "as_of": "Dec 26, 13:12 UTC",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/ETH-USD/"
+  },
+  {
+   "label": "Cybersecurity ETF (CIBR)",
+   "figure": "$119.20 (+0.8% from $118.21)",
+   "as_of": "close Thu Dec 24",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/CIBR/"
+  },
+  {
+   "label": "Rates and commodities",
+   "figure": "10-year Treasury yield 5.03%; gold $3,646.70; crude oil $80.93",
+   "as_of": "last quotes on Yahoo Finance board, Dec 26 ~13:12 UTC",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/"
+  }
+ ]
+}
