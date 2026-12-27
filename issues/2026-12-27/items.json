@@ -1,0 +1,34 @@
+[
+ {
+  "title": "Catch-up (Dec 23): Unit 42's 2026 recap: an AI-assisted intrusion ran 50+ ATT&CK techniques in 10 hours, The Gentlemen offers affiliates a 90% cut, and Teams 'help desk' chats target identity systems",
+  "url": "https://unit42.paloaltonetworks.com/2026-insights-wrapped/"
+ },
+ {
+  "title": "TRM Labs: US, UK and EU issued 73 crypto-linked sanctions designations in 2026 (up about 70% from 43), while inflows to sanctioned entities fell about 32% to $59.9 billion as enforcement shifted to whole networks",
+  "url": "https://www.trmlabs.com/resources/blog/us-uk-and-eu-crypto-sanctions-designations-rose-70-in-2026-as-enforcement-moved-to-networks"
+ },
+ {
+  "title": "Catch-up (Dec 23): Huntress MSP incident-response playbook: 'upwards of 90%' of the panel's cases start with a VPN intrusion, so ship edge-device logs to a SIEM and audit MFA exceptions; bring in counsel before investigating",
+  "url": "https://www.huntress.com/blog/an-msp-incident-response-playbook"
+ },
+ {
+  "title": "Kaspersky: building OS vulnerability detection exposed messy source data: Windows has no single record of installed updates, MSRC fix versions can be wrong, and some Linux vendors hide status in XML comments",
+  "url": "https://securelist.com/operation-system-vulnerability-management/122477/"
+ },
+ {
+  "title": "Research: Auth2State tests whether AI agents' memory respects users' changing permissions; with Mem0's default ingestion, stores were 37-57 points less privacy-compliant for every one of nine models, and expired memories stayed readable by ID",
+  "url": "https://arxiv.org/abs/2612.40465"
+ },
+ {
+  "title": "Research (ICSE 2027): judge prompt-injection robustness by whether an injected instruction changes an agent's privileged actions; on six code agents the method lands 0.05 from marker-based scores, where a tool-name baseline is 0.15 off",
+  "url": "https://arxiv.org/abs/2612.40396"
+ },
+ {
+  "title": "Research: a study of threat-intelligence programs at regulated Australian financial institutions finds an 'inverted intelligence model': requirements start in the technology group and flow up, with no feedback loop",
+  "url": "https://arxiv.org/abs/2612.40085"
+ },
+ {
+  "title": "Research (vendor systems paper): 'headless data mediation' binds each AI-agent data request to an identity and a purpose and caps answers and records per principal, to limit what one stolen identity can pull",
+  "url": "https://arxiv.org/abs/2612.41280"
+ }
+]
