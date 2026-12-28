@@ -1,0 +1,52 @@
+[
+ {
+  "id": "s1",
+  "title": "Mistral AI says an intruder reached some Vibe coding-agent sandboxes created Nov 3-4, which may have held customer code, uploaded files and session history; affected users are told to rotate stored secrets",
+  "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+ },
+ {
+  "id": "s2",
+  "title": "Kraków's city hall cuts its IT off from the internet after a Dec 23-24 cyberattack that disrupted documents, payments, parking and the mKraków app; the city cannot rule out theft of residents' data",
+  "url": "https://therecord.media/krakow-poland-cyberattack-outages"
+ },
+ {
+  "id": "s3",
+  "title": "Catch-up (Dec 22): Elastic: KongTuke ClickFix lures install SUOMIRAT, a Rust backdoor with an operator-triggered SMB worm and a module that watches NodeSnake- and InterlockRAT-style Node.js implants",
+  "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke"
+ },
+ {
+  "id": "s4",
+  "title": "Claim (unverified): an actor using the handle 'retroxil' offers 9.4 million rows it says come from registrar OnlineNIC, including WHOIS contacts, account data and 21,807 payment-card rows; OnlineNIC has not confirmed",
+  "url": "https://darkwebinformer.com/onlinenic-data-breach-9-4m-records-allegedly-for-sale/"
+ },
+ {
+  "id": "s5",
+  "title": "Halo takes every hosted HaloPSA instance offline after a public no-login exploit chain ('Halo2Shell'); Huntress sees no exploitation yet and publishes hunting cues for self-hosted servers",
+  "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+ },
+ {
+  "id": "s6",
+  "title": "Kaspersky: a field guide to C2 channels (reverse and bind shells, beaconing, LOLC2 through GitHub or Telegram, dead-drop resolvers, P2P, domain fronting, SOCKS) and the network signals that give each away",
+  "url": "https://securelist.com/tr/how-malware-communicates-with-c2-servers/122579/"
+ },
+ {
+  "id": "s7",
+  "title": "Catch-up (Dec 23): an attack on French accounting-software maker Cegid takes its bank-connectivity platforms offline; online bank Qonto saw 'low-value testing attempts' on a very limited number of accounts through the link",
+  "url": "https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm"
+ },
+ {
+  "id": "s8",
+  "title": "Catch-up (Dec 22): Huntress follows APAC scam money: Mastercard ties about 250 fake storefronts to $50 million in transactions, and the UK NCA alleges Ekaterina Zhdanova laundered ransomware-linked funds",
+  "url": "https://www.huntress.com/blog/declassified-apac-follow-the-money"
+ },
+ {
+  "id": "s9",
+  "title": "Research: Hair and Sahai base public-key encryption on the worst-case hardness of an NP-complete lattice problem (n^(1/2−ε)-GapSVP), under a subexponential-time assumption, and say an AI system found the main results",
+  "url": "https://arxiv.org/abs/2612.40922"
+ },
+ {
+  "id": "s10",
+  "title": "Research: many radio-fingerprint classifiers mostly read the DC offset, which a transmitter can move; a bias of about 1.1% of DAC scale let one radio mimic another, and 16 of 18 re-implemented classifiers failed",
+  "url": "https://arxiv.org/abs/2612.40416"
+ }
+]

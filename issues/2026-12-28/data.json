@@ -1,0 +1,743 @@
+{
+ "date": "2026-12-28",
+ "stories": [
+  {
+   "id": "s1",
+   "category": "threat-intel",
+   "short": "Mistral Vibe sandboxes breached",
+   "title": "Mistral AI says an intruder reached some Vibe coding-agent sandboxes created Nov 3-4, which may have held customer code, uploaded files and session history; affected users are told to rotate stored secrets",
+   "summary": "An unidentified intruder reached a limited number of sandboxes used by Mistral AI's Vibe coding assistant in early November; only sandboxes created on November 3 and 4 and active during the attack were reachable. Depending on the task, a sandbox could hold customer source code cloned from GitHub, files uploaded to Vibe, and Vibe session content and history. Sandboxes also carry a GitHub token that lets the agent clone, push and open pull requests as the user (it cannot bypass branch protections). Mistral says it contained the access within hours, revoked the stolen 'system credentials' (its wording to AFP), shut down affected sandboxes, and cannot confirm what data was present or copied. It emailed affected customers about a week ago, with no entry on its security advisories page as of Monday. How the intruder got in, when it was discovered and how many customers are affected are not disclosed; THN found no public evidence of a stolen token being used. GitHub's seven-day Git-event retention for Nov 3-4 has already expired, so THN advises mapping the tasks run in those sandboxes, rotating any credentials they could use, reviewing the Mistral GitHub App's grants, and preserving other logs before they age out.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+    },
+    {
+     "name": "Le Figaro (AFP)",
+     "url": "https://www.lefigaro.fr/secteur/high-tech/ia-incident-de-securite-en-novembre-chez-mistral-qui-a-depuis-renforce-sa-plateforme-20261227"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s2",
+   "category": "threat-intel",
+   "short": "Kraków city hall cyberattack",
+   "title": "Kraków's city hall cuts its IT off from the internet after a Dec 23-24 cyberattack that disrupted documents, payments, parking and the mKraków app; the city cannot rule out theft of residents' data",
+   "summary": "A cyberattack on Kraków's municipal administration on December 23-24 disrupted most electronic services: issuing documents, certificates and decisions, payments at city offices, email and phone contact, and the mKraków app used to pay for parking, buy transit passes and reach some benefit programmes. As a precaution the city disconnected its IT infrastructure from the internet; officials say most systems are technically working and much of the disruption comes from that step, and they report no evidence of encryption or widespread data destruction. The city is investigating whether personal data was taken ('we cannot rule out this possibility'), has not said who is behind it, and gave no restoration timeline. The Record notes a run of recent Polish incidents (the grid operator's website, Orlen, Tauron, a government business portal, LOT) and says it is unclear whether they are connected.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/krakow-poland-cyberattack-outages"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s3",
+   "category": "threat-intel",
+   "short": "SUOMIRAT via KongTuke ClickFix",
+   "title": "Catch-up (Dec 22): Elastic: KongTuke ClickFix lures install SUOMIRAT, a Rust backdoor with an operator-triggered SMB worm and a module that watches NodeSnake- and InterlockRAT-style Node.js implants",
+   "summary": "Elastic Security Labs tracks KongTuke, a traffic distribution system on compromised (often WordPress) sites, as the delivery layer for SUOMIRAT. Visitors get ClickFix lures telling them to paste a command into the Run dialog; curl.exe or bitsadmin fetch a bootstrap that stages a signed Embarcadero executable (vclreg.exe) and the SUOMIRAT module in %APPDATA%\\Microsoft\\Windows\\Themes, strips Mark-of-the-Web and side-loads the DLL. The Rust agent is manually mapped in memory, talks HTTPS with X25519/HKDF and ChaCha20-Poly1305, uses a DGA, and supports shell, PowerShell, BOF, screenshot and many persistence options. Its worm task is operator-driven (SMB 445 probing, share and AD discovery, script injection) and was not seen in telemetry. Elastic assesses 'with high confidence' that its Node.js monitoring targets NodeSnake- and InterlockRAT-related implants, but says evidence 'does not establish' that SUOMIRAT installs them. Sinkhole data showed 170 IPs in 10 countries over two weeks (about 79% US, 14% Canada), which Elastic reads as opportunistic. The post lists detection rules, a YARA rule, hunting queries, IOCs and ATT&CK mappings (e.g. T1204.004, T1568.002, T1021.002).",
+   "sources": [
+    {
+     "name": "Elastic Security Labs",
+     "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s4",
+   "category": "cyber-finance",
+   "short": "OnlineNIC data-sale claim",
+   "title": "Claim (unverified): an actor using the handle 'retroxil' offers 9.4 million rows it says come from registrar OnlineNIC, including WHOIS contacts, account data and 21,807 payment-card rows; OnlineNIC has not confirmed",
+   "summary": "Dark Web Informer reports a sale listing by an actor using the handle 'retroxil' for a database allegedly from OnlineNIC, an ICANN-accredited US domain registrar: 9,417,937 rows across six tables, including 8,995,900 WHOIS contact rows, 102,279 customer accounts, 21,807 payment-card rows, 113,099 account balances and 20,431 PayPal billing rows, with fields such as MD5 password hashes and domain passwords. No price is stated. Dark Web Informer found card numbers partly masked in samples, at least one entry that looks like test data, and no security codes; the latest sample date is December 6, 2026. It rates the claim unverified and found no public confirmation from OnlineNIC as of December 27. Row counts, data source, age and validity are all unconfirmed.",
+   "sources": [
+    {
+     "name": "Dark Web Informer",
+     "url": "https://darkwebinformer.com/onlinenic-data-breach-9-4m-records-allegedly-for-sale/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s5",
+   "category": "defense",
+   "short": "Halo2Shell: HaloPSA offline",
+   "title": "Halo takes every hosted HaloPSA instance offline after a public no-login exploit chain ('Halo2Shell'); Huntress sees no exploitation yet and publishes hunting cues for self-hosted servers",
+   "summary": "Researcher Sean Bales published an exploit chain for the HaloPSA service-desk platform, widely used by MSPs, on GitHub around 20:35 UTC on December 27. It starts at the unauthenticated /api/tickets endpoint, where an unsafe SQL lookup can create an administrator API application, then writes files and runs code through wkhtmltoimage; Bales reached SYSTEM against HaloPSA 2.250.112 (rated 9.8; no CVE assigned). Halo applied WAF rules, then at 22:37 UTC took all hosted instances offline across the UK, EU, Canada, US, Asia-Pacific and South Africa, validated a fix for the original flaw at 00:03 and confirmed further valid findings; no restoration time was given and no fixed self-hosted build was named. Huntress had not seen exploitation in partner environments (it found about 56 likely HaloPSA servers with its agent) and lists cues: the Halo2Shell/1.0 user agent, anonymous POST /api/Tickets followed by /api/EmailTemplate/preview, unexpected admin API apps named HALOPSA-OP-*, unexpected admin password resets, w3wp.exe > wkhtmltoimage.exe > cmd.exe > powershell.exe, and outbound TCP 4444. Self-hosted operators are told to block POSTs to /api/tickets and /api/kbarticle/vote or take the server offline, preserve logs before patching, and not test with the public exploit, which resets an admin password.",
+   "sources": [
+    {
+     "name": "Huntress",
+     "url": "https://www.huntress.com/blog/halo2shell-halopsa"
+    },
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s6",
+   "category": "defense",
+   "short": "How C2 traffic gives itself away",
+   "title": "Kaspersky: a field guide to C2 channels (reverse and bind shells, beaconing, LOLC2 through GitHub or Telegram, dead-drop resolvers, P2P, domain fronting, SOCKS) and the network signals that give each away",
+   "summary": "A Kaspersky threat-response post (Dec 28) sorts command-and-control into seven patterns and pairs each with detection ideas, using examples from Metasploit, AdaptixC2, Cobalt Strike, Mythic's Athena agent with a GitHub profile, Havoc, Poseidon, Armored Likho's BusySnake RAT (Telegram bot C2), PassiveNeuron's NeuralExecutor (GitHub-hosted dead-drop resolver) and Storm-2603's in-memory web-shell module. Advice: write network rules for artifacts such as shell specifications or Base64 agent messages; detect beaconing from timing combined with session length, data volume and request structure, because jitter defeats interval-only checks; for LOLC2, correlate request sequences to one repository and the objects created; for dead-drop resolvers, look for the follow-on connection to the resolved address; for P2P, watch unusual internal host-to-host traffic; for domain fronting, flag TLS SNI and HTTP Host mismatches; and use packet-structure rules for SOCKS5 handshakes. It names no ATT&CK IDs.",
+   "sources": [
+    {
+     "name": "Kaspersky Securelist",
+     "url": "https://securelist.com/tr/how-malware-communicates-with-c2-servers/122579/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s7",
+   "category": "cyber-finance",
+   "short": "Cegid bank links hit; Qonto tested",
+   "title": "Catch-up (Dec 23): an attack on French accounting-software maker Cegid takes its bank-connectivity platforms offline; online bank Qonto saw 'low-value testing attempts' on a very limited number of accounts through the link",
+   "summary": "Cegid, a Lyon-based accounting and payroll software maker with 750,000 customers in 130 countries, detected an incident on December 20 and took two platforms offline: CRB (Cegid Relations Bancaires) and CSB (Cegid Serveur Bancaire), which carry bank statements and payment orders between banks and accounting software. Qonto, a French online bank for small businesses and freelancers, reported 'low-value testing attempts' on a 'very limited' number of customer accounts through the Cegid connection, said its own systems were not compromised, and suspended the connection; it would not say whether any attempt succeeded. About 3% of Qonto's customers (roughly 22,000) cannot sync transactions or pay through the link, with no restoration date. The Record lists other recent French banking incidents (Thémis Banque, BRED, and a November third-party attack on Crédit Mutuel Arkéa with a preliminary €220 million loss per Paris prosecutors) and says there is no indication they are connected.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s8",
+   "category": "cyber-finance",
+   "short": "Following APAC scam money",
+   "title": "Catch-up (Dec 22): Huntress follows APAC scam money: Mastercard ties about 250 fake storefronts to $50 million in transactions, and the UK NCA alleges Ekaterina Zhdanova laundered ransomware-linked funds",
+   "summary": "A Huntress 'Declassified' piece traces cybercrime money across Asia-Pacific. Mastercard's anti-scam team bought a 'Wuffy' robot puppy advertised at $30, linked about 250 storefronts to the same operator and tied $50 million in transactions to their merchant IDs (likely more); the acquiring bank terminated the merchant, but similar shops reappear. The Australian Bureau of Statistics found about 3.2 million Australians experienced personal fraud in 2024-25. On laundering, the UK National Crime Agency (Operation Destabilise) alleges that Russian national Ekaterina Zhdanova moved ransomware-linked funds, including attempts through the sanctioned Garantex exchange, and swapped crypto for cash from UK drug gangs; the piece says she is in custody in Paris awaiting trial. It also cites AUSTRAC's Fintel Alliance exposing a $62 million ATM laundering syndicate in Melbourne (Operation Taipan).",
+   "sources": [
+    {
+     "name": "Huntress",
+     "url": "https://www.huntress.com/blog/declassified-apac-follow-the-money"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s9",
+   "category": "research",
+   "short": "PKE from an NP-complete problem",
+   "title": "Research: Hair and Sahai base public-key encryption on the worst-case hardness of an NP-complete lattice problem (n^(1/2−ε)-GapSVP), under a subexponential-time assumption, and say an AI system found the main results",
+   "summary": "Isaac M. Hair and Amit Sahai (arXiv, Dec 24) build public-key encryption whose security rests on the worst-case hardness of n^(1/2−ε)-GapSVP in the Euclidean norm, a promise problem they previously showed NP-hard. The scheme is Regev's with an exponential modulus and is perfectly correct; it is secure against polynomial-time adversaries if no classical randomized algorithm solves the problem in time 2^(n^(1/2+ε)(ln n)^C)·poly(b) at infinitely many ranks. The abstract says the main results were discovered by an AI system (Codex / ChatGPT) in conversations with the authors, and calls the manuscript a preliminary draft to be revised.",
+   "sources": [
+    {
+     "name": "arXiv 2612.40922",
+     "url": "https://arxiv.org/abs/2612.40922"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s10",
+   "category": "research",
+   "short": "Radio fingerprints are movable",
+   "title": "Research: many radio-fingerprint classifiers mostly read the DC offset, which a transmitter can move; a bias of about 1.1% of DAC scale let one radio mimic another, and 16 of 18 re-implemented classifiers failed",
+   "summary": "Radio-frequency fingerprinting identifies a transmitter from hardware imperfections, assuming they are hard to fake. With twelve identical software-defined radios, the authors show a transmitter can be identified from the DC offset of a single 2.8 ms frame (median accuracy 0.9915), and that injecting a small constant bias (about 1.1% of full DAC scale) makes one radio's offset mimic another's without hurting communication, over cable and air. Of eighteen re-implemented published classifiers, sixteen could no longer identify a transmitter that shifted its offset, including eleven whose papers never discuss DC offset. Removing the DC offset from every frame defeats the attack at some cost in accuracy; the authors recommend it so systems rely on impairments a transmitter cannot easily control.",
+   "sources": [
+    {
+     "name": "arXiv 2612.40416",
+     "url": "https://arxiv.org/abs/2612.40416"
+    }
+   ],
+   "update": false
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "name": "Mistral AI",
+   "type": "company"
+  },
+  {
+   "id": "e2",
+   "name": "Vibe agent sandboxes",
+   "type": "tool"
+  },
+  {
+   "id": "e3",
+   "name": "GitHub App tokens",
+   "type": "tool"
+  },
+  {
+   "id": "e4",
+   "name": "Credential rotation",
+   "type": "defense"
+  },
+  {
+   "id": "e5",
+   "name": "Kraków, Poland",
+   "type": "region"
+  },
+  {
+   "id": "e6",
+   "name": "Local government",
+   "type": "sector"
+  },
+  {
+   "id": "e7",
+   "name": "Internet disconnection",
+   "type": "defense"
+  },
+  {
+   "id": "e8",
+   "name": "SUOMIRAT",
+   "type": "malware"
+  },
+  {
+   "id": "e9",
+   "name": "KongTuke TDS",
+   "type": "tool"
+  },
+  {
+   "id": "e10",
+   "name": "ClickFix (paste-and-run)",
+   "type": "technique"
+  },
+  {
+   "id": "e11",
+   "name": "Elastic Security Labs",
+   "type": "company"
+  },
+  {
+   "id": "e12",
+   "name": "NodeSnake / InterlockRAT",
+   "type": "malware"
+  },
+  {
+   "id": "e13",
+   "name": "HTTPS beaconing + DGA",
+   "type": "technique"
+  },
+  {
+   "id": "e14",
+   "name": "Kaspersky",
+   "type": "company"
+  },
+  {
+   "id": "e15",
+   "name": "LOLC2 / dead-drop resolvers",
+   "type": "technique"
+  },
+  {
+   "id": "e16",
+   "name": "C2 frameworks (Cobalt Strike, Havoc, Mythic)",
+   "type": "tool"
+  },
+  {
+   "id": "e17",
+   "name": "Halo2Shell (HaloPSA)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e18",
+   "name": "Huntress",
+   "type": "company"
+  },
+  {
+   "id": "e19",
+   "name": "MSPs",
+   "type": "sector"
+  },
+  {
+   "id": "e20",
+   "name": "IIS log + process-tree hunting",
+   "type": "defense"
+  },
+  {
+   "id": "e21",
+   "name": "Cegid",
+   "type": "company"
+  },
+  {
+   "id": "e22",
+   "name": "Qonto",
+   "type": "company"
+  },
+  {
+   "id": "e23",
+   "name": "Bank connectivity (CRB/CSB)",
+   "type": "sector"
+  },
+  {
+   "id": "e24",
+   "name": "Supplier compromise",
+   "type": "technique"
+  },
+  {
+   "id": "e25",
+   "name": "OnlineNIC",
+   "type": "company"
+  },
+  {
+   "id": "e26",
+   "name": "retroxil",
+   "type": "actor"
+  },
+  {
+   "id": "e27",
+   "name": "Payment card data",
+   "type": "sector"
+  },
+  {
+   "id": "e28",
+   "name": "Ekaterina Zhdanova",
+   "type": "actor"
+  },
+  {
+   "id": "e29",
+   "name": "Garantex",
+   "type": "company"
+  },
+  {
+   "id": "e30",
+   "name": "UK NCA",
+   "type": "regulator"
+  },
+  {
+   "id": "e31",
+   "name": "Mastercard",
+   "type": "company"
+  },
+  {
+   "id": "e32",
+   "name": "Australia / APAC",
+   "type": "region"
+  },
+  {
+   "id": "e33",
+   "name": "Lattice crypto (GapSVP)",
+   "type": "research-topic"
+  },
+  {
+   "id": "e34",
+   "name": "AI-assisted discovery",
+   "type": "research-topic"
+  },
+  {
+   "id": "e35",
+   "name": "RF fingerprinting",
+   "type": "research-topic"
+  },
+  {
+   "id": "e36",
+   "name": "DC-offset removal",
+   "type": "defense"
+  },
+  {
+   "id": "e37",
+   "name": "Network C2 detection",
+   "type": "defense"
+  },
+  {
+   "id": "e38",
+   "name": "Dark Web Informer",
+   "type": "company"
+  }
+ ],
+ "edges": [
+  {
+   "source": "s1",
+   "target": "e1",
+   "relation": "incident at",
+   "evidence": "s1: Mistral confirmed an intrusion into Vibe sandboxes",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e2",
+   "relation": "reached",
+   "evidence": "s1: sandboxes created Nov 3-4 and active during the attack were reachable",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e3",
+   "relation": "exposed",
+   "evidence": "s1: sandboxes carry a GitHub token that can clone, push and open PRs as the user",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e4",
+   "relation": "advises",
+   "evidence": "s1: affected users told to revoke and replace credentials stored in sandboxes",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e24",
+   "relation": "example of",
+   "evidence": "s1: a hosted AI tool with access to customers' repositories was the point of compromise",
+   "kind": "analysis"
+  },
+  {
+   "source": "s2",
+   "target": "e5",
+   "relation": "hit",
+   "evidence": "s2: Kraków city hall attacked Dec 23-24",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e6",
+   "relation": "targets",
+   "evidence": "s2: municipal services, documents and payments disrupted",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e7",
+   "relation": "responded with",
+   "evidence": "s2: city disconnected its IT from the internet as a precaution; officials say much of the disruption stems from that step",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e8",
+   "relation": "analyses",
+   "evidence": "s3: Elastic names the Rust backdoor SUOMIRAT",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e9",
+   "relation": "delivered by",
+   "evidence": "s3: KongTuke TDS on compromised sites is the delivery layer",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e10",
+   "relation": "uses",
+   "evidence": "s3: visitors are told to paste commands into the Run dialog",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e11",
+   "relation": "published by",
+   "evidence": "s3: Elastic Security Labs post, Dec 22",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e12",
+   "relation": "monitors",
+   "evidence": "s3: Elastic assesses with high confidence the Node.js module targets NodeSnake/InterlockRAT-related implants",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e13",
+   "relation": "C2 over",
+   "evidence": "s3: HTTPS with X25519/ChaCha20-Poly1305 and a DGA",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e14",
+   "relation": "published by",
+   "evidence": "s6: Kaspersky Securelist threat-response post, Dec 28",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e15",
+   "relation": "describes",
+   "evidence": "s6: GitHub, Telegram and paste-site C2 and dead-drop resolvers",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e16",
+   "relation": "examples",
+   "evidence": "s6: Cobalt Strike, Havoc, Mythic/Athena, AdaptixC2 used as examples",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e13",
+   "relation": "detects",
+   "evidence": "s6: beaconing detection from timing plus session length, volume and request structure",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e37",
+   "relation": "recommends",
+   "evidence": "s6: behavioural analysis, TLS inspection, DNS and internal-traffic monitoring",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e17",
+   "relation": "covers",
+   "evidence": "s5: public exploit chain for HaloPSA, no CVE assigned",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e18",
+   "relation": "analysis by",
+   "evidence": "s5: Huntress technical analysis and hunting cues",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e19",
+   "relation": "affects",
+   "evidence": "s5: Huntress notified MSP partners with likely HaloPSA servers",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e20",
+   "relation": "recommends",
+   "evidence": "s5: IIS log patterns and w3wp > wkhtmltoimage > cmd > powershell process chain",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e4",
+   "relation": "advises",
+   "evidence": "s5: rotate exposed credentials, including those in tickets or used by integrations",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e24",
+   "relation": "risk of",
+   "evidence": "s5: a PSA holds customer tickets and integration credentials, so one server reaches many clients",
+   "kind": "analysis"
+  },
+  {
+   "source": "s7",
+   "target": "e21",
+   "relation": "incident at",
+   "evidence": "s7: Cegid detected an incident on Dec 20",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e23",
+   "relation": "took offline",
+   "evidence": "s7: CRB and CSB bank-connectivity platforms taken offline",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e22",
+   "relation": "affected",
+   "evidence": "s7: Qonto saw low-value testing attempts through the Cegid connection",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e24",
+   "relation": "via",
+   "evidence": "s7: attempts came through a third-party connection; Qonto says its systems were not compromised",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e25",
+   "relation": "alleged victim",
+   "evidence": "s4: listing claims data from registrar OnlineNIC; unconfirmed",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e26",
+   "relation": "claimed by",
+   "evidence": "s4: actor using the handle retroxil posts the sale",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e27",
+   "relation": "includes",
+   "evidence": "s4: claimed 21,807 payment-card rows, partly masked in samples",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e38",
+   "relation": "reported by",
+   "evidence": "s4: Dark Web Informer rates the claim unverified",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e18",
+   "relation": "published by",
+   "evidence": "s8: Huntress Declassified APAC piece, Dec 22",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e28",
+   "relation": "names",
+   "evidence": "s8: NCA alleges Zhdanova laundered ransomware-linked funds",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e29",
+   "relation": "used",
+   "evidence": "s8: alleged attempts to move funds through the sanctioned Garantex exchange",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e30",
+   "relation": "cites",
+   "evidence": "s8: NCA's Operation Destabilise",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e31",
+   "relation": "cites",
+   "evidence": "s8: Mastercard linked about 250 storefronts to $50M in transactions",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e32",
+   "relation": "region",
+   "evidence": "s8: Australian fraud statistics and APAC cases",
+   "kind": "sourced"
+  },
+  {
+   "source": "e28",
+   "target": "e29",
+   "relation": "allegedly used",
+   "evidence": "s8: NCA alleges Zhdanova tried to move funds through Garantex",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e33",
+   "relation": "builds on",
+   "evidence": "s9: PKE from worst-case hardness of n^(1/2-eps)-GapSVP",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e34",
+   "relation": "credits",
+   "evidence": "s9: abstract says an AI system (Codex / ChatGPT) discovered the main results",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e35",
+   "relation": "attacks",
+   "evidence": "s10: DC offset lets a transmitter mimic another's fingerprint",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e36",
+   "relation": "recommends",
+   "evidence": "s10: removing the DC offset per frame defeats the attack",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "s5",
+   "relation": "same lesson as",
+   "evidence": "s1+s5: a hosted platform holding customers' credentials (GitHub tokens, PSA integrations) is breached or exposed; both say rotate what it held",
+   "kind": "analysis"
+  },
+  {
+   "source": "s5",
+   "target": "s7",
+   "relation": "same response as",
+   "evidence": "s5+s7: vendor takes a whole shared platform offline (all hosted HaloPSA; Cegid CRB/CSB), pushing the outage onto customers",
+   "kind": "analysis"
+  },
+  {
+   "source": "s1",
+   "target": "s7",
+   "relation": "parallels",
+   "evidence": "s1+s7: customers learn of exposure through a supplier, and Mistral and Qonto both can't or won't say what was used",
+   "kind": "analysis"
+  },
+  {
+   "source": "s3",
+   "target": "s6",
+   "relation": "detectable by",
+   "evidence": "s3+s6: SUOMIRAT's HTTPS beaconing and DGA are the patterns s6's timing/volume and follow-on-connection checks target",
+   "kind": "analysis"
+  },
+  {
+   "source": "s5",
+   "target": "s6",
+   "relation": "detectable by",
+   "evidence": "s5+s6: Huntress flags outbound TCP 4444 reverse shells, the reverse-connection pattern s6 describes",
+   "kind": "analysis"
+  },
+  {
+   "source": "s4",
+   "target": "s8",
+   "relation": "feeds",
+   "evidence": "s4+s8: card and account data sales supply the fraud whose proceeds s8 traces to laundering",
+   "kind": "analysis"
+  },
+  {
+   "source": "s9",
+   "target": "s10",
+   "relation": "both test",
+   "evidence": "s9+s10: both revisit what security rests on: hardness assumptions in s9, unforgeable hardware traits in s10",
+   "kind": "analysis"
+  }
+ ],
+ "storylines": [
+  {
+   "id": "t1",
+   "name": "Trusted platforms as the way in",
+   "story_ids": [
+    "s1",
+    "s5",
+    "s7"
+   ],
+   "summary": "A coding-agent sandbox, an MSP service desk and a bank-connectivity platform: each sits between a vendor and many customers, and each forced customers to react."
+  },
+  {
+   "id": "t2",
+   "name": "Seeing the C2 channel",
+   "story_ids": [
+    "s3",
+    "s6"
+   ],
+   "summary": "Elastic's SUOMIRAT shows modern encrypted, DGA-backed C2; Kaspersky's guide lists the network signals that still give such channels away."
+  },
+  {
+   "id": "t3",
+   "name": "Following the money",
+   "story_ids": [
+    "s4",
+    "s8"
+   ],
+   "summary": "A claimed registrar data sale with card rows, and how scam and ransomware proceeds move through storefronts, exchanges and cash."
+  },
+  {
+   "id": "t4",
+   "name": "Assumptions under test",
+   "story_ids": [
+    "s9",
+    "s10"
+   ],
+   "summary": "Two papers revisit the foundations: what public-key encryption can rest on, and whether radio fingerprints are really hard to fake."
+  }
+ ]
+}
