@@ -1,0 +1,62 @@
+[
+ {
+  "title": "Attackers ran code on Ansible Galaxy's import servers from Dec 7 and queried its database for users' GitHub OAuth tokens; the registry is offline and anyone who ever signed in with GitHub is told to revoke its access",
+  "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
+ },
+ {
+  "title": "Citrix: an attacker used CVE-2026-90436, a known Apache Axis 1.4 flaw in its hosted Endpoint Management service, to copy customer data on Dec 24; every cloud customer is told to rotate the AD/Entra, Wi-Fi, VPN and Apple credentials stored there",
+  "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html"
+ },
+ {
+  "title": "Lupovis: two operators broke into LiteLLM AI gateways by different routes (React2Shell in a neighbouring Next.js app; a patched SQL injection) to reach stored AI-provider keys; Broadcom separately documents the 'Mooncrack' probing of AI gateways",
+  "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+ },
+ {
+  "title": "StepSecurity: nine backdoored AdalFlow releases (1.1.5-1.1.13) were pushed straight to PyPI on Dec 24 with a stealer that falls back to a PyPI package description for its payload and survives uninstall through a .pth file",
+  "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html"
+ },
+ {
+  "title": "Elastic follows one IP that enumerated AWS EC2 user data to a three-host Hong Kong cluster running CyberStrikeAI, ARTEX and PentAGI, and shows how to pivot once framework defaults are set aside",
+  "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure"
+ },
+ {
+  "title": "Exploited now: mailcow warns attackers are using a SOGo flaw that reads files in the SOGo container without login and can expose every mailbox; only mailcow 2026-12b fixes it",
+  "url": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html"
+ },
+ {
+  "title": "CISA adds SonicWall SMA 1000 auth bypass CVE-2026-152654, Movable Type CVE-2026-139968 and Rocket Terminal Emulator CVE-2026-155261 to KEV, with a Dec 31 federal deadline",
+  "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
+ },
+ {
+  "title": "Update: Halo confirms limited exploitation of Halo2Shell on unpatched self-hosted HaloPSA servers; Huntress contained one intrusion on Dec 28, and Halo publishes log checks to run even after patching",
+  "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html"
+ },
+ {
+  "title": "Unit 42: a four-layer model (context, delivery, hiding, impact) for telling rogue RMM clients from IT's, shown on a fake-download ScreenConnect campaign that drops the new 'Digger' mining RAT and a government-server intrusion",
+  "url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"
+ },
+ {
+  "title": "Research: DNSMiner expands known malicious domains and IPs recursively through live and historical DNS and ranks the results, surfacing 50,206 likely C2 IPs not reported by any threat feed",
+  "url": "https://arxiv.org/abs/2612.42476"
+ },
+ {
+  "title": "Research: SNUPI fits indicator-of-compromise decay to observed outcomes and tests its calibration; hand-set decay curves were off by 0.49-0.60 in week one on URLhaus data, and spring-fitted curves broke by autumn",
+  "url": "https://arxiv.org/abs/2612.41483"
+ },
+ {
+  "title": "Research (IEEE S&P 2026): across six years of official Docker images, 78% of inherited vulnerabilities are still unresolved 30 days after disclosure, mostly because automated patch propagation breaks at upstream end-of-life",
+  "url": "https://arxiv.org/abs/2612.42211"
+ },
+ {
+  "title": "Update: blockchain trackers put Coinbase's Christmas Day loss at $84.11 million in hot-wallet withdrawals to 38 outside wallets; Coinbase still calls it 'a small amount' of corporate cash, against $78 million adjusted net income last quarter",
+  "url": "https://therecord.media/coinbase-crypto-theft-cyberattack"
+ },
+ {
+  "title": "Vodafone confirms unauthorized access on Dec 22 exposed data of fewer than 25,000 UK customers, including bank account numbers, sort codes and partial card details",
+  "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/"
+ },
+ {
+  "title": "Research (NDSS 2027): over 21.5M Solana blocks and 0.6M sandwich attacks, some validators show elevated sandwiching in their own leader windows, and one case has fund flows consistent with validator self-dealing",
+  "url": "https://arxiv.org/abs/2612.43375"
+ }
+]

@@ -1,0 +1,94 @@
+{
+ "top_line": "Two places that hold other systems' secrets were breached: attackers ran code on Ansible Galaxy's import servers from Dec 7 and went after users' GitHub OAuth tokens, and Citrix says a known Apache Axis flaw let an attacker copy customer data from its hosted Endpoint Management service, so every cloud customer must rotate the directory, Wi-Fi, VPN and Apple credentials stored there. Also exploited now: mailcow's SOGo, SonicWall SMA 1000 and HaloPSA self-hosted servers. Plus a backdoored AdalFlow on PyPI, attacks on LiteLLM AI gateways, and trackers putting Coinbase's Christmas loss at $84.11 million.",
+ "notices": [
+  {
+   "level": "warn",
+   "text": "<b>Act today if you run these:</b> mailcow (update to 2026-12b; 2026-12 and 2026-12a do not fix the SOGo flaw), self-hosted HaloPSA (2.250.115 / 2.264.9, then run Halo's log checks), and anyone who ever signed in to Ansible Galaxy with GitHub (revoke the 'Ansible Galaxy' OAuth app). See S6, S8 and S1."
+  },
+  {
+   "level": "info",
+   "text": "<b>Patch landed (exploited, covered Dec 25):</b> PaperCut released NG/MF 26.0.8 and 25.0.15, fixing seven flaws including critical CVE-2026-160619 and CVE-2026-160620; it asks admins to check every server for compromise after upgrading, including servers not reachable from the internet (<a href=\"https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html\">THN</a>)."
+  },
+  {
+   "level": "info",
+   "text": "<b>Also disclosed (not counted as items):</b> Blackboard took its LMS offline Dec 26 after unauthorized access via an SSO configuration issue reached a limited number of institutions (<a href=\"https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/\">BleepingComputer</a>); Springer Nature journals remain offline after an attack detected Dec 24 (<a href=\"https://therecord.media/cyberattack-disrupts-access-to-science-journals\">The Record</a>); Phoenix Contact reports data theft and says the attack pattern indicates ransomware preparation (<a href=\"https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/\">SecurityWeek</a>); Japan's Digital Agency says a My Number Portal application system breach exposed data of about 300,000 people, some with ID and bank account numbers (<a href=\"https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/\">BleepingComputer</a>); an attacker abused an unsecured access point in the Chaos Computer Club's Request Tracker to send fake 40C3 warnings to 5,144 addresses (<a href=\"https://therecord.media/cyberattack-targets-hamburg-hacker-conference\">The Record</a>)."
+  },
+  {
+   "level": "warn",
+   "text": "<b>Leak-site claim (unverified):</b> the Anubis ransomware group claims to have stolen nearly 1 TB from Paris law firm Darrois Villey Maillot Brochier and threatened to publish on Dec 29. The firm confirms a cyberattack and a criminal complaint but has not confirmed data theft; the data has not been independently verified (<a href=\"https://therecord.media/france-cyberattack-ransomware-anubis\">The Record</a>)."
+  },
+  {
+   "level": "info",
+   "text": "Not reachable this run: rss.arxiv.org (used arxiv.org listings instead), Google Threat Intelligence blog feed, Elliptic, ESET WeLiveSecurity, Sekoia, SpecterOps, Project Zero, and Yahoo Finance's data API (quote pages used instead). The Huntress 2027 Cybercrime Report page returned 403."
+  }
+ ],
+ "why": {
+  "s1": "Galaxy is where many Ansible users get their automation code, and its GitHub sign-in links it to users' repositories. <b>Analysis:</b> if you used Galaxy, the GitHub revocation is a two-minute fix; homelab playbooks that pull collections at run time should pin versions and keep a local mirror.",
+  "s2": "CEM stores directory, Wi-Fi, VPN and Apple MDM secrets, so the impact reaches well past the service, and the flaw had been on CISA's KEV list for 36 days. <b>Analysis:</b> a vendor running an end-of-life component in its own cloud is a reminder to ask SaaS suppliers how they track KEV entries.",
+  "s3": "AI gateways hold keys for many paid model providers and often more, so one foothold turns into spend and data access across services. <b>Analysis:</b> if you self-host LiteLLM, keep it off the internet, patch, and do not also store the same provider keys in env vars the app can read.",
+  "s4": "The payload fallback through a PyPI project description works wherever pypi.org is allowed, which is most build environments. <b>Analysis:</b> checking for stray .pth files in site-packages is a cheap hunt for any Python host.",
+  "s5": "It shows the right way to pivot on AI attack framework infrastructure: ignore shared defaults and link hosts through operator-specific artefacts, while being clear about what banners can't prove.",
+  "s6": "mailcow is a common self-hosted mail stack, and a version check gives false comfort because the SOGo version string does not change. <b>Analysis:</b> homelab mail servers should update now or turn SOGo off.",
+  "s7": "KEV entries mean confirmed exploitation; SonicWall SMA 1000 is a remote-access gateway, so a management-interface bypass is high impact. <b>Analysis:</b> if any of these are internet-facing, treat the Dec 31 federal deadline as yours too.",
+  "s8": "Exploitation started within a day of a public exploit. Halo is explicit that patching does not remove an attacker already inside, and gives concrete checks.",
+  "s9": "Rogue RMM clients are a common foothold; the four-layer approach gives detection engineers a way to score them without flagging every legitimate install.",
+  "s10": "Feeds miss many live C2s; DNS expansion is a reproducible way to widen blocklists and hunting seeds. <b>Analysis:</b> it complements infrastructure pivoting like Elastic's in S5.",
+  "s11": "Most IOC expiry is guesswork; this shows it can be measured, and that malware moving to code-hosting platforms broke fixed curves within months.",
+  "s12": "Homelabs and businesses inherit base-image vulnerabilities; when an upstream image reaches end-of-life, automated rebuilds stop fixing them. <b>Analysis:</b> check your containers' base images for EOL, not just their tags.",
+  "s13": "The trackers' $84.11 million is larger than Coinbase's last-quarter adjusted net income, which puts its 'small amount' wording in context; the company has not confirmed the figure.",
+  "s14": "Bank account numbers and sort codes support direct-debit fraud and convincing phishing, even without logins. Affected customers should watch for bank-themed scams.",
+  "s15": "It measures how block producers' privileges can turn into extraction from users, a market-integrity risk that wallet security alone can't address."
+ },
+ "connections": [
+  "<b>Sourced:</b> S1 and S4 were both investigated by StepSecurity and both end with the same advice: map what you fetched in the window, and rotate every credential the affected hosts could reach.",
+  "<b>Sourced:</b> S2's entry point, CVE-2026-90436, was already on CISA's KEV list (Nov 18) when Citrix was breached; S7 shows that list growing again today.",
+  "<b>Analysis:</b> S2 and S3 are the same failure: a central service stores secrets for other systems, so a single break-in means rotating many, and encryption at rest did not prevent exposure.",
+  "<b>Analysis:</b> S5 and S10 both find attacker hosts by pivoting through DNS and infrastructure features; S11 is the follow-on question of how long to trust the indicators those hunts produce.",
+  "<b>Analysis:</b> S6, S7 and S8 all say patch, then check: Halo and Rocket explicitly say upgrading does not clean up earlier compromise or stored credentials; S9's 'impact layer' cues fit Halo's check for shells spawned under w3wp.exe.",
+  "<b>Analysis:</b> S12's warning that version labels hide what's in a container image is borne out by S6, where patched and unpatched mailcow images both report SOGo 5.12.14."
+ ],
+ "markets": [
+  {
+   "label": "S&P 500",
+   "figure": "7,418.97 (-11.96, -0.16%)",
+   "as_of": "close Dec 28, 4:36 PM EST",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "label": "Nasdaq Composite",
+   "figure": "25,090.63 (-96.52, -0.38%)",
+   "as_of": "close Dec 28",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5EIXIC/"
+  },
+  {
+   "label": "US futures (Tue)",
+   "figure": "Dow and S&P 500 futures -0.1%, Nasdaq-100 -0.3%; Brent near $90 as investors weigh the US strikes on Cuba; CME FedWatch shows 82% odds of a 25 bp hike in January",
+   "as_of": "Dec 29, 4:46 AM PST",
+   "source_name": "Yahoo Finance live blog",
+   "source_url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+  },
+  {
+   "label": "10-year Treasury yield",
+   "figure": "5.04% (+0.01)",
+   "as_of": "close Dec 28",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "label": "Cybersecurity ETF (CIBR)",
+   "figure": "$119.03 (-0.17, -0.14%)",
+   "as_of": "close Dec 28",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/CIBR/"
+  },
+  {
+   "label": "Coinbase (COIN) / Bitcoin",
+   "figure": "COIN $98.08 (-3.58%) in its first session since the Christmas theft (S13), $97.73 pre-market; BTC $48,255.21 (-0.66%)",
+   "as_of": "COIN close Dec 28 (pre-market 8:11 AM EST Dec 29); BTC 13:12 UTC Dec 29",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/COIN/"
+  }
+ ]
+}
