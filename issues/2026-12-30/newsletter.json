@@ -1,0 +1,94 @@
+{
+ "top_line": "Google says an attacker used an employee-credential flaw to copy code for two Gemini 4 models from a testing environment over Christmas, and Alphabet filed an 8-K. AI-run intrusions keep spreading: Group-IB shows one operator's PentestCode agents getting into 37 systems in Uzbekistan in about 16 hours, and Wyoming became the fourth state to declare an emergency. Also: exploited UI-TARS MCP servers and four new KEV entries, the Apache Software Foundation breached through its own Syncope demo, stealers on iPhones and Macs, and Dutch banks taking services offline.",
+ "notices": [
+  {
+   "level": "warn",
+   "text": "<b>Act today if you run these:</b> self-hosted UI-TARS-desktop MCP servers or the npm packages mcp-http-server / @agent-infra/mcp-server-* (remove, or bind to 127.0.0.1; S8); GLPI with the genericobject or formcreator plugins (S7); Apache Syncope (4.1.5/4.2.0, remove the ConnId CMD connector JAR, restart; S6)."
+  },
+  {
+   "level": "info",
+   "text": "<b>Homelab heads-up (not counted; no exploitation reported):</b> QEMU vhost-net use-after-free CVE-2026-137688 lets a guest admin run code in the host QEMU process; Red Hat says code execution 'has been demonstrated'. Proxmox VE shipped pve-qemu-kvm 11.1.3-5, and running VMs keep the old code until fully stopped and started (a guest reboot is not enough). Debian lists no fix yet; Red Hat's workaround moves untrusted VMs' virtio NICs off vhost-net (<a href=\"https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html\">THN</a>)."
+  },
+  {
+   "level": "info",
+   "text": "<b>Also disclosed (not counted as items):</b> Lantern VPN still signs direct-download Android APKs with a release key exposed in its December breach; no fake update has been seen, and its Linux repository key was replaced (<a href=\"https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html\">THN</a>)."
+  },
+  {
+   "level": "warn",
+   "text": "<b>Leak-site and access-sale claims (unverified):</b> Rhysida claims 1.25 TB (712,897 files) from the Quinault Indian Nation; there is no public statement from the tribe and the data has not been verified (<a href=\"https://darkwebinformer.com/rhysida-ransomware-claims-quinault-indian-nation-breach/\">Dark Web Informer</a>). A seller with a new account offers RDP admin access it says reaches Houston ISD systems for $100,000; it is unverified and there is no statement from the district (<a href=\"https://darkwebinformer.com/houston-isd-network-access-allegedly-for-sale/\">Dark Web Informer</a>)."
+  },
+  {
+   "level": "info",
+   "text": "Not reachable this run (relied on reporting instead): Google's blog, Group-IB, iVerify, Jamf, infra.apache.org, NOS / NL Times / Reuters (Dutch banks), BleepingComputer, SecurityWeek, Microsoft Security blog, Talos, ESET and SEC EDGAR. No Dec 30 pre-market wrap could be found."
+  }
+ ],
+ "why": {
+  "s1": "Model code is now a target worth an 8-K, and the way in was an employee credential, not anything exotic. <b>Analysis:</b> anyone hosting model weights or fine-tunes should treat test environments like production for identity controls.",
+  "s2": "It shows what one person with free agent tooling can do with old flaws and leaked passwords, and that a model's refusal changes the target, not the outcome. <b>Analysis:</b> default credentials and exposed services are exactly what these agents find first, homelab included.",
+  "s3": "Four state emergencies in a month show the scale of AI-assisted attacks on government web servers, and personal data has now been confirmed taken in Wyoming.",
+  "s4": "Hiding C2 in logo images on big cloud providers defeats domain blocking, and the kit is rented out to several customers. <b>Analysis:</b> the defense on the phone is updating iOS and rebooting, which clears a SpringBoard-resident stealer until reinfection.",
+  "s5": "It goes after developer and AI coding-tool credentials, not just browsers and wallets, and leaves a shell and proxy behind. <b>Analysis:</b> never paste Terminal commands from a web page, and check ~/Library/LaunchAgents for Apple-named entries you didn't install.",
+  "s6": "A foundation that ships widely used software was breached through a demo of its own product. <b>Analysis:</b> public demos with shared admin logins are a standing risk; if you run Syncope, the JAR removal step applies even after upgrading.",
+  "s7": "KEV means confirmed exploitation. GLPI is a common self-hosted helpdesk and CAREL controls refrigeration and HVAC. <b>Analysis:</b> keep both off the internet and check for unexpected privileged logins.",
+  "s8": "A CVSS 10.0 in AI agent tooling with no npm fix is the kind of thing homelab AI setups pull in without noticing. <b>Analysis:</b> audit what your MCP servers bind to; '0.0.0.0' with no auth is the problem.",
+  "s9": "Public detection rules are read by attackers too, and a filename exclusion is an invitation. <b>Analysis:</b> if you deploy Sigma rules, prefer full protected paths over bare filenames and put expiry dates on exclusions.",
+  "s10": "A benchmark of 129 real MCP CVEs plus a working detector gives defenders a way to scan MCP servers before trusting them.",
+  "s11": "Prompt-injection defenses that delete text can be used to delete the facts an agent needs. <b>Analysis:</b> stricter filtering is not automatically safer for agents that act on tool output.",
+  "s12": "Even strong embedded security fell to a chained local-network attack; SpaceX's fix-in-hours response is the model. <b>Analysis:</b> dishes are LAN devices, so they belong on an isolated network segment.",
+  "s13": "Savers locked out and municipal benefit payments delayed show how fast precautionary shutdowns at smaller banks reach the public, even with no theft confirmed.",
+  "s14": "The AGs put the breach down to MFA being switched off on a VPN, and the settlement spells out the controls regulators now expect.",
+  "s15": "Survey data on willingness to pay (52%) and annual losses gives a read on ransomware economics at smaller firms. <b>Analysis:</b> the drop in confidence (57% to 37%) matches the rise of agent-driven intrusions in S2 and S3."
+ },
+ "connections": [
+  "<b>Sourced:</b> S7's Nu.Validator entry (CVE-2026-161211) is the flaw behind W3C's Dec 19-20 breach, covered Dec 23; CISA now confirms exploitation.",
+  "<b>Sourced:</b> S4's P7 stealer is delivered by the same DarkSword-derived kit seen on 19+ news sites on Dec 23, and its servers also collect from a Coruna-linked chain.",
+  "<b>Analysis:</b> S2 and S3 both describe AI-driven intrusions built on public flaws and weak credentials; nothing links the operators. PentestCode (S2) was also the framework in Censys's Dec 24 case.",
+  "<b>Analysis:</b> S8 and S10 are attack and defense for the same bug class: MCP tools reachable by untrusted input. S11 is a reminder that agent-side filters can fail too.",
+  "<b>Analysis:</b> S6 and S14 each turn on one access-control lapse (admin logins handed out on a demo; VPN MFA switched off) with wide impact.",
+  "<b>Analysis:</b> S1 is a high-profile case of the AI-infrastructure attacks that S15 says 19% of smaller firms saw this year."
+ ],
+ "markets": [
+  {
+   "label": "S&P 500",
+   "figure": "7,393.40 (-25.57, -0.34%)",
+   "as_of": "close Dec 29, 4:36 PM EST",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "label": "Nasdaq Composite",
+   "figure": "24,936.33 (-154.30, -0.61%)",
+   "as_of": "close Dec 29",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5EIXIC/"
+  },
+  {
+   "label": "10-year Treasury yield",
+   "figure": "5.06% (+0.03)",
+   "as_of": "close Dec 29",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "label": "Cybersecurity ETF (CIBR)",
+   "figure": "$120.64 (+1.61, +1.35%)",
+   "as_of": "close Dec 29",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/CIBR/"
+  },
+  {
+   "label": "Alphabet (GOOGL)",
+   "figure": "$285.55 (-4.61, -1.59%); see S1; $286.02 pre-market",
+   "as_of": "close Dec 29; pre-market 8:11 AM EST Dec 30",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/GOOGL/"
+  },
+  {
+   "label": "Bitcoin",
+   "figure": "$48,538.61 (+0.67%)",
+   "as_of": "1:11 PM UTC Dec 30",
+   "source_name": "Yahoo Finance",
+   "source_url": "https://finance.yahoo.com/quote/BTC-USD/"
+  }
+ ]
+}

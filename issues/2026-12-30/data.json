@@ -1,0 +1,977 @@
+{
+ "date": "2026-12-30",
+ "stories": [
+  {
+   "id": "s1",
+   "category": "threat-intel",
+   "short": "Gemini 4 code stolen",
+   "title": "Google: an attacker used a flaw involving an employee credential to copy code for Gemini 4 Hydrogen and Gemini 4 Carbon from a standalone cloud testing environment on Dec 24-25; Alphabet filed an 8-K",
+   "summary": "Google disclosed that an unknown attacker exploited 'a vulnerability involving an employee credential' to breach a standalone cloud testing environment hosting Gemini models on December 24 and 25, 2026, and obtained copies of code from versions of two publicly available models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it blocked the access and sees no signs of model tampering, insider involvement, or access to customer, user or training data, and no indication that other models, including unreleased next-generation ones, were reached. It did not disclose the flaw, exactly what was exfiltrated, or attribute the incident; it is working with law enforcement. Google places the incident within a broader set of attempts to access, distill or exfiltrate AI-model code from Google and other AI companies, and cites automated detection, anti-distillation sampling, rapid account enforcement and its Secure AI Framework (SAIF) as countermeasures. The Record reports Alphabet also reported the incident on an SEC Form 8-K.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+    },
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/google-gemini-cyberattack-ai"
+    },
+    {
+     "name": "Alphabet 8-K (SEC)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s2",
+   "category": "threat-intel",
+   "short": "CaravanCrawler AI agents in Uzbekistan",
+   "title": "Group-IB: an operator it tracks as CaravanCrawler ran PentestCode AI agents across Uzbekistan's internet and logged access to 37 systems in about 16 hours; the agents refused bank and government credential tests, so the operator turned them on Exchange servers",
+   "summary": "Group-IB reports that an operator it tracks as CaravanCrawler used autonomous AI agents in October to scan Uzbekistan's internet infrastructure, targeting government agencies, financial institutions, telecoms and others. The agents' own records, found in a publicly accessible directory on the operator's server, log access to 37 systems in about 16 hours; one later turned out to be a honeypot. The server also held hacking tools, more than 400,000 stolen credentials tied to Uzbek websites, and English-language instructions to the agents. Group-IB believes the operator used PentestCode, an open-source AI security-testing tool, powered by a Z.ai model accessed through the Venice AI platform: a coordinator agent assigned recon, vulnerability search and break-in tasks to others, and a reviewer agent checked results. Every exploited vulnerability was already public; agents also got in with default passwords, leaked credentials and unauthenticated services. When told to try the stolen credentials on banking and government sites the agents refused, calling it unauthorized; the operator redirected them to Microsoft Exchange servers and the intrusions continued. The same server later targeted mainly currency and crypto exchange websites, with unknown results. Group-IB gives no assessment of the operator's identity or nationality.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan"
+    },
+    {
+     "name": "Group-IB (primary; not reachable this run)",
+     "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s3",
+   "category": "threat-intel",
+   "short": "Wyoming declares emergency",
+   "title": "Wyoming becomes the fourth state to declare a state of emergency over this month's wave of intrusions; officials say the two latest attacks (Dec 20 and 25) were AI-assisted and sought 'machine keys', and some personal data was taken",
+   "summary": "Wyoming Gov. Mark Gordon declared a state of emergency after what the state's Department of Enterprise Technology Services called 'a series of separate, similarly styled cyberattacks' on state websites and infrastructure. They began Dec 8, when financial-system vendor CGI detected suspicious activity in its data center; on Dec 9 CrowdStrike notified the state of a 'mass exploitation event' affecting state servers, followed by incidents on Dec 20 and 25 that 'exploited web servers and application vulnerabilities'. ETS director Jeff Clines said the two latest were 'very sophisticated' and AI-assisted, with attackers trying 'to steal machine keys and things like that'. The governor confirmed some personal information was taken; unemployment, payroll and retirement portals were not affected. The order calls in the National Guard and asks DHS to coordinate. The Record notes more than two dozen states were hit by AI-assisted attacks in December as tools such as Artex and Cairn spread; Maryland, Missouri and Kansas earlier declared emergencies.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/wyoming-state-government-cyberattacks"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s4",
+   "category": "threat-intel",
+   "short": "P7 iPhone stealer hides C2 in logos",
+   "title": "Update: iVerify says the DarkSword-derived P7 stealer infected thousands of iPhones in 90+ countries in late December and now reads its server list from data hidden in Nike, Facebook and Telegram logos on 25 cloud buckets",
+   "summary": "iVerify reports that P7, a stealer delivered by a DarkSword-derived iOS exploit kit, infected thousands of iPhones across more than 90 countries and territories in late December (including Mexico, France, Germany, Ghana, Nigeria, Egypt, Madagascar, Sri Lanka, Vietnam and the Philippines). New builds carry 25 encrypted bucket addresses but no server address: they download a 512x512 PNG of a Nike, Facebook or Telegram logo from AWS, Alibaba or Tencent storage and read the current C2 and upload-server list from its pixels, falling back to other buckets. Each logo is a different kit customer with its own key. Delivery is via fake video sites; as of Dec 22 at least 107 live sites loaded the kit, mostly fake short-drama and book sites. P7 runs inside SpringBoard until reboot and takes iCloud Keychain, data from 62 listed wallet apps, Apple Notes, WeChat databases and WeChat/WhatsApp/Telegram images; build 261112 adds a wallet keylogger. The same servers collect from a second stealer on iOS 13.7-17.2.1 that iVerify links with high confidence to the Coruna kit. Amazon disabled its six buckets; Alibaba and Tencent ones stayed online. iVerify suspects one operator, likely in mainland China, rents the kit to several financially motivated actors; no named group. Advice: update to iOS 27.3.1 (or 18.7.13); iVerify says domain blocking alone will stay a step behind.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"
+    },
+    {
+     "name": "iVerify (primary; not reachable this run)",
+     "url": "https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos"
+    }
+   ],
+   "update": true
+  },
+  {
+   "id": "s5",
+   "category": "threat-intel",
+   "short": "RPG Stealer for macOS",
+   "title": "Jamf: 'RPG Stealer' arrives through a ClickFix curl command, is signed with a since-revoked Apple Developer ID, poses as a Chrome updater, and steals wallets, keychains and AI coding-tool credentials, then keeps a shell, SOCKS5 proxy and hidden browser sessions",
+   "summary": "Jamf Threat Labs describes RPG Stealer, a two-stage macOS threat. A ClickFix lure gets the victim to run a curl command in Terminal that fetches a loader signed with the Apple Developer ID 'DRASA STUDIO LTD (HFB2HC2T4J)' (valid from Dec 7; Apple revoked it after disclosure) from the same server that hosts the C2 API and operator panel. The loader unpacks 'Chrome.Updater.app' (the agent) and 'System Services.app' (a watchdog) and installs the LaunchAgent 'com.apple.systemservices.launcher'. On macOS 27 and later the agent shows a fake 'Google Chrome needs a security update' window to talk the user into granting Full Disk Access, plus fake password and Ledger/Trezor recovery-phrase prompts. It takes browser cookies and passwords, the login keychain, wallet extensions and desktop wallets, password-manager data, messaging apps, ~/.ssh, ~/.aws, Azure, Google Cloud, Docker and Kubernetes configs, .env files, shell history, credentials for Claude Code, Codex, Gemini, Cursor and GitHub Copilot, and 2FA backup codes. It also offers a shell, file transfer, SOCKS5 proxying, keylogging and HVNC that drives cloned browser profiles with stolen cookies. The panel, named 'RPG Stealler', has a Russian-language interface; Jamf does not name who is behind it.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+    },
+    {
+     "name": "Jamf Threat Labs (primary; not reachable this run)",
+     "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s6",
+   "category": "threat-intel",
+   "short": "Apache Software Foundation breached",
+   "title": "The Apache Software Foundation says an intruder came in through its public Apache Syncope demo, whose handed-out admin login plus a default command connector (CVE-2026-149407) allowed server commands, and reached internal systems, backups and stored credentials",
+   "summary": "In a security notice, the ASF says an intruder reached some internal systems, backups and the credentials stored there; the intrusion was identified Dec 8. The way in was a public demo of Apache Syncope, the foundation's own identity-management software, which gave visitors administrator credentials for testing; a connector included by default in affected Syncope versions lets an administrator run server commands (CVE-2026-149407; CISA-ADP CVSS 7.2, which assumes admin access). The ASF took the demo offline, closed the paths used, replaced possibly exposed credentials and contacted affected projects, and says 'We do not believe any ASF project's source code or releases were affected.' The notice does not say whether data was copied, whether credentials were used elsewhere, or who was responsible. Syncope fix: move 3.0.x/4.0.x/4.1.x to 4.1.5 or 4.2.0 (released Dec 18), confirm the ConnId CMD connector JAR is not in the bundles directory on every version including after upgrade, restart all Syncope Core instances, and review the other 24 flaws fixed in the same releases.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html"
+    },
+    {
+     "name": "ASF security notice (primary; not reachable this run)",
+     "url": "https://infra.apache.org/blog/security-notice-2026.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s7",
+   "category": "threat-intel",
+   "short": "KEV: GLPI, CAREL, Nu.Validator",
+   "title": "Exploited now: CISA adds GLPI CVE-2020-15175, GLPI genericobject CVE-2026-52728, CAREL boss CVE-2026-149358 and Nu.Validator CVE-2026-161211 (the W3C breach flaw) to KEV, with a Jan 1 federal deadline",
+   "summary": "CISA added four actively exploited flaws to its KEV catalog on Dec 29: CVE-2020-15175 in Teclib GLPI (an unauthenticated request can remove the .htaccess protecting GLPI's files directory, exposing logs and sessions; fixed in 9.5.2 in 2020); CVE-2026-52728 in the pluginsGLPI genericobject plugin (PHP code injection into generated locale files by a user with update rights on object types; fixed in 2.14.15), which CISA says has been chained with a separate authorization weakness for unauthenticated RCE, and which a researcher shows can be reached via stored XSS in formcreator (CVE-2026-46422) hijacking a Super-Admin session; CVE-2026-149358 in CAREL boss refrigeration/HVAC supervisors (predictable credentials for a built-in privileged account; fixed in Service Pack 1.15.0 or its hotfix 20260501), which CAREL says was exploited as a zero-day in November; and CVE-2026-161211 in Nu.Validator (a malicious schema leads to command execution; fixed in 26.12.22), the flaw behind W3C's Dec 19-20 breach. Federal agencies have until Jan 1, 2027. CAREL advises hunting for unexpected privileged logins from unknown IPs.",
+   "sources": [
+    {
+     "name": "CISA",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s8",
+   "category": "threat-intel",
+   "short": "UI-TARS MCP servers exploited",
+   "title": "Exploited now: VulnCheck lists CVE-2026-81735 (CVSS 10.0) in ByteDance UI-TARS-desktop's MCP servers, which listen on every interface without authentication, as exploited; the npm packages were never fixed and the project is archived",
+   "summary": "Pluto Security found that, in HTTP mode, the MCP servers shipped with ByteDance's open-source UI-TARS-desktop agent listen on every network interface and never ask for credentials, so anyone who can reach them can call tools such as run_command or run_script (CVE-2026-81735, CVSS 10.0). ByteDance merged a fix on GitHub but never published it to npm, and archived the project on Nov 9; mcp-http-server 1.2.4 and @agent-infra/mcp-server-commands and -filesystem 1.2.29 still ship the flaw, with 11,481 and 12,721 downloads of the command and filesystem servers between Aug 27 and Dec 26. A second, unpatched DNS-rebinding flaw (GHSA-h392-jwjc-v348, CVSS 9.6) lets a web page reach a server bound only to localhost because the Host header is not checked. VulnCheck has added CVE-2026-81735 to its KEV list, citing active exploitation; how it is being exploited is not public. Advice: remove the project, or bind with '--host 127.0.0.1' and set the host explicitly, and look for unexpected child processes of the server.",
+   "sources": [
+    {
+     "name": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s9",
+   "category": "defense",
+   "short": "Public Sigma exclusions as blind spots",
+   "title": "Research: in nine years of SigmaHQ rules, about 35% of sampled false-positive exclusions could be used by an attacker to stay hidden (bare filenames 59%, protected system paths 11%); two current rules went silent when a program was renamed to an excluded name",
+   "summary": "A single-author study measures how many exclusions added to public SigmaHQ detection rules an attacker could exploit, using a four-part test. Two raters labelled a stratified sample: 70 of 198 decided exclusions (35.4%, 95% CI 29-42%) were exploitable, with a range of 28-57% depending on how labels are combined and low pre-adjudication agreement (kappa 0.29). Bare filenames were exploitable far more often (59%) than protected system paths (11%). The number of exclusions in force grew over time, and 86.1% of the path-based ones at the end need no privilege to satisfy. A scan of current Windows rules found 139 with a low-cost form of the pattern, and in a lab two current rules stayed silent when a program was renamed to a filename listed in the rule. Simulated 12-month expiry leaves 1 of 40 exploitable cases if nothing is renewed. The author concludes public exclusions should be treated as security decisions with regular review. Code and data are published.",
+   "sources": [
+    {
+     "name": "arXiv:2612.46653",
+     "url": "https://arxiv.org/abs/2612.46653"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s10",
+   "category": "research",
+   "short": "MCP-TRIDENT finds MCP server bugs",
+   "title": "Research: MCP-TRIDENT combines reusable CodeQL models with per-repository query generation to find vulnerable data flows in MCP servers, reaching 91.47% best-observed recall on a new benchmark of 129 disclosed MCP CVEs",
+   "summary": "MCP-TRIDENT identifies externally influenced inputs across MCP capabilities and server interfaces, recovers candidate data flows to sensitive operations with reusable CodeQL models plus repository-specific generated queries, and checks each flow against capability intent and security checks. The authors build MCP-RepoCVE, 129 disclosed CVEs organised into 114 vulnerable/patched version pairs; MCP-TRIDENT reaches best-observed recall of 91.47% and F1 of 79.46%, and avoids false positives on patched versions for up to 90 of the 129 CVEs. An ablation shows the repository-adaptive query generation improves detection.",
+   "sources": [
+    {
+     "name": "arXiv:2612.46434",
+     "url": "https://arxiv.org/abs/2612.46434"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s11",
+   "category": "research",
+   "short": "Delete-to-Deceive: sanitizers as a weapon",
+   "title": "Research: prompt-injection 'detect-then-remove' sanitizers can be turned into an attacker-controlled delete key; in at least half of 140 settings, turning the defense on raised wrong actions or task failures by 72+ points",
+   "summary": "Detect-then-remove defenses strip suspicious spans from untrusted tool output before an LLM agent sees it. The authors show an attacker can place a mild trigger next to a value they cannot change, so the sanitizer deletes both, and the agent either adopts a planted 'passive substitute' (integrity failure) or aborts (availability failure); they call this removal hijacking and automate it with D2D, which selects triggers offline without querying the target. Across five agents, seven defenses and four AgentDojo suites, in at least half of 140 settings enabling the defense raised the incorrect-action or non-completion rate by at least 72 percentage points. Stricter detection can help the attack: tightening one detector cut conventional injection success to 0% on travel tasks but raised removal hijacking to 100% on directory tasks. They recommend tracking data provenance so task-critical facts survive sanitization. Code is released.",
+   "sources": [
+    {
+     "name": "arXiv:2612.46389",
+     "url": "https://arxiv.org/abs/2612.46389"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s12",
+   "category": "research",
+   "short": "Starlink dish RCE at 40C3",
+   "title": "Research (40C3): two TU Wien students chained two flaws to take over a Starlink dish's operating system from its local network, earning a $100,000 SpaceX bounty; SpaceX patched within hours of the March report",
+   "summary": "Georg Felber and Johannes Berndorfer of TU Wien presented at the Chaos Communication Congress an unauthenticated remote code execution chain against second-hand Starlink terminals that required access to the dish's local network and bypassed SpaceX's protections to control the terminal's operating system. They reported it in March and SpaceX patched it within hours; it is not known whether anyone else exploited it beforehand. Felber called the terminal 'arguably the best embedded IoT device security we've ever seen', citing its firewall, exploit mitigations and sandboxing. With that access an attacker could in theory manipulate information processed by the dish, though checks elsewhere in SpaceX's infrastructure could limit harm. SpaceX paid a $100,000 bounty and has given them research access.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/starlink-hack-vienna-students"
+    },
+    {
+     "name": "40C3 recording",
+     "url": "https://streaming.media.ccc.de/40c3/relive/e787bbab-6edf-5997-b45e-4ebae554514a"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s13",
+   "category": "cyber-finance",
+   "short": "Dutch and Belgian banks go offline",
+   "title": "BNG Bank, NIBC and Ayvens Bank restricted online services on Dec 28-29 over 'increased cyber activity' or a security incident, leaving savers locked out and 13 municipalities with benefit-payment problems; Belgium's Nagelmackers reports a two-server incident",
+   "summary": "Dark Web Informer, citing Reuters, NOS and NL Times, reports that three Dutch banks limited online services between Dec 28 and 29. BNG Bank, which serves municipalities and public institutions, reported a security incident; clients could not create or approve transactions and it is investigating whether anyone gained unauthorized access. NIBC and Ayvens Bank, each with about 300,000 Dutch savings customers, cited increased cyber activity and closed savings platforms as a precaution; NIBC's login was restored but new accounts cannot be opened, and Ayvens says it has no indication savings were affected. NOS listed 13 municipalities, including Oss, Nijmegen, Leeuwarden and Helmond, with benefit payment problems. The Dutch NCSC says it is unclear whether the cases are connected; no bank has confirmed a breach or theft of funds and no attacker has been named. ING, ABN AMRO and Rabobank say they were not affected, and De Nederlandsche Bank is monitoring. In Belgium, Degroof Petercam took websites and apps offline as a precaution and Nagelmackers disclosed an incident on two servers running non-critical banking applications; no link to the Dutch cases is confirmed.",
+   "sources": [
+    {
+     "name": "Dark Web Informer",
+     "url": "https://darkwebinformer.com/dutch-banks-take-online-services-offline-over-cyber-threats/"
+    },
+    {
+     "name": "NOS (cited; not reachable this run)",
+     "url": "https://nos.nl/artikel/2645693-drie-banken-kampen-met-problemen-verhoogde-cyberactiviteit-bij-ayvens-en-nibc"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s14",
+   "category": "cyber-finance",
+   "short": "Yale New Haven pays $7M",
+   "title": "Yale New Haven Health agrees to pay $7 million to New York, Connecticut and Massachusetts over a 2025 ransomware breach of 5.83 million patients' data that the AGs say followed an engineer switching off VPN MFA",
+   "summary": "The attorneys general of New York, Connecticut and Massachusetts say a hacker spent about a year trying to get into Yale New Haven Health using 28 IP addresses and credentials from 561 compromised accounts, and succeeded after a firewall engineer temporarily turned off multifactor authentication on the VPN in October 2024. Within two days the intruder moved across the network, compromised accounts and encrypted 20 servers with ransomware; data on about 5.83 million patients was taken, including Social Security numbers and a flag identifying cancer patients. The system will pay $7 million and must run a comprehensive security program with annual assessments for five years, an incident response plan, and safeguards covering password management, segmentation, penetration testing, intrusion detection, authentication and encryption. Yale New Haven Health says all affected patients were notified and patient care was never compromised.",
+   "sources": [
+    {
+     "name": "The Record",
+     "url": "https://therecord.media/yale-new-haven-health-to-pay-7-million-for-breach"
+    },
+    {
+     "name": "New York Attorney General",
+     "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-secures-7-million-yale-new-haven-health-failing-protect"
+    }
+   ],
+   "update": false
+  },
+  {
+   "id": "s15",
+   "category": "cyber-finance",
+   "short": "Huntress 2027 Cybercrime Report",
+   "title": "Huntress survey of 501 US IT pros: 19% saw attacks on their AI infrastructure, 52% say they would likely pay to stop stolen data leaking (17% have a no-pay policy), and 45% lose $100K+ a year to cybercrime",
+   "summary": "Huntress surveyed 501 US IT and security professionals at companies with 2,500 or fewer employees in October 2026. 80% had at least one cybercrime in the past 12 months; 19% saw attacks on AI infrastructure; 33% say sensitive data went into an unapproved AI tool and 23% suspect it. Only 37% feel very confident they can catch advanced tradecraft, down from 57% in 2025. 52% say their company would likely pay to keep stolen data from leaking, rising to 84% among those with a confirmed AI data leak, while only 17% have a no-pay policy; 15% faced data theft followed by extortion. 45% lose $100K or more a year to cybercrime and 21% $500K or more. Phishing (41%) is now the most common cybercrime as malware falls to 32%; 22% saw abuse of legitimate remote-access or IT tools, and Huntress's own data shows RMM abuse rose 277% year over year in 2025, accounting for 24% of incidents it observed. Huntress notes survey changes affected comparisons with 2025.",
+   "sources": [
+    {
+     "name": "Huntress",
+     "url": "https://www.huntress.com/blog/cybercrime-trends-2027"
+    }
+   ],
+   "update": false
+  }
+ ],
+ "entities": [
+  {
+   "id": "e1",
+   "name": "Google / Alphabet",
+   "type": "company"
+  },
+  {
+   "id": "e2",
+   "name": "Gemini 4 models",
+   "type": "research-topic"
+  },
+  {
+   "id": "e3",
+   "name": "Employee credential abuse",
+   "type": "technique"
+  },
+  {
+   "id": "e4",
+   "name": "CaravanCrawler",
+   "type": "actor"
+  },
+  {
+   "id": "e5",
+   "name": "PentestCode",
+   "type": "tool"
+  },
+  {
+   "id": "e6",
+   "name": "Group-IB",
+   "type": "company"
+  },
+  {
+   "id": "e7",
+   "name": "Uzbekistan",
+   "type": "region"
+  },
+  {
+   "id": "e8",
+   "name": "Microsoft Exchange",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e9",
+   "name": "US state governments",
+   "type": "sector"
+  },
+  {
+   "id": "e10",
+   "name": "Artex / Cairn frameworks",
+   "type": "tool"
+  },
+  {
+   "id": "e11",
+   "name": "AI-assisted intrusion",
+   "type": "technique"
+  },
+  {
+   "id": "e12",
+   "name": "P7 stealer",
+   "type": "malware"
+  },
+  {
+   "id": "e13",
+   "name": "DarkSword-derived iOS kit",
+   "type": "malware"
+  },
+  {
+   "id": "e14",
+   "name": "Coruna iOS kit",
+   "type": "malware"
+  },
+  {
+   "id": "e15",
+   "name": "Steganographic C2 in images",
+   "type": "technique"
+  },
+  {
+   "id": "e16",
+   "name": "iVerify",
+   "type": "company"
+  },
+  {
+   "id": "e17",
+   "name": "RPG Stealer",
+   "type": "malware"
+  },
+  {
+   "id": "e18",
+   "name": "ClickFix",
+   "type": "technique"
+  },
+  {
+   "id": "e19",
+   "name": "AI coding-tool credentials",
+   "type": "research-topic"
+  },
+  {
+   "id": "e20",
+   "name": "Crypto wallets",
+   "type": "crypto-asset"
+  },
+  {
+   "id": "e21",
+   "name": "Apache Syncope (CVE-2026-149407)",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e22",
+   "name": "Apache Software Foundation",
+   "type": "company"
+  },
+  {
+   "id": "e23",
+   "name": "CISA KEV",
+   "type": "regulator"
+  },
+  {
+   "id": "e24",
+   "name": "Nu.Validator CVE-2026-161211",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e25",
+   "name": "GLPI CVE-2020-15175 / CVE-2026-52728",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e26",
+   "name": "CAREL boss CVE-2026-149358",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e27",
+   "name": "UI-TARS MCP CVE-2026-81735",
+   "type": "vulnerability"
+  },
+  {
+   "id": "e28",
+   "name": "MCP servers",
+   "type": "research-topic"
+  },
+  {
+   "id": "e29",
+   "name": "VulnCheck KEV",
+   "type": "defense"
+  },
+  {
+   "id": "e30",
+   "name": "SigmaHQ rules",
+   "type": "defense"
+  },
+  {
+   "id": "e31",
+   "name": "Detection exclusions",
+   "type": "defense"
+  },
+  {
+   "id": "e32",
+   "name": "Prompt-injection sanitizers",
+   "type": "defense"
+  },
+  {
+   "id": "e33",
+   "name": "Starlink terminal",
+   "type": "research-topic"
+  },
+  {
+   "id": "e34",
+   "name": "Dutch banks (BNG, NIBC, Ayvens)",
+   "type": "company"
+  },
+  {
+   "id": "e35",
+   "name": "Banking sector",
+   "type": "sector"
+  },
+  {
+   "id": "e36",
+   "name": "Dutch NCSC / DNB",
+   "type": "regulator"
+  },
+  {
+   "id": "e37",
+   "name": "Yale New Haven Health",
+   "type": "company"
+  },
+  {
+   "id": "e38",
+   "name": "State attorneys general",
+   "type": "regulator"
+  },
+  {
+   "id": "e39",
+   "name": "Disabled MFA",
+   "type": "technique"
+  },
+  {
+   "id": "e40",
+   "name": "Ransomware / data extortion",
+   "type": "technique"
+  },
+  {
+   "id": "e41",
+   "name": "Huntress",
+   "type": "company"
+  },
+  {
+   "id": "e42",
+   "name": "AI infrastructure attacks",
+   "type": "research-topic"
+  },
+  {
+   "id": "e43",
+   "name": "SEC 8-K",
+   "type": "regulator"
+  },
+  {
+   "id": "e44",
+   "name": "Healthcare",
+   "type": "sector"
+  },
+  {
+   "id": "e45",
+   "name": "Default / exposed admin access",
+   "type": "technique"
+  }
+ ],
+ "edges": [
+  {
+   "source": "s1",
+   "target": "e1",
+   "relation": "disclosed breach of",
+   "evidence": "s1: Google says its Gemini testing environment was breached Dec 24-25",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e2",
+   "relation": "code copied for",
+   "evidence": "s1: copies of Gemini 4 Hydrogen and Carbon code obtained",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e3",
+   "relation": "entry via",
+   "evidence": "s1: 'a vulnerability involving an employee credential'",
+   "kind": "sourced"
+  },
+  {
+   "source": "s1",
+   "target": "e43",
+   "relation": "reported on",
+   "evidence": "s1: The Record says Alphabet filed an 8-K",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e4",
+   "relation": "attributed by Group-IB to",
+   "evidence": "s2: Group-IB tracks the operator as CaravanCrawler",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e5",
+   "relation": "used",
+   "evidence": "s2: Group-IB believes the operator used PentestCode",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e6",
+   "relation": "reported by",
+   "evidence": "s2: Group-IB report",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e7",
+   "relation": "targeted",
+   "evidence": "s2: government, finance and telecom systems in Uzbekistan",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e8",
+   "relation": "redirected agents to",
+   "evidence": "s2: after refusals, operator pointed agents at Exchange servers",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e11",
+   "relation": "example of",
+   "evidence": "s2: autonomous multi-agent intrusion",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e35",
+   "relation": "targeted",
+   "evidence": "s2: financial institutions and, later, currency/crypto exchange sites",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "e45",
+   "relation": "got in with",
+   "evidence": "s2: default passwords, leaked credentials, unauthenticated services",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e9",
+   "relation": "hit",
+   "evidence": "s3: Wyoming is the fourth state to declare an emergency",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e11",
+   "relation": "officials call attacks",
+   "evidence": "s3: ETS says the Dec 20 and 25 attacks were AI-assisted",
+   "kind": "sourced"
+  },
+  {
+   "source": "s3",
+   "target": "e10",
+   "relation": "context: spread of",
+   "evidence": "s3: The Record cites Artex and Cairn in December state attacks",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e12",
+   "relation": "describes",
+   "evidence": "s4: P7 stealer on thousands of iPhones",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e13",
+   "relation": "delivered by",
+   "evidence": "s4: DarkSword-derived exploit kit",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e14",
+   "relation": "same servers also use",
+   "evidence": "s4: iVerify links second chain to Coruna with high confidence",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e15",
+   "relation": "hides C2 with",
+   "evidence": "s4: server list read from pixels of logo PNGs",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e16",
+   "relation": "reported by",
+   "evidence": "s4: iVerify research",
+   "kind": "sourced"
+  },
+  {
+   "source": "s4",
+   "target": "e20",
+   "relation": "steals",
+   "evidence": "s4: data from 62 listed wallet apps plus a wallet keylogger",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e17",
+   "relation": "describes",
+   "evidence": "s5: Jamf's RPG Stealer",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e18",
+   "relation": "delivered via",
+   "evidence": "s5: ClickFix curl command in Terminal",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e19",
+   "relation": "steals",
+   "evidence": "s5: credentials for Claude Code, Codex, Gemini, Cursor, Copilot",
+   "kind": "sourced"
+  },
+  {
+   "source": "s5",
+   "target": "e20",
+   "relation": "steals",
+   "evidence": "s5: MetaMask, Phantom, Coinbase Wallet, Exodus, Ledger Live etc.",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e22",
+   "relation": "breached",
+   "evidence": "s6: ASF internal systems, backups and stored credentials reached",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e21",
+   "relation": "entry via",
+   "evidence": "s6: public Syncope demo with admin login + default CMD connector",
+   "kind": "sourced"
+  },
+  {
+   "source": "s6",
+   "target": "e45",
+   "relation": "enabled by",
+   "evidence": "s6: demo handed out administrator credentials",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e23",
+   "relation": "added by",
+   "evidence": "s7: CISA KEV additions Dec 29",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e24",
+   "relation": "adds",
+   "evidence": "s7: Nu.Validator flaw behind W3C breach",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e25",
+   "relation": "adds",
+   "evidence": "s7: two GLPI flaws",
+   "kind": "sourced"
+  },
+  {
+   "source": "s7",
+   "target": "e26",
+   "relation": "adds",
+   "evidence": "s7: CAREL boss weak credentials, zero-day in Nov",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e27",
+   "relation": "exploited",
+   "evidence": "s8: VulnCheck lists CVE-2026-81735 as exploited",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e28",
+   "relation": "affects",
+   "evidence": "s8: UI-TARS MCP servers without auth",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e29",
+   "relation": "listed by",
+   "evidence": "s8: VulnCheck KEV addition",
+   "kind": "sourced"
+  },
+  {
+   "source": "s8",
+   "target": "e45",
+   "relation": "unauthenticated",
+   "evidence": "s8: servers listen on all interfaces and never ask for credentials",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e30",
+   "relation": "measures",
+   "evidence": "s9: nine years of SigmaHQ rules",
+   "kind": "sourced"
+  },
+  {
+   "source": "s9",
+   "target": "e31",
+   "relation": "finds exploitable",
+   "evidence": "s9: 35.4% of sampled exclusions exploitable",
+   "kind": "sourced"
+  },
+  {
+   "source": "s10",
+   "target": "e28",
+   "relation": "finds bugs in",
+   "evidence": "s10: CodeQL-based MCP server vulnerability detection",
+   "kind": "sourced"
+  },
+  {
+   "source": "s11",
+   "target": "e32",
+   "relation": "weaponizes",
+   "evidence": "s11: removal hijacking turns sanitizers into a deletion primitive",
+   "kind": "sourced"
+  },
+  {
+   "source": "s12",
+   "target": "e33",
+   "relation": "compromised (patched)",
+   "evidence": "s12: RCE chain on Starlink terminal OS",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e34",
+   "relation": "restricted services",
+   "evidence": "s13: BNG, NIBC, Ayvens limited online services Dec 28-29",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e35",
+   "relation": "sector hit",
+   "evidence": "s13: Dutch and Belgian banks",
+   "kind": "sourced"
+  },
+  {
+   "source": "s13",
+   "target": "e36",
+   "relation": "monitoring",
+   "evidence": "s13: NCSC unsure if cases linked; DNB monitoring",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e37",
+   "relation": "settles",
+   "evidence": "s14: $7M settlement",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e38",
+   "relation": "brought by",
+   "evidence": "s14: NY, CT, MA attorneys general",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e39",
+   "relation": "breach followed",
+   "evidence": "s14: engineer temporarily turned off VPN MFA",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e40",
+   "relation": "ended in",
+   "evidence": "s14: 20 servers encrypted, 5.83M patients' data taken",
+   "kind": "sourced"
+  },
+  {
+   "source": "s14",
+   "target": "e44",
+   "relation": "sector",
+   "evidence": "s14: academic health system",
+   "kind": "sourced"
+  },
+  {
+   "source": "s15",
+   "target": "e41",
+   "relation": "published by",
+   "evidence": "s15: Huntress 2027 Cybercrime Report",
+   "kind": "sourced"
+  },
+  {
+   "source": "s15",
+   "target": "e42",
+   "relation": "measures",
+   "evidence": "s15: 19% saw attacks on AI infrastructure",
+   "kind": "sourced"
+  },
+  {
+   "source": "s15",
+   "target": "e40",
+   "relation": "measures willingness to pay",
+   "evidence": "s15: 52% would likely pay to stop a leak",
+   "kind": "sourced"
+  },
+  {
+   "source": "s2",
+   "target": "s3",
+   "relation": "both AI-assisted intrusions",
+   "evidence": "s2/s3: Group-IB and Wyoming officials both describe AI-driven intrusions using public flaws; no link between operators is stated",
+   "kind": "analysis"
+  },
+  {
+   "source": "s4",
+   "target": "s5",
+   "relation": "both steal wallets and keychains",
+   "evidence": "s4/s5: iPhone and Mac stealers both target keychains and crypto wallets; no shared operator stated",
+   "kind": "analysis"
+  },
+  {
+   "source": "s7",
+   "target": "s6",
+   "relation": "KEV/patch then check",
+   "evidence": "s6/s7: both are flaws where a fix is not the end; ASF and CAREL/W3C stress credential replacement and hunting",
+   "kind": "analysis"
+  },
+  {
+   "source": "s8",
+   "target": "s10",
+   "relation": "research addresses threat",
+   "evidence": "s10's MCP-server data-flow detection targets the bug class of s8 (unauthenticated MCP tools reaching run_command)",
+   "kind": "analysis"
+  },
+  {
+   "source": "s9",
+   "target": "s5",
+   "relation": "detection gap relevant to",
+   "evidence": "s9 shows rules silenced by renaming to an excluded filename; s5's malware masquerades as Chrome.Updater.app and an Apple-like LaunchAgent",
+   "kind": "analysis"
+  },
+  {
+   "source": "s11",
+   "target": "s2",
+   "relation": "defense limits",
+   "evidence": "s11 shows agent guardrails can be bent; s2 shows an operator simply routing around an agent's refusal",
+   "kind": "analysis"
+  },
+  {
+   "source": "s1",
+   "target": "s15",
+   "relation": "AI infrastructure as target",
+   "evidence": "s1 (AI model code theft) is one example of the AI-infrastructure attacks s15 says 19% of firms saw",
+   "kind": "analysis"
+  },
+  {
+   "source": "s14",
+   "target": "s15",
+   "relation": "extortion economics",
+   "evidence": "s14's ransomware cost $7M in settlement; s15 finds 52% would pay to stop a leak",
+   "kind": "analysis"
+  },
+  {
+   "source": "s13",
+   "target": "s2",
+   "relation": "financial sector targeted",
+   "evidence": "s2's operator went after banks and exchange sites; s13 banks went offline over cyber activity. No link stated",
+   "kind": "analysis"
+  },
+  {
+   "source": "s6",
+   "target": "s14",
+   "relation": "admin access left open",
+   "evidence": "s6's demo handed out admin logins; s14's breach followed MFA being turned off. Both: one access-control lapse, wide impact",
+   "kind": "analysis"
+  },
+  {
+   "source": "e5",
+   "target": "e10",
+   "relation": "same class of tooling",
+   "evidence": "PentestCode (s2) and Artex/Cairn (s3) are all agentic offensive frameworks named in December reporting",
+   "kind": "analysis"
+  }
+ ],
+ "storylines": [
+  {
+   "id": "t1",
+   "name": "AI agents run the intrusion",
+   "story_ids": [
+    "s2",
+    "s3",
+    "s11"
+   ],
+   "summary": "An operator's PentestCode agents in Uzbekistan, AI-assisted attacks on Wyoming, and research showing agent guardrails can be turned against themselves."
+  },
+  {
+   "id": "t2",
+   "name": "AI assets as the prize",
+   "story_ids": [
+    "s1",
+    "s8",
+    "s10",
+    "s15"
+   ],
+   "summary": "Gemini 4 code stolen, exploited MCP servers, a tool to find MCP bugs, and a survey where 1 in 5 firms saw AI infrastructure attacked."
+  },
+  {
+   "id": "t3",
+   "name": "Stealers on phones and Macs",
+   "story_ids": [
+    "s4",
+    "s5",
+    "s9"
+   ],
+   "summary": "P7 hides its C2 in brand logos on iPhones; RPG Stealer poses as Chrome on Macs; public Sigma exclusions show how renaming defeats rules."
+  },
+  {
+   "id": "t4",
+   "name": "Patch, then check",
+   "story_ids": [
+    "s6",
+    "s7",
+    "s12"
+   ],
+   "summary": "Apache's own Syncope demo, four new KEV entries including the W3C breach flaw, and a Starlink RCE that SpaceX fixed within hours."
+  },
+  {
+   "id": "t5",
+   "name": "Banks, bills and settlements",
+   "story_ids": [
+    "s13",
+    "s14"
+   ],
+   "summary": "Dutch and Belgian banks offline over cyber activity, and a $7M settlement after MFA was switched off."
+  }
+ ]
+}

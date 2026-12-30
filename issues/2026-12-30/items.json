@@ -1,0 +1,62 @@
+[
+ {
+  "title": "Google: an attacker used a flaw involving an employee credential to copy code for Gemini 4 Hydrogen and Gemini 4 Carbon from a standalone cloud testing environment on Dec 24-25; Alphabet filed an 8-K",
+  "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+ },
+ {
+  "title": "Group-IB: an operator it tracks as CaravanCrawler ran PentestCode AI agents across Uzbekistan's internet and logged access to 37 systems in about 16 hours; the agents refused bank and government credential tests, so the operator turned them on Exchange servers",
+  "url": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan"
+ },
+ {
+  "title": "Wyoming becomes the fourth state to declare a state of emergency over this month's wave of intrusions; officials say the two latest attacks (Dec 20 and 25) were AI-assisted and sought 'machine keys', and some personal data was taken",
+  "url": "https://therecord.media/wyoming-state-government-cyberattacks"
+ },
+ {
+  "title": "Update: iVerify says the DarkSword-derived P7 stealer infected thousands of iPhones in 90+ countries in late December and now reads its server list from data hidden in Nike, Facebook and Telegram logos on 25 cloud buckets",
+  "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"
+ },
+ {
+  "title": "Jamf: 'RPG Stealer' arrives through a ClickFix curl command, is signed with a since-revoked Apple Developer ID, poses as a Chrome updater, and steals wallets, keychains and AI coding-tool credentials, then keeps a shell, SOCKS5 proxy and hidden browser sessions",
+  "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+ },
+ {
+  "title": "The Apache Software Foundation says an intruder came in through its public Apache Syncope demo, whose handed-out admin login plus a default command connector (CVE-2026-149407) allowed server commands, and reached internal systems, backups and stored credentials",
+  "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html"
+ },
+ {
+  "title": "Exploited now: CISA adds GLPI CVE-2020-15175, GLPI genericobject CVE-2026-52728, CAREL boss CVE-2026-149358 and Nu.Validator CVE-2026-161211 (the W3C breach flaw) to KEV, with a Jan 1 federal deadline",
+  "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+ },
+ {
+  "title": "Exploited now: VulnCheck lists CVE-2026-81735 (CVSS 10.0) in ByteDance UI-TARS-desktop's MCP servers, which listen on every interface without authentication, as exploited; the npm packages were never fixed and the project is archived",
+  "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+ },
+ {
+  "title": "Research: in nine years of SigmaHQ rules, about 35% of sampled false-positive exclusions could be used by an attacker to stay hidden (bare filenames 59%, protected system paths 11%); two current rules went silent when a program was renamed to an excluded name",
+  "url": "https://arxiv.org/abs/2612.46653"
+ },
+ {
+  "title": "Research: MCP-TRIDENT combines reusable CodeQL models with per-repository query generation to find vulnerable data flows in MCP servers, reaching 91.47% best-observed recall on a new benchmark of 129 disclosed MCP CVEs",
+  "url": "https://arxiv.org/abs/2612.46434"
+ },
+ {
+  "title": "Research: prompt-injection 'detect-then-remove' sanitizers can be turned into an attacker-controlled delete key; in at least half of 140 settings, turning the defense on raised wrong actions or task failures by 72+ points",
+  "url": "https://arxiv.org/abs/2612.46389"
+ },
+ {
+  "title": "Research (40C3): two TU Wien students chained two flaws to take over a Starlink dish's operating system from its local network, earning a $100,000 SpaceX bounty; SpaceX patched within hours of the March report",
+  "url": "https://therecord.media/starlink-hack-vienna-students"
+ },
+ {
+  "title": "BNG Bank, NIBC and Ayvens Bank restricted online services on Dec 28-29 over 'increased cyber activity' or a security incident, leaving savers locked out and 13 municipalities with benefit-payment problems; Belgium's Nagelmackers reports a two-server incident",
+  "url": "https://darkwebinformer.com/dutch-banks-take-online-services-offline-over-cyber-threats/"
+ },
+ {
+  "title": "Yale New Haven Health agrees to pay $7 million to New York, Connecticut and Massachusetts over a 2025 ransomware breach of 5.83 million patients' data that the AGs say followed an engineer switching off VPN MFA",
+  "url": "https://therecord.media/yale-new-haven-health-to-pay-7-million-for-breach"
+ },
+ {
+  "title": "Huntress survey of 501 US IT pros: 19% saw attacks on their AI infrastructure, 52% say they would likely pay to stop stolen data leaking (17% have a no-pay policy), and 45% lose $100K+ a year to cybercrime",
+  "url": "https://www.huntress.com/blog/cybercrime-trends-2027"
+ }
+]
