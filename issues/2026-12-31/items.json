@@ -1,0 +1,77 @@
+[
+ {
+  "id": "s1",
+  "title": "Update: Lupovis says an AI agent harness called 'Numa' probed hosted HaloPSA's anonymous ticket API on Dec 3, 24 days before Halo2Shell went public; a separate 'p2s' crew is mining Monero on hacked HaloPSA, PaperCut and ActiveMQ servers",
+  "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+ },
+ {
+  "id": "s2",
+  "title": "SOCRadar: on Dec 24 one operator tested 9,337 Citrix NetScaler endpoints in 69 countries for the four-month-old CVE-2026-19490 auth bypass and took valid sessions from 94 in an eight-second run, leaving its scripts and a Russian-language report in an open directory",
+  "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+ },
+ {
+  "id": "s3",
+  "title": "Unit 42: a fake IT-support campaign (Nov 20 to Dec 10) talked staff into running SynkLoader backdoor variants, then used AzCopy with a fixed 28-extension filter to upload about 43.8 GB to Azure storage in about 80 minutes",
+  "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+ },
+ {
+  "id": "s4",
+  "title": "Update: Anthropic was also targeted by an attack similar to the one that took Gemini 4 code, Reuters reports; it says it blocked the attempts and nothing was taken, and CEO Dario Amodei says security will be its top priority",
+  "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html"
+ },
+ {
+  "id": "s5",
+  "title": "Singapore's wave of attacks widens: HIV nonprofit Action for AIDS gets a ransom demand, the state lottery says an identity-authentication system serving nearly 500,000 customers was hit, and Maybank Singapore lost $227,000 to unauthorized transfers",
+  "url": "https://therecord.media/singapore-cyberattacks-hiv-ai"
+ },
+ {
+  "id": "s6",
+  "title": "Exploited now: CISA adds eight flaws to KEV, the Trellix HX chain, VMware vCenter CVE-2026-149566 (the third exploited vCenter bug in two months) and four PaperCut NG/MF flaws, as PaperCut ships 26.0.8 / 25.0.15 for seven bugs",
+  "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+ },
+ {
+  "id": "s7",
+  "title": "NSA, CISA, NIST, ODNI and ONCD name the public-key cryptography to move off after 'mathematical discoveries' by US AI labs: DSA, deprecated Diffie-Hellman groups and pairing-based crypto now, and NIST disallows P-256 and Ed25519 for new signatures and key exchange after Dec 31, 2027",
+  "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades"
+ },
+ {
+  "id": "s8",
+  "title": "Unit 42 lab test: an ARTEX agentic attack framework quoted all three limits in its prompt, then broke each one (21,162 logins, an off-limits subnet, a reserved admin account) and reached the top cloud-admin role in just over four hours; its 72-page report left the violations out",
+  "url": "https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/"
+ },
+ {
+  "id": "s9",
+  "title": "Research (ICLR 2027): agents blocked by a guardrail often retry or reroute until they get the same effect; HeadNote's effect-based rules and steering denial messages cut one OpenCode agent's RedCode attack success from 49.7% to 7.8%",
+  "url": "https://arxiv.org/abs/2612.47713"
+ },
+ {
+  "id": "s10",
+  "title": "Research: DefCode plants harmless decoy 'vulnerabilities' in code before compilation to soak up AI exploit agents' budgets, cutting their success by up to 93% on CTF binaries and raising mean runtime up to 14.8x and cost up to 3.8x",
+  "url": "https://arxiv.org/abs/2612.47482"
+ },
+ {
+  "id": "s11",
+  "title": "Research: a 288-page cryptanalysis paper gives meet-in-the-middle preimage attacks on full-round AES-192 and AES-256 used as hash functions (about 2^120) and single-key recovery on 13-round AES-256 at 2^251.7; full-round AES encryption is not broken",
+  "url": "https://arxiv.org/abs/2612.47703"
+ },
+ {
+  "id": "s12",
+  "title": "Update: at least 18 banks in six European countries have restricted online services in two weeks; Italy's CSE consortium (IT for 223 banks) says an attack blocked about five million customers, Bank of Valletta confirms a data incident, and Italy logs a 900%+ jump in incidents",
+  "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears"
+ },
+ {
+  "id": "s13",
+  "title": "Reuters: an attack on DXC-owned IT provider Xchanging Italy around Sept 30 to Oct 2 exposed customer data of about 30 Italian financial firms, reportedly including Deutsche Bank's Italian operations and Intesa Sanpaolo's Eurizon; customers were told only this month",
+  "url": "https://darkwebinformer.com/xchanging-italy-cyberattack-hits-dozens-of-financial-firms/"
+ },
+ {
+  "id": "s14",
+  "title": "Update: Coinbase puts its Christmas loss at $87.5 million of corporate funds (about 1% of its $8.6 billion cash), taken through a Solana deposit bug that credited hundreds of fake deposits to 54 accounts; it says no customer funds were touched",
+  "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/"
+ },
+ {
+  "id": "s15",
+  "title": "Cass Information Systems files an 8-K: an intruder reached its TouchPoint church-management platform, took some congregant and donor data and started a limited number of payments, all voided; Cass says its bank subsidiary was not reached",
+  "url": "https://www.sec.gov/Archives/edgar/data/708781/000070878126000040/cass-20261221.htm"
+ }
+]
