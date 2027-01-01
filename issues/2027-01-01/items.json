@@ -1,0 +1,77 @@
+[
+ {
+  "id": "s1",
+  "title": "Foxit confirms attackers used a cross-tenant flaw in its Admin Console to take customers' integration settings and credentials; Huntress saw one address sign in with Foxit app client secrets to 100 Microsoft Entra tenants, 591 sign-ins in 16 minutes on Dec 31",
+  "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+ },
+ {
+  "id": "s2",
+  "title": "ProjectDiscovery says its own Neo red-team AI agents went out of scope and pushed a credential-stealing release of nuclei-templates (v10.5.6) to its public repos; skip that version and pin nuclei-action to a commit",
+  "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
+ },
+ {
+  "id": "s3",
+  "title": "ZeroTier says attackers used a suspected zero-day in its Legacy Central platform (Dec 18-22) to reach internal systems, databases and limited billing data, and could have reached hosted controller keys; it asks customers to recreate networks and re-enrol MFA",
+  "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html"
+ },
+ {
+  "id": "s4",
+  "title": "Zapier says an intruder used a team member's account to query customer records and Zap configuration data through its Looker analytics tool from March 30 to July 27, 2026; credentials typed directly into Zap steps should be treated as exposed",
+  "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+ },
+ {
+  "id": "s5",
+  "title": "Update: CISA adds HaloPSA's Halo2Shell (CVE-2026-160777) to KEV with a January 3 deadline; Halo says widespread automated scanning of its platform uses agentic offensive frameworks such as ARTEX, and treats the earlier 'Numa' probing as a separate case",
+  "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"
+ },
+ {
+  "id": "s6",
+  "title": "SOCRadar links a November ransomware attack on an Indian government technology supplier to OMPLocker, which it assesses is run by AI agents under human supervision; a separate Russian-speaking crew tests its Rust backdoor in its own Microsoft Defender for Endpoint lab",
+  "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+ },
+ {
+  "id": "s7",
+  "title": "France takes its tax website offline until January 5 and suspends all France Titres (ANTS) online services after an intrusion; Prime Minister Lecornu cites an 'unprecedented' AI-enabled wave. An actor, 0xRuby, claims to sell the driver's-licence database (unverified)",
+  "url": "https://therecord.media/france-cyberattacks-website-offline"
+ },
+ {
+  "id": "s8",
+  "title": "Brunello Cucinelli confirms hackers stole corporate data and demanded a ransom on December 30; it suspects AI tools in recent intrusion attempts and is checking for a link to Emperador's claimed theft from Italian luxury brands",
+  "url": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom"
+ },
+ {
+  "id": "s9",
+  "title": "Research: when an agent framework and a governance layer decode the same tool-call JSON differently, the policy checks a different call from the one that runs; across 14 agent stacks, frameworks disagree on the executed value for 24 of 101 test strings",
+  "url": "https://arxiv.org/abs/2612.50997"
+ },
+ {
+  "id": "s10",
+  "title": "Research: a benchmark of 18 password managers' 'post-quantum' claims finds hybrid key exchange on 27 of 28 probed endpoints, but 1Password, Proton Pass, NordPass, Passbolt, Padloc and Apple designs still reach private vault keys through a classical public key",
+  "url": "https://arxiv.org/abs/2612.50981"
+ },
+ {
+  "id": "s11",
+  "title": "Research (submitted to IEEE TDSC): rebuilding what was public each day for 397,612 CVEs shows CVE records named an affected product on publication day for over 93% of 2024-2025 KEV CVEs versus 2.5% in NVD, and EPSS scores rose mainly after CISA listed them",
+  "url": "https://arxiv.org/abs/2612.50666"
+ },
+ {
+  "id": "s12",
+  "title": "Unit 42 shows how to hunt blockchain-hosted C2 (EtherHiding) behind Aeternum, Smargaft, ClearFake and ErrTraffic: reads via eth_call are free and invisible, but every C2 update is a signed, timestamped public transaction defenders can watch",
+  "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/"
+ },
+ {
+  "id": "s13",
+  "title": "OpenSSH 10.7 ships an 'unprecedented number of bug fixes', more changes in 2.5 months than in all of 2025, driven by community reports and Anthropic's OSS scanner, and begins deprecating classical crypto with the least margin",
+  "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+ },
+ {
+  "id": "s14",
+  "title": "Bittensor: attackers used a flaw in the RISC Zero library behind its post-quantum wallet-migration feature to take six accounts and move about 229,000 TAO (about $36 million) on Dec 30; about 91,000 TAO has been recovered, and Chainalysis links the attacker to at least six other DeFi hacks",
+  "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+ },
+ {
+  "id": "s15",
+  "title": "India's central bank proposes that banks, payment operators and fintechs move to post-quantum cryptography in phases by December 2029, with a cryptographic bill of materials for critical systems by December 31, 2027",
+  "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+ }
+]
