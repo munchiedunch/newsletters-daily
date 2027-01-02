@@ -1,0 +1,57 @@
+[
+ {
+  "id": "s1",
+  "title": "iVerify and Report URI find 'd0wnp0ur', an iOS 27 exploit kit served from hacked websites that needs no user interaction, and a second live kit, QuietFrame; researchers attribute the activity with moderate confidence to Turkish-speaking attackers",
+  "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html"
+ },
+ {
+  "id": "s2",
+  "title": "CloudSEK: an AI-assisted campaign harvested at least 23,926 Meta access tokens and 68,471 WhatsApp Business Account IDs, mostly by compromising messaging providers, and sent a test message from a verified major bank's account",
+  "url": "https://thehackernews.com/2027/01/hackers-harvest-23900-whatsapp-business.html"
+ },
+ {
+  "id": "s3",
+  "title": "AlmaLinux says attackers broke into its public bug tracker through a suspected MantisBT zero-day and made a 'systematic attempt to compromise more systems from that server'; every tracker user's central password is reset",
+  "url": "https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html"
+ },
+ {
+  "id": "s4",
+  "title": "Zoho says attackers socially engineered two employees, took over their work accounts and used one to copy its customer records (contacts, subscription, invoice, payment and contract details); data in Zoho apps, logins and card or bank numbers were not exposed",
+  "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html"
+ },
+ {
+  "id": "s5",
+  "title": "Claim (unverified): 0xRuby, the handle behind this week's claimed France Titres sale, lists data it says covers 13.3 million people from France's Ministry of Cities and Housing; no ministry statement found",
+  "url": "https://darkwebinformer.com/french-housing-ministry-data-breach-allegedly-exposes-13-3-million-people/"
+ },
+ {
+  "id": "s6",
+  "title": "Lightning wallet provider Alby confirms attackers reached some of its systems and drained funds from some Alby Cloud customers; self-hosters with a linked Alby account are told to shut down their Hub",
+  "url": "https://thehackernews.com/2027/01/alby-confirms-bitcoin-theft-from-cloud.html"
+ },
+ {
+  "id": "s7",
+  "title": "Datadog says an intruder reached a system holding API and application keys used to run Partner Network organizations and read limited data from them; the stock fell about 4% on Dec 31, the last trading day",
+  "url": "https://trust.datadoghq.com/"
+ },
+ {
+  "id": "s8",
+  "title": "Research: 'Winclave' hijacks a Windows process by corrupting writable SGX SDK metadata so the victim's legitimate enclave call runs an attacker's enclave, without remote threads or DLL injection, and with fewer Sysmon/ETW events",
+  "url": "https://arxiv.org/abs/2612.50219"
+ },
+ {
+  "id": "s9",
+  "title": "Research: RAGossip tells whether a document sits in a RAG service's index from plain questions, scoring how many expected facts the answer recovers; ROC-AUC 0.9801 with two queries per document",
+  "url": "https://arxiv.org/abs/2612.50902"
+ },
+ {
+  "id": "s10",
+  "title": "Research: VulnCage-Web builds white-box web-vulnerability tasks from disclosed CVEs with a general exploit oracle; the best of Claude Code paired with four frontier models exploits only 36.2% of the CVEs",
+  "url": "https://arxiv.org/abs/2612.49728"
+ },
+ {
+  "id": "s11",
+  "title": "Detection research: removing service, protocol, application metadata and timestamp fields from NetFlow IDS benchmarks barely moves attack-class F1 (0.9940 to 0.9924) but cuts median multiclass macro-F1 from 0.4809 to 0.3569",
+  "url": "https://arxiv.org/abs/2612.50347"
+ }
+]

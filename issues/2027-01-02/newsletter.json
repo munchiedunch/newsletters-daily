@@ -1,0 +1,75 @@
+{
+ "top_line": "A new iOS 27 exploit kit, d0wnp0ur, is infecting unpatched iPhones from hacked websites without a tap (update to iOS 27.3), and CloudSEK says at least 23,926 WhatsApp Business tokens were harvested, largely by AI coding agents, letting anyone message customers as a verified brand. Staff and partner access was the way in elsewhere: a suspected MantisBT zero-day at AlmaLinux, two socially engineered Zoho employees, and stolen Datadog Partner Network keys. Lightning wallet provider Alby confirmed funds were drained from some Alby Cloud wallets.",
+ "notices": [
+  {
+   "level": "warn",
+   "text": "<b>Act today if you run these:</b> iPhones/iPads on iOS 27.0-27.2.1 (update to 27.3; flag them in MDM; S1). AlmaLinux bug-tracker account (set a new password at accounts.almalinux.org; S3). Self-hosted Alby Hub linked to an Alby account (shut it down for now, check recent payments; S6). WhatsApp Business API (revoke and replace tokens, non-expiring system-user tokens first; review webhooks and templates; S2). Zoho customers (check any request to change bank details by phone, using a number you look up yourself; S4). Datadog partners who got a notice (rotate the API keys it lists; S7)."
+  },
+  {
+   "level": "warn",
+   "text": "<b>Leak-site and data-sale claims (unverified, Dark Web Informer):</b> a listing claims more than 3 million Prada customer records with order details (<a href=\"https://darkwebinformer.com/prada-data-breach-allegedly-exposes-over-3-million-customer-records/\">DWI</a>); another claims data on 849,845 Rugby Xplorer users in Australia, New Zealand and the US (<a href=\"https://darkwebinformer.com/rugby-xplorer-data-breach-allegedly-exposes-849845-users/\">DWI</a>); a third auctions 17,585 merchant records from Saudi e-commerce platform Zid, with claimed payment and API keys, from $250,000 (<a href=\"https://darkwebinformer.com/saudi-e-commerce-platform-zid-data-allegedly-auctioned-for-250000/\">DWI</a>). No victim confirmation found for any of them."
+  },
+  {
+   "level": "info",
+   "text": "<b>Quiet holiday window.</b> US markets have not traded since the Dec 31 close (shut Jan 1, reopen Mon Jan 4), so the Markets brief repeats that session with details not in yesterday's issue. Not reachable this run (relied on reporting instead): BleepingComputer and SecurityWeek (403), and CloudSEK, iVerify, SiliconANGLE, Fortune and several Indian outlets (not on this environment's allow-list). The CloudSEK, iVerify, AlmaLinux, Zoho and Alby originals are linked as cited by The Hacker News."
+  }
+ ],
+ "why": {
+  "s1": "Drive-by exploitation of current iOS is usually reserved for a few targets; here it is public exploit code bolted onto an existing kit and served from ordinary hacked sites. <b>Analysis:</b> the harvesters are reportedly buggy today, but a small fix made them work in iVerify's test, so patch level is the control that matters.",
+  "s2": "A verified badge in an existing chat is the strongest trust signal a customer sees, and a token bypasses passwords, SIMs and phones entirely. <b>Analysis:</b> non-expiring system-user tokens held by third-party providers are the soft spot; treat them like any other long-lived cloud secret.",
+  "s3": "The project says its OS and packages are not affected, but the intruder tried to move on from the tracker, and the build server is being patched before it returns. <b>Analysis:</b> a shared central password made a single bug-tracker compromise a project-wide reset.",
+  "s4": "Invoice, payment and contract records are exactly what a business-email-compromise crew needs to send a convincing 'new bank details' request. <b>Analysis:</b> the risk moves to Zoho's customers' accounts-payable teams, not their Zoho data.",
+  "s5": "If real, it would be one of the largest French public-sector datasets on sale, and it comes from the same handle that claimed France Titres this week. It remains an unverified claim.",
+  "s6": "Custodial convenience layers on self-custody wallets concentrate risk: cloud wallets were drained, and self-hosters have been told to stop their nodes. Thorn's count of channel-closure proceeds swept in the next block shows that the obvious fix can make losses worse.",
+  "s7": "Datadog is itself a security and monitoring vendor, and the market reacted the same day, with the cybersecurity ETF down as well. <b>Analysis:</b> like S4, a single staff credential led to a key store that reaches other organizations.",
+  "s8": "Many EDR detections for process injection look for remote threads and DLL loads; Winclave needs neither. <b>Analysis:</b> hosts that run SGX-enabled software should not assume injection coverage extends into enclave calls.",
+  "s9": "RAG services are often sold as 'your documents stay private'; membership alone can be sensitive (which contract, which medical record is indexed). Two questions per document is a cheap attack.",
+  "s10": "A reality check on agentic offense and defense: on realistic white-box web targets, the best agent still misses nearly two-thirds of known CVEs.",
+  "s11": "If your NetFlow model was chosen on public benchmark scores, some of that accuracy may come from timestamps and service layout that will not carry over to your network. <b>Analysis:</b> test detections on your own traffic, with time and service fields removed."
+ },
+ "connections": [
+  "<b>Sourced:</b> S4 and S7 both trace back to a staff credential: Zoho says two employees were socially engineered, and Datadog is quoted attributing its incident to a leaked employee credential.",
+  "<b>Sourced:</b> S5's contact IDs match the 0xRuby listings for France Titres and the French National Assembly, tying it to yesterday's France Titres claim.",
+  "<b>Analysis:</b> S2 and S7 are the same pattern at different vendors: keys held by a service provider (WhatsApp messaging partners, Datadog's partner key store) give reach into many downstream organizations.",
+  "<b>Analysis:</b> S2 and S4 both give fraudsters what they need to pose as a trusted company: a verified WhatsApp sender and Zoho's invoice and payment records.",
+  "<b>Analysis:</b> S8 and S11 both question what defenders' data really captures: enclave hijacking produces fewer of the usual Sysmon/ETW events, and NetFlow benchmark scores lean on metadata fields.",
+  "<b>Analysis:</b> AI agents did the collecting in S2 (Cursor with 19 MCP servers) and are benchmarked in S10, where the best one exploits 36.2% of web CVEs."
+ ],
+ "markets": [
+  {
+   "label": "S&P 500 (last session)",
+   "figure": "7,265.61 (-65.83, -0.9%); week -2.2%; 2026 +6.1%",
+   "as_of": "close Thu Dec 31; next session Mon Jan 4",
+   "source_name": "Yahoo Finance (AP)",
+   "source_url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
+  },
+  {
+   "label": "Nasdaq / Dow / Russell 2000",
+   "figure": "24,493.17 (-1%) / 49,520.78 (-0.9%) / 2,621.44 (-0.9%); week -2.8% / -2% / -3%",
+   "as_of": "close Dec 31",
+   "source_name": "Yahoo Finance (AP)",
+   "source_url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
+  },
+  {
+   "label": "Cybersecurity stocks",
+   "figure": "Datadog about -4% after the reported hack; Global X Cybersecurity ETF (BUG) -2%, Palo Alto Networks -2%, Okta -3%",
+   "as_of": "Dec 31",
+   "source_name": "CNBC",
+   "source_url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html"
+  },
+  {
+   "label": "Rates and the Fed",
+   "figure": "10-year Treasury yield up more than 14 bp; CME FedWatch over 85% chance of a 25 bp hike at the January meeting",
+   "as_of": "Dec 31",
+   "source_name": "CNBC",
+   "source_url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html"
+  },
+  {
+   "label": "Copper tariff",
+   "figure": "15% tariff on refined copper imports from Jan 1 (30% in 2028); copper futures up about 10%, Freeport-McMoRan up more than 12%",
+   "as_of": "Dec 31",
+   "source_name": "CNBC",
+   "source_url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html"
+  }
+ ]
+}
